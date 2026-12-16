@@ -13,4 +13,4 @@
 - `style.css`, `assets/` 스타일과 아이콘
 - `tools/` 페이지 생성 도구 (`python3 tools/build.py`)
 
-모든 페이지에 noindex가 들어 있습니다.
+검색엔진에 노출되도록 noindex는 빼 두었습니다. 찾을 수 없는 페이지(404.html)만 noindex를 유지합니다.
