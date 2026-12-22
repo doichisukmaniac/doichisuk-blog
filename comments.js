@@ -124,6 +124,11 @@
     li.setAttribute("data-id", String(c.id));
     var meta = el("div", "cmt-meta");
     meta.appendChild(el("b", "cmt-author", c.author));
+    if (c.is_admin === true) {
+      var badge = el("span", "cmt-badge-admin", "작성자");
+      badge.title = "블로그 작성자";
+      meta.appendChild(badge);
+    }
     var time = el("time", "cmt-time", fmtDate(c.created_at));
     if (c.created_at) time.setAttribute("datetime", c.created_at);
     meta.appendChild(time);

@@ -9,6 +9,10 @@
 .cmt-item{padding:16px 0 14px;border-bottom:1px solid var(--line)}
 .cmt-meta{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .cmt-author{font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.cmt-badge-admin{display:inline-block;flex:none;align-self:center;font-size:11px;font-weight:600;line-height:1.5;
+  letter-spacing:.02em;padding:0 6px;border:1px solid var(--fg);border-radius:999px;color:var(--fg);white-space:nowrap;
+  margin-left:-4px}
+:root[data-theme="dark"] .cmt-badge-admin{border-color:var(--fg);color:var(--fg)}
 .cmt-time{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
 .cmt-del{margin-left:auto;border:0;background:none;padding:0;color:var(--muted);font:inherit;font-size:13px;cursor:pointer}
 .cmt-del:hover{color:var(--fg);text-decoration:underline;text-underline-offset:.2em}
@@ -46,6 +50,8 @@
 @media (max-width:640px){
   .cmt{margin-top:44px}
   .cmt-row{grid-template-columns:1fr}
+  .cmt-meta{gap:8px}
+  .cmt-badge-admin{margin-left:-2px}
   .cmt-actions{justify-content:flex-end}
   .cmt-hint{margin-right:auto}
 }
