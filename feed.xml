@@ -5,8 +5,16 @@
     <link>https://doichisukmaniac.github.io/doichisuk-blog/</link>
     <description>2018 BMW F30 320d를 좋아해서 남기는 기록입니다.</description>
     <language>ko</language>
-    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 18:10:00 +0900</lastBuildDate>
     <atom:link href="https://doichisukmaniac.github.io/doichisuk-blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>[BMW F30] 320d, 29개월 동안 정비·수리비 얼마나 들었나</title>
+      <link>https://doichisukmaniac.github.io/doichisuk-blog/posts/f30-150k-maintenance-cost.html</link>
+      <guid isPermaLink="true">https://doichisukmaniac.github.io/doichisuk-blog/posts/f30-150k-maintenance-cost.html</guid>
+      <pubDate>Tue, 22 Dec 2026 18:10:00 +0900</pubDate>
+      <category>유지비 기록</category>
+      <description>2018 BMW F30 320d를 2024년 6월(89,350km)에 데려온 뒤 2026년 12월(15만 km 돌파)까지 약 29개월 동안 경정비와 고장 수리에 쓴 비용을 연도별 합계로 정리한 기록.</description>
+    </item>
     <item>
       <title>[BMW F30] 카플레이 길안내를 순정 HUD에 띄우기 (iDrive 6 · NBT Evo)</title>
       <link>https://doichisukmaniac.github.io/doichisuk-blog/posts/carplay-hud-patch.html</link>
