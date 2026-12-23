@@ -25,6 +25,12 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css">
+<style>
+.prose .coupang-disclosure{font-size:18px;line-height:1.45;font-weight:600;color:#0b4fc4;background:#f3f6fd;border:none;border-left:3px solid #0b4fc4;border-radius:4px;padding:7px 12px;margin:0 0 1.1em}
+.prose .coupang-disclosure b{color:#0b4fc4;margin-right:4px}
+:root[data-theme="dark"] .prose .coupang-disclosure,:root[data-theme="dark"] .prose .coupang-disclosure b{color:#a9c6ff}
+:root[data-theme="dark"] .prose .coupang-disclosure{background:#172033;border-color:#2c3d63}
+</style>
 <link rel="stylesheet" href="../comments.css">
 <style>
 /* 초안 전용: 사진과 소요 시간 */
@@ -62,6 +68,7 @@
   <p class="back"><a href="../posts.html">← 글</a></p>
   <header class="post-head"><h1>[BMW F30] 카플레이 길안내를 순정 HUD에 띄우기 (iDrive 6 · NBT Evo)</h1><p class="p-meta"><time datetime="2026-12-22">2026.12.22</time><span class="p-cat">헤드유닛 소프트웨어 수정</span></p></header>
   <div class="prose">
+<p class="coupang-disclosure"><b>[광고]</b> 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 <p class="lede">순정 HUD에는 원래 BMW 순정 내비의 안내만 나옵니다. 저는 카플레이로 네이버 지도를 쓰기 때문에, 길안내 중에 HUD는 사실상 속도만 보여 주는 화면이었습니다. 오픈소스 프로젝트 <a href="https://github.com/st1ng/nbtevo-carplay-advanced" rel="noopener">st1ng/nbtevo-carplay-advanced</a>에 HUD 연동 기능이 있다는 것을 보고, 이미 적용해 둔 안내음 패치는 건드리지 않는 방법(<code>--hud</code> 모드)으로 설치해 봤습니다. 이 글은 제 차에서 실제로 입력한 순서와 결과를 정리한 것입니다.</p>
 <div class="facts">
   <div><b>v1.5.3</b><span>설치 스크립트 버전</span></div>
@@ -124,13 +131,17 @@
 
 <h2 id="s0">0. 준비와 연결</h2>
 <ul>
-<li>맥북 (macOS)</li>
-<li>랜포트가 있는 USB-C 허브</li>
-<li>노란색 ENET 케이블 (OBD 연결용)</li>
+<li><a href="https://link.coupang.com/a/jH0gbjHqSW" target="_blank" rel="noopener noreferrer sponsored">맥북</a> (macOS)</li>
+<li>랜포트가 있는 <a href="https://link.coupang.com/a/jH0nNGUUnZ" target="_blank" rel="noopener noreferrer sponsored">USB-C 허브</a></li>
+<li>노란색 <a href="https://link.coupang.com/a/jH0jEM3lN6" target="_blank" rel="noopener noreferrer sponsored">ENET 케이블</a> (OBD 연결용)</li>
+<li><a href="https://link.coupang.com/a/jH0s5wfWJU" target="_blank" rel="noopener noreferrer sponsored">USB 메모리</a> (원본 파일 백업용)</li>
 <li><a href="https://github.com/st1ng/nbtevo-carplay-advanced" rel="noopener">st1ng/nbtevo-carplay-advanced</a> 설치 스크립트 v1.5.3</li>
 </ul>
 <p>연결 방식은 안내음 패치 때와 같습니다. ENET 케이블을 차의 OBD 단자에 꽂고, USB-C 허브를 거쳐 맥북에 연결했습니다. 헤드유닛은 <code>root@169.254.199.99</code>로 SSH 접속합니다.</p>
 <figure class="portrait"><img src="images/carplay-hud-01-setup.jpg" alt="트렁크 위에 올려 둔 맥북과 USB-C 허브, 노란색 ENET 케이블" loading="lazy"><figcaption>트렁크 위에 올려 둔 맥북, USB-C 이더넷 허브, 노란색 ENET 케이블.</figcaption></figure>
+<div class="callout coupang-note">
+<p>제가 작업에 쓴 장비와 같거나 비슷한 사양의 제품을 참고용으로 걸어 둔 링크라서, 실제로 쓴 모델과 정확히 같지는 않을 수 있습니다.</p>
+</div>
 
 <h2 id="s1">1. 상태 확인</h2>
 <p>먼저 아무것도 바꾸지 않는 읽기 전용 명령으로 현재 상태를 확인했습니다. 스크립트가 있는 폴더에서 실행합니다.</p>

@@ -25,6 +25,12 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css">
+<style>
+.prose .coupang-disclosure{font-size:18px;line-height:1.45;font-weight:600;color:#0b4fc4;background:#f3f6fd;border:none;border-left:3px solid #0b4fc4;border-radius:4px;padding:7px 12px;margin:0 0 1.1em}
+.prose .coupang-disclosure b{color:#0b4fc4;margin-right:4px}
+:root[data-theme="dark"] .prose .coupang-disclosure,:root[data-theme="dark"] .prose .coupang-disclosure b{color:#a9c6ff}
+:root[data-theme="dark"] .prose .coupang-disclosure{background:#172033;border-color:#2c3d63}
+</style>
 <link rel="stylesheet" href="../comments.css">
 <style>
 /* 초안 전용: 사진과 소요 시간 */
@@ -60,6 +66,7 @@
   <p class="back"><a href="../posts.html">← 글</a></p>
   <header class="post-head"><h1>[BMW F30] 목적지 없이도 카플레이 단속카메라 안내음 나오게 하기 (iDrive 6 · NBT Evo)</h1><p class="p-meta"><time datetime="2026-12-18">2026.12.18</time><span class="p-cat">헤드유닛 소프트웨어 수정</span></p></header>
   <div class="prose">
+<p class="coupang-disclosure"><b>[광고]</b> 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 <p class="lede">BMW iDrive 6(NBT Evo)에서 카플레이 내비를 켜 놓고 목적지를 정하지 않으면 단속카메라 근처에서도 안내음이 나지 않습니다. 이 때문에 내비 안내를 끄고 다니다가 카메라에 단속된 적도 있습니다.</p>
 <p>늘 다니던 아는 길이라도 갑자기 새 단속카메라가 생겨 있을 수 있고, 그렇다고 탈 때마다 일일이 목적지를 찍어 안내를 켜고 다니기도 번거롭습니다. 특히 목적지 없이 가볍게 드라이브할 때 경로 안내까지 켜 두면 계속 울리는 음성 때문에 꽤 시끄럽습니다. 그래서 헤드유닛의 <code>Connectivity</code> 파일에서 4바이트만 바꿔, 목적지 없이도 단속카메라 경고음이 나오게 한 과정을 순서대로 정리했습니다.</p>
 <p class="note">짧은 요약 영상은 <a href="https://www.instagram.com/reel/DhFRKt0vkEz/" rel="noopener" target="_blank">인스타그램 릴스</a>와 <a href="https://youtube.com/shorts/_2i2ND8E3wg" rel="noopener" target="_blank">유튜브 쇼츠</a>에서 보실 수 있습니다.</p>
@@ -102,11 +109,14 @@
 <h2 id="s0">0. 준비</h2>
 <p class="step-time">걸리는 시간: 약 10분 정도 (집에서 미리, 처음 설치할 때)</p>
 <ul>
-<li>맥북 (이 글은 M2 맥북 기준입니다)</li>
-<li>ENET 케이블 (OBD 연결용)과 랜포트가 있는 USB 허브</li>
-<li>FAT32로 포맷한 USB 메모리 하나 (2차 백업용)</li>
+<li><a href="https://link.coupang.com/a/jH0gbjHqSW" target="_blank" rel="noopener noreferrer sponsored">맥북</a> (이 글은 M2 맥북 기준입니다)</li>
+<li><a href="https://link.coupang.com/a/jH0jEM3lN6" target="_blank" rel="noopener noreferrer sponsored">ENET 케이블</a> (OBD 연결용)과 랜포트가 있는 <a href="https://link.coupang.com/a/jH0nNGUUnZ" target="_blank" rel="noopener noreferrer sponsored">USB 허브</a></li>
+<li>FAT32로 포맷한 <a href="https://link.coupang.com/a/jH0s5wfWJU" target="_blank" rel="noopener noreferrer sponsored">USB 메모리</a> 하나 (2차 백업용)</li>
 </ul>
 <figure class="portrait"><img src="images/01_prep_macbook_enet.jpg" alt="트렁크 위에 올려 둔 맥북과 ENET 케이블, 랜포트가 있는 USB 허브" loading="lazy"><figcaption>준비물: 맥북, ENET 케이블, 랜포트가 있는 USB 허브.</figcaption></figure>
+<div class="callout coupang-note">
+<p>제가 작업에 쓴 장비와 같거나 비슷한 사양의 제품을 참고용으로 걸어 둔 링크라서, 실제로 쓴 모델과 정확히 같지는 않을 수 있습니다.</p>
+</div>
 <p>집에서 미리 설치해 둡니다.</p>
 <p><span class="tag">맥</span></p>
 <pre><code>brew install --cask temurin@21 ghidra
