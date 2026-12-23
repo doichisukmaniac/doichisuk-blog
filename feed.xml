@@ -5,8 +5,16 @@
     <link>https://doichisukmaniac.github.io/doichisuk-blog/</link>
     <description>2018 BMW F30 320d를 좋아해서 남기는 기록입니다.</description>
     <language>ko</language>
-    <lastBuildDate>Tue, 23 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 15:30:00 +0900</lastBuildDate>
     <atom:link href="https://doichisukmaniac.github.io/doichisuk-blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>[BMW F30] 320d 배터리 셀프 교체 + 비머링크(BimmerLink) 등록</title>
+      <link>https://doichisukmaniac.github.io/doichisuk-blog/posts/f30-battery-diy.html</link>
+      <guid isPermaLink="true">https://doichisukmaniac.github.io/doichisuk-blog/posts/f30-battery-diy.html</guid>
+      <pubDate>Wed, 23 Dec 2026 15:30:00 +0900</pubDate>
+      <category>셀프 정비</category>
+      <description>2018 BMW F30 320d 배터리를 156,590km에서 바르타 AGM LN5 95Ah로 직접 교체하고, ENET 케이블로 비머링크(BimmerLink)에 연결해 배터리 등록(90Ah AGM)까지 마친 기록. 단자 너트, 꽉 물린 마이너스 단자, 아래 고정 브라켓처럼 직접 갈면서 겪은 시행착오 정리.</description>
+    </item>
     <item>
       <title>[BMW] 카플레이 HUD 연동, 내 차도 되나요? (릴스 댓글 116개 FAQ 총정리)</title>
       <link>https://doichisukmaniac.github.io/doichisuk-blog/posts/carplay-hud-faq.html</link>

@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+<meta name="description" content="2018 BMW F30 320d 배터리를 156,590km에서 바르타 AGM LN5 95Ah로 직접 교체하고, ENET 케이블로 비머링크(BimmerLink)에 연결해 배터리 등록(90Ah AGM)까지 마친 기록. 단자 너트, 꽉 물린 마이너스 단자, 아래 고정 브라켓처럼 직접 갈면서 겪은 시행착오 정리. BMW 배터리 교체, F30 셀프 정비.">
+<meta name="keywords" content="BMW 배터리 교체, F30 배터리 교체, 320d 배터리, 셀프 정비, 비머링크, BimmerLink 배터리 등록, AGM 배터리, LN5, 독썩매니악">
+<link rel="canonical" href="https://doichisukmaniac.github.io/doichisuk-blog/posts/f30-battery-diy.html">
+<meta property="og:site_name" content="독썩매니악">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="[BMW F30] 320d 배터리 셀프 교체 + 비머링크(BimmerLink) 등록 · 독썩매니악">
+<meta property="og:description" content="2018 BMW F30 320d 배터리를 156,590km에서 바르타 AGM LN5 95Ah로 직접 교체하고 비머링크(BimmerLink)로 등록한 기록. 직접 갈면서 겪은 시행착오 정리.">
+<meta property="og:url" content="https://doichisukmaniac.github.io/doichisuk-blog/posts/f30-battery-diy.html">
+<meta property="og:image" content="https://doichisukmaniac.github.io/doichisuk-blog/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[BMW F30] 320d 배터리 셀프 교체 + 비머링크(BimmerLink) 등록 · 독썩매니악">
+<meta name="twitter:description" content="2018 BMW F30 320d 배터리를 156,590km에서 바르타 AGM LN5 95Ah로 직접 교체하고 비머링크(BimmerLink)로 등록한 기록. 직접 갈면서 겪은 시행착오 정리.">
+<meta name="twitter:image" content="https://doichisukmaniac.github.io/doichisuk-blog/assets/og-default.png">
+<link rel="alternate" type="application/rss+xml" title="독썩매니악 RSS" href="https://doichisukmaniac.github.io/doichisuk-blog/feed.xml">
+<title>[BMW F30] 320d 배터리 셀프 교체 + 비머링크(BimmerLink) 등록 · 독썩매니악</title>
+<script>try{var q=new URLSearchParams(location.search.slice(1)).get('theme')||(location.hash.match(/theme=(dark|light)/)||[])[1];var t=q||localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+.prose .coupang-disclosure{font-size:18px;line-height:1.45;font-weight:600;color:#0b4fc4;background:#f3f6fd;border:none;border-left:3px solid #0b4fc4;border-radius:4px;padding:7px 12px;margin:0 0 1.1em}
+.prose .coupang-disclosure b{color:#0b4fc4;margin-right:4px}
+:root[data-theme="dark"] .prose .coupang-disclosure,:root[data-theme="dark"] .prose .coupang-disclosure b{color:#a9c6ff}
+:root[data-theme="dark"] .prose .coupang-disclosure{background:#172033;border-color:#2c3d63}
+</style>
+<link rel="stylesheet" href="../comments.css">
+<style>
+/* 사진 크기: 세로 사진은 가운데 정렬, 높이 제한 */
+.prose figure{margin:1.8em 0 2em;break-inside:avoid;page-break-inside:avoid}
+.prose figure img{display:block;width:auto;max-width:100%;max-height:440px;height:auto;margin:0 auto;border-radius:6px}
+.prose figure.portrait img{max-width:min(100%,380px);max-height:440px}
+.prose figcaption{margin-top:.6em;font-size:13px;color:var(--muted);line-height:1.6;text-align:center}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <button class="theme" type="button" aria-label="밝게/어둡게 전환" onclick="var d=document.documentElement;var n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}"><svg class="light-only" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="dark-only" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+</header>
+<div class="wrap mast">
+  <a class="mast-profile" href="../index.html" aria-label="독썩매니악 홈">
+    <img class="mast-icon light-only" src="../assets/icon_light.svg" alt="DSC OFF 아이콘, F30 후면">
+    <img class="mast-icon dark-only" src="../assets/icon_dark.svg" alt="DSC OFF 아이콘, F30 후면">
+  </a>
+  <a class="mast-name" href="../index.html">독썩매니악</a>
+  <p class="mast-tag">2018 BMW F30 320d를 좋아해서 남기는 기록입니다.</p>
+  <nav class="nav mast-nav" aria-label="주요"><a href="../index.html">홈</a><a href="../posts.html" aria-current="page">글</a><a href="../record.html">기록</a><a href="../about.html">어떻게</a></nav>
+  <div class="mstripe" aria-hidden="true"></div>
+</div>
+<main class="wrap" id="main">
+<article class="post">
+  <p class="back"><a href="../posts.html">← 글</a></p>
+  <header class="post-head"><h1>[BMW F30] 320d 배터리 셀프 교체 + 비머링크(BimmerLink) 등록</h1><p class="p-meta"><time datetime="2026-12-22">2026.12.22</time><span class="p-cat">셀프 정비</span></p></header>
+
+  <div class="prose">
+<p class="coupang-disclosure"><b>[광고]</b> 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+<p class="lede">2026년 12월 22일(화) 저녁, 주행거리 156,590km에서 2018 BMW F30 320d의 배터리를 직접 교체했습니다. 배터리는 바르타 AGM LN5 95Ah(<code>595 901 090</code>)로 바꿨고, 교체 뒤에는 ENET 케이블을 USB-C 이더넷 어댑터로 아이폰에 연결해 비머링크(BimmerLink)에서 배터리 등록까지 마쳤습니다.</p>
+<p>처음 해 보는 작업이라 막히는 곳이 몇 군데 있었습니다. 단자 너트가 어느 이상 안 풀려서 힘을 더 줘야 하나 고민했고, 마이너스 단자는 너트를 다 풀었는데도 꿈쩍하지 않았습니다. 아래 고정 브라켓은 다시 끼우는 게 생각보다 어려웠습니다. 순서대로 정리하면서, 제가 겪은 시행착오는 따로 한 항목에 모았습니다.</p>
+<div class="facts">
+  <div><b>156,590km</b><span>교체 당시 주행거리</span></div>
+  <div><b>AGM 95Ah</b><span>바르타 AGM LN5 · <code>595 901 090</code> · 12V 900A</span></div>
+  <div><b>177,000원</b><span>배터리 162,000원 + 배송비 15,000원</span></div>
+  <div><b>BimmerLink</b><span>ENET 케이블로 배터리 등록 (90Ah AGM)</span></div>
+</div>
+<nav class="toc" aria-label="목차"><b>순서</b>
+<ul>
+<li><a href="#before">시작하기 전에</a></li>
+<li><a href="#s1">1. 배터리 사양 선택 기준</a></li>
+<li><a href="#s2">2. 준비물 및 필요 공구</a></li>
+<li><a href="#s3">3. 트렁크 배터리 교체 순서</a></li>
+<li><a href="#s4">4. 직접 갈면서 겪은 시행착오</a></li>
+<li><a href="#s5">5. 비머링크(BimmerLink) 배터리 등록</a></li>
+<li><a href="#s6">6. 배터리 셀프 교체, 이런 분께 추천 / 비추천 &amp; 사설 비용 비교</a></li>
+<li><a href="#s7">7. 마무리하며</a></li>
+</ul></nav>
+
+<h2 id="before">시작하기 전에</h2>
+<p>F30은 배터리가 엔진룸이 아니라 트렁크 바닥 오른쪽에 들어 있습니다. 트렁크 바닥 커버를 걷어 내면 배터리에 접근할 수 있어서, 공구만 있으면 혼자서도 교체할 수 있는 구조입니다. BMW는 배터리를 바꾼 뒤 차량에 새 배터리를 달았다고 알려 주는 <b>배터리 등록</b>을 해야 하는데, 저는 ENET 케이블과 아이폰의 BimmerLink 앱으로 했습니다.</p>
+<figure class="portrait"><img src="images/battery-02-old-battery-before-removal.jpg" alt="탈거 전 트렁크 배터리 자리에 들어 있는 기존 배터리와 빨간 플러스 단자 커버" loading="lazy"><figcaption>탈거 전, 트렁크 배터리 자리에 들어 있던 기존 배터리. 위쪽에 빨간 플러스(+) 단자 커버가 보입니다.</figcaption></figure>
+<p>기존 배터리는 BMW 순정 바르타 <b>12V 90Ah AGM</b>이었습니다. BimmerLink에서 이전 배터리 교체 시 주행거리가 <code>-</code>로 남아 있어서, 출고 때 달린 배터리 그대로였던 것으로 보입니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>항목</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td>차량</td><td>2018 BMW F30 320d (B47)</td></tr>
+<tr><td>교체일 / 주행거리</td><td>2026년 12월 22일 (화) 저녁 / 156,590km</td></tr>
+<tr><td>기존 배터리</td><td>BMW 순정 바르타 12V 90Ah 900A AGM (<code>S: 61 21 9 358 616</code>)</td></tr>
+<tr><td>새 배터리</td><td>바르타 AGM LN5 · 12V 95Ah 900A (품번 <code>595 901 090</code>)</td></tr>
+<tr><td>구매처</td><td><a href="https://smartstore.naver.com/daegubattery/products/11862954616" rel="noopener">네이버 스마트스토어 책임밧데리</a></td></tr>
+<tr><td>등록 장비</td><td>ENET 케이블 + USB-C 이더넷 어댑터 + 아이폰 BimmerLink</td></tr>
+<tr><td>등록 결과</td><td>90Ah AGM, 마지막 배터리 교체 시 주행거리 156,590km</td></tr>
+</tbody></table></div>
+
+<h2 id="s1">1. 배터리 사양 선택 기준</h2>
+<h3>F30 320d에 맞는 규격</h3>
+<p>배터리를 고를 때 확인한 조건은 네 가지였습니다.</p>
+<ul>
+<li><b>AGM</b> — F30은 마이너스 단자에 배터리 상태를 감시하는 IBS(지능형 배터리 센서)가 있고 스탑앤고(오토 스탑) 기능이 있어서, 순정처럼 AGM 배터리를 써야 합니다.</li>
+<li><b>LN5 (DIN H8)</b> — 크기 <code>353×175×190mm</code> 규격입니다. 트렁크 배터리 자리에 맞고 바닥 고정 브라켓으로 잡을 수 있는 크기여야 합니다.</li>
+<li><b>L타입 (+단자 우측)</b> — 단자 위치가 기존 배선과 맞아야 합니다. L타입은 위에서 봤을 때 플러스(+) 단자가 오른쪽에 있습니다.</li>
+<li><b>95Ah (순정 90Ah 호환)</b> — BMW 순정 AGM(LN5 규격)은 90Ah로 나오지만 시중 바르타 LN5는 같은 크기·같은 AGM 타입에 95Ah로 나옵니다. BMW 차량 시스템의 배터리 용량 설정 자체가 <b>80Ah / 90Ah / 105Ah</b> 단위로 끊어지기 때문에, 90Ah에서 95Ah로 바꿀 때는 따로 용량 코딩을 건드릴 필요 없이 기존 <code>90 Ah AGM</code> 설정 그대로 BimmerLink에서 교체 등록만 하면 됩니다.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>항목</th><th>바르타 AGM LN5 95Ah</th></tr></thead>
+<tbody>
+<tr><td>품번</td><td><code>595 901 090</code></td></tr>
+<tr><td>규격</td><td>LN5 · DIN H8 · L타입 (+단자 우측)</td></tr>
+<tr><td>크기</td><td>353×175×190mm</td></tr>
+<tr><td>전압 / 용량</td><td>12V / 95Ah</td></tr>
+<tr><td>CCA</td><td>900A</td></tr>
+<tr><td>호환</td><td>순정 90Ah AGM과 동급 호환</td></tr>
+</tbody></table></div>
+
+<h3>국내생산 바르타를 고른 이유</h3>
+<p>같은 LN5 AGM 95Ah 규격에 성능도 맞는 조건에서 가격이 더 합리적인 국내생산 바르타 AGM을 골랐습니다. 폐배터리 반납 조건이고, <code>10mm 스패너 + 13mm T복스</code>를 무료로 빌려주는 옵션이 있어서 공구를 따로 사지 않아도 된다는 점도 좋았습니다.</p>
+<figure><img src="images/battery-01-old-battery-tools.jpg" alt="박스에 담긴 탈거한 기존 배터리와 대여 공구(T복스, 스패너), 개인 일자드라이버" loading="lazy"><figcaption>탈거한 기존 배터리를 박스에 담은 모습. 배터리와 함께 빌린 T복스, 스패너와 개인 공구인 일자드라이버가 위에 놓여 있습니다.</figcaption></figure>
+
+<h3>구매처와 비용</h3>
+<p><a href="https://smartstore.naver.com/daegubattery/products/11862954616" rel="noopener">네이버 스마트스토어 책임밧데리</a>에서 구매했습니다.</p>
+<p>네이버 스마트스토어에서 구매할 때도 교체 공구를 무료로 빌려줬고, 쿠팡에서 살 때도 구매 시 공구 대여 여부와 폐배터리 반납/미반납 옵션을 선택할 수 있습니다 (<a href="https://link.coupang.com/a/jH2qDH0pie" target="_blank" rel="noopener noreferrer sponsored">바르타 AGM LN5 95Ah 배터리</a>).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>항목</th><th class="num">금액</th></tr></thead>
+<tbody>
+<tr><td>바르타 AGM 95Ah LN5 (폐배터리 반납 조건)</td><td class="num">162,000원</td></tr>
+<tr><td>배송비</td><td class="num">15,000원</td></tr>
+</tbody>
+<tfoot><tr><td>합계</td><td class="num">177,000원</td></tr></tfoot>
+</table></div>
+
+<h2 id="s2">2. 준비물 및 필요 공구</h2>
+<h3>무료 대여 공구</h3>
+<ul>
+<li><code>10mm 스패너</code> — 플러스(+)·마이너스(-) 단자 너트, 상단 고정 바</li>
+<li><code>13mm T복스</code> — 아래 고정 브라켓 볼트</li>
+</ul>
+<p>공구를 빌리지 않고 따로 준비한다면 단자 너트와 상단 고정 바에는 <a href="https://link.coupang.com/a/jH2tbIkGmO" target="_blank" rel="noopener noreferrer sponsored">10mm T복스 렌치</a>, 아래 고정 브라켓 볼트에는 긴 <a href="https://link.coupang.com/a/jH2vdaZ748" target="_blank" rel="noopener noreferrer sponsored">13mm T복스 렌치</a>가 필요합니다.</p>
+<h3>직접 준비한 것</h3>
+<ul>
+<li>일자드라이버 — 대여 공구가 아니라 제가 쓰던 개인 공구입니다. 10mm 너트를 풀었는데도 단자 클램프가 뻑뻑해서 잘 빠지지 않을 때, 클램프 틈에 넣어 살짝 벌리는 용도로 필요했습니다. 미리 준비해 두면 좋습니다.</li>
+<li>수건 — 트렁크 걸쇠 위에 걸어 두어 트렁크가 잠기지 않게 하는 용도 (<a href="https://link.coupang.com/a/jH2IEna7ci" target="_blank" rel="noopener noreferrer sponsored">세차 타월</a>)</li>
+<li><a href="https://link.coupang.com/a/jH2DK6ud2G" target="_blank" rel="noopener noreferrer sponsored">절연 장갑</a> — 단자를 다룰 때 끼면 좋은 작업용 장갑</li>
+<li><a href="https://link.coupang.com/a/jH0jEM3lN6" target="_blank" rel="noopener noreferrer sponsored">ENET 케이블</a> + <a href="https://link.coupang.com/a/jH0nNGUUnZ" target="_blank" rel="noopener noreferrer sponsored">USB-C 이더넷 허브</a> — 아이폰을 차량 OBD 단자에 연결</li>
+<li><a href="https://link.coupang.com/a/jH2ydKnBYa" target="_blank" rel="noopener noreferrer sponsored">아이폰</a>, <a href="https://link.coupang.com/a/jH5mt64KRg" target="_blank" rel="noopener noreferrer sponsored">갤럭시 Z 폴드8</a> 또는 <a href="https://link.coupang.com/a/jH0gbjHqSW" target="_blank" rel="noopener noreferrer sponsored">맥북</a> (BimmerLink 설치) — BimmerLink는 아이폰·안드로이드 스마트폰과 애플 실리콘 맥북(M1 이상)에서 쓸 수 있고, 윈도우 노트북은 지원하지 않습니다.</li>
+<li>(대안) <a href="https://link.coupang.com/a/jH2AoRFkjY" target="_blank" rel="noopener noreferrer sponsored">Vgate 무선 OBD 어댑터</a> — ENET 케이블 대신 무선으로 BimmerLink를 연결할 때</li>
+</ul>
+<div class="callout coupang-note">
+<p>제가 작업에 쓴 장비와 같거나 비슷한 사양의 제품을 참고용으로 걸어 둔 링크라서, 실제로 쓴 모델과 정확히 같지는 않을 수 있습니다.</p>
+</div>
+<figure class="portrait"><img src="images/battery-12-enet-cable-adapter.jpg" alt="손에 든 USB-C 이더넷 어댑터와 노란색 ENET 케이블" loading="lazy"><figcaption>배터리 등록에 쓴 ENET 케이블과 USB-C 이더넷 어댑터. 어댑터로 아이폰에 ENET 케이블을 연결했습니다.</figcaption></figure>
+
+<h2 id="s3">3. 트렁크 배터리 교체 순서</h2>
+<div class="callout warn">
+<p><b>작업 전 안전 수칙</b></p>
+<ul>
+<li>시동을 끈 뒤 차량이 안정될 때까지 기다렸다가 작업합니다.</li>
+<li><b>트렁크 잠김 방지용 수건을 트렁크 래치(걸쇠) 위에 걸어 둡니다.</b> 배터리를 분리한 상태에서 트렁크가 닫히면 다시 열기가 매우 번거롭습니다.</li>
+<li>배터리 무게가 25kg 안팎입니다. 들어 올릴 때 허리를 조심하세요.</li>
+<li>따라 하다 생기는 문제는 각자 책임입니다.</li>
+</ul>
+</div>
+<p>아래 순서대로 따라오시면 이 글만 보고도 탈거부터 장착까지 끝낼 수 있도록, 단계마다 무엇을 풀고 어디에 두는지까지 적었습니다. 전체 흐름은 <b>커버 탈거 → 단자 분리(&minus; 먼저) → 가스 배출 호스 분리 → 고정 바·브라켓 분리 → 기존 배터리 꺼내기 → ㄱ자 연결구·마개 옮겨 꽂기 → 새 배터리 안착 → 고정 → 가스 배출 호스 재체결 → 단자 연결(+ 먼저) → 비머링크 등록</b>입니다.</p>
+
+<h3>STEP 1. 트렁크 커버 탈거 &amp; 볼트·브라켓 정리 팁</h3>
+<ol>
+<li>트렁크 바닥 매트를 걷어 냅니다.</li>
+<li>트렁크 오른쪽, 배터리 위를 덮고 있는 <b>우측 커버(수납 트레이)</b>를 들어 올려 빼냅니다. 커버를 벗기면 배터리와 단자, 위를 가로지르는 검은색 고정 바가 드러납니다.</li>
+</ol>
+<div class="callout">
+<p><b>실전 팁 — 떼어낸 커버를 작업대로 쓰세요.</b> 빼낸 트렁크 우측 커버는 안쪽이 트레이처럼 되어 있어서, 작업 중 떼어낸 부품을 모아 두기에 딱 좋습니다. 저는 여기에 <b>상단 검은색 고정 바</b>, 그 바를 고정하던 <b>와셔 볼트 2개</b>, <b>하단 은색 고정 브라켓(<code>7 612 860 - 03 BMW</code>)</b>과 브라켓을 고정하던 <b>13mm 볼트</b>를 한곳에 모아 두었습니다. 트렁크 바닥 카펫 위에 두면 굴러가서 찾기 쉬운데, 이렇게 모아 두면 분실 걱정이 없고 다시 조립할 때 필요한 부품을 바로 집어 쓸 수 있어 훨씬 편합니다. 단자 너트는 클램프에 붙어 있는 구조라 따로 떨어지지 않습니다.</p>
+</div>
+<figure class="portrait"><img src="images/battery-15-trunk-cover-parts-tray.jpg" alt="떼어낸 트렁크 우측 커버 위에 모아 둔 상단 검은색 고정 바와 와셔 볼트 2개, 하단 은색 고정 브라켓과 13mm 볼트" loading="lazy"><figcaption>떼어낸 트렁크 우측 커버를 작업대 삼아 부품을 모아 둔 모습. 위쪽은 상단 검은색 고정 바와 와셔 볼트 2개, 아래쪽은 하단 은색 고정 브라켓(<code>7 612 860 - 03 BMW</code>)과 13mm 볼트입니다.</figcaption></figure>
+
+<h3>STEP 2. 단자 분리 (마이너스(&minus;) 먼저, 플러스(+) 나중)</h3>
+<ol>
+<li><b>마이너스(&minus;) 단자를 먼저 분리합니다.</b> 마이너스 단자 클램프의 너트를 10mm로 풉니다. <b>단자 너트는 끝까지 빠지지 않도록 되어 있으니, 억지로 끝까지 빼려고 힘을 줄 필요는 없습니다.</b> 클램프가 헐거워져 단자를 들어 올릴 수 있을 만큼만 풀면 됩니다.</li>
+<li>단자를 위로 뽑아냅니다.</li>
+<li>뽑아낸 마이너스 단자는 배터리 기둥이나 차체에 다시 닿지 않게 <b>옆에 치워 두고, 가능하면 세차타올로 감싸 둡니다.</b></li>
+<li><b>플러스(+) 쪽 빨간 커버</b>를 열고, 10mm 너트를 같은 요령으로 단자가 헐거워질 때까지만 풉니다. 플러스 단자 옆에는 검은색 보조 커넥터가 함께 물려 있습니다.</li>
+<li>빨간 배전박스를 통째로 들어 올려 옆으로 젖혀 둡니다. 이쪽도 금속 부분에 닿지 않게 치워 두거나 세차타올로 감싸 두면 쇼트를 막을 수 있습니다.</li>
+</ol>
+<div class="callout">
+<p><b>실전 팁 — 클램프가 뻑뻑해서 단자가 안 빠질 때.</b> 10mm 너트를 느슨하게 풀었는데도 단자 클램프가 뻑뻑해서 안 빠질 수 있습니다. 이럴 때는 <b>일자드라이버를 클램프의 갈라진 틈 사이에 넣어 살짝 벌린 뒤, 단자 몸통을 잡고 좌우로 살살 돌리면서(흔들면서) 위로 빼면</b> 수월하게 빠집니다. 저는 이 작업 때문에 개인 일자드라이버를 따로 챙겨 갔습니다. 플러스(+) 쪽 단자도 같은 요령으로 빼면 됩니다.</p>
+</div>
+<figure><img src="images/battery-03-positive-terminal.jpg" alt="빨간 플러스 단자 커버를 열고 플러스 단자 너트와 검은색 보조 커넥터를 손가락으로 가리키는 모습" loading="lazy"><figcaption>빨간 커버를 연 플러스(+) 단자. 장갑 낀 손가락이 가리키는 곳이 10mm 단자 너트이고, 옆에 검은색 보조 커넥터가 함께 물려 있습니다.</figcaption></figure>
+
+<h3>STEP 3. 가스 배출 호스 분리</h3>
+<ol>
+<li>배터리 <b>플러스(+) 쪽 옆면</b>을 봅니다. 배터리 옆면 가스 구멍에 검은색 <b>ㄱ자 연결구(엘보)</b>가 꽂혀 있고, 그 연결구 끝에 차량 쪽 <b>가스 배출 호스</b>가 끼워져 있습니다.</li>
+<li>호스와 ㄱ자 연결구가 만나는 부분을 손으로 잡고, 호스를 연결구에서 바깥쪽으로 당겨 빼냅니다. 공구 없이 손으로 빠집니다.</li>
+<li>빼낸 호스는 다시 꽂을 때 찾기 쉽게 배터리 옆쪽으로 젖혀 둡니다. <b>ㄱ자 연결구는 배터리에 꽂힌 채로 두어도 됩니다.</b> 기존 배터리를 꺼낸 뒤 밖에서 빼서 새 배터리로 옮기는 편이 훨씬 편합니다.</li>
+</ol>
+<div class="callout">
+<p>가스 배출 호스는 배터리에서 나오는 가스를 차 밖으로 빼 주는 호스입니다. 다시 조립할 때 꼭 연결해야 하니, 빼 둔 호스가 어디 있는지 기억해 두세요.</p>
+</div>
+
+<h3>STEP 4. 고정 바·브라켓 분리 &amp; 기존 배터리 꺼내기</h3>
+<ol>
+<li><b>상단 고정 바 분리:</b> 배터리 위를 가로지르는 검은색 고정 바의 양쪽 와셔 볼트 2개를 <b>10mm</b> 공구로 풀어 빼냅니다. 고정 바와 볼트 2개는 STEP 1에서 말한 트렁크 커버 위에 모아 둡니다.</li>
+<li><b>하단 고정 브라켓 분리:</b> 배터리 아래쪽 바닥 모서리를 누르고 있는 은색 고정 브라켓의 볼트를 <b>13mm 긴 T복스</b>로 풀어 빼냅니다. 브라켓과 13mm 볼트도 커버 위에 함께 모아 둡니다.</li>
+<li><b>기존 배터리 꺼내기:</b> 배터리 윗면의 접이식 손잡이를 세우고, 약 25kg 무게의 배터리를 <b>수직으로</b> 들어 올립니다. 허리를 숙이기보다 무릎을 굽혀 드는 편이 안전합니다.</li>
+<li>꺼낸 배터리는 ㄱ자 연결구를 옮기기 편하도록 평평한 곳에 세워 둡니다.</li>
+</ol>
+<figure class="portrait"><img src="images/battery-16-old-battery-lifted-out.jpg" alt="트렁크에서 들어내 밖에 내려놓은 기존 BMW 순정 바르타 배터리" loading="lazy"><figcaption>트렁크에서 들어낸 기존 BMW 순정 바르타 배터리. 옆에 떼어낸 상단 고정 바와 공구가 보입니다.</figcaption></figure>
+<figure><img src="images/battery-04-empty-battery-bay.jpg" alt="배터리를 들어낸 뒤 비어 있는 트렁크 배터리 자리" loading="lazy"><figcaption>기존 배터리를 들어낸 뒤 비어 있는 트렁크 배터리 자리. 바닥의 검은 받침과, 옆으로 치워 둔 플러스(+)·마이너스(&minus;) 배선이 보입니다.</figcaption></figure>
+
+<h3>STEP 5. ㄱ자 가스 연결구 &amp; 반대쪽 마개 옮겨 꽂기 (핵심!)</h3>
+<p>기존 배터리를 꺼내 보면 <b>플러스(+) 쪽 옆면에 검은색 ㄱ자 연결구가 그대로 꽂혀</b> 있습니다. 이 연결구와 반대쪽 마개는 새 배터리에 그대로 옮겨 써야 하는 부품이라, 새 배터리를 넣기 전에 먼저 챙겨야 합니다.</p>
+<figure><img src="images/battery-17-old-oem-top-vent-elbow-attached.jpg" alt="위에서 내려다본 기존 BMW 순정 바르타 90Ah AGM 배터리, 플러스 쪽 옆면에 ㄱ자 가스 연결구가 꽂혀 있음" loading="lazy"><figcaption>위에서 내려다본 기존 BMW 순정 바르타 <code>12V 90Ah 900A</code> AGM 배터리(<code>S: 61 21 9 358 616</code>, <code>AW: 61 21 6 924 022</code>). 오른쪽 플러스(+) 쪽 옆면에 검은색 ㄱ자 가스 연결구가 꽂혀 있습니다.</figcaption></figure>
+<ol>
+<li><b>ㄱ자 연결구 빼기:</b> 기존 배터리 플러스(+) 쪽 옆면 구멍에 꽂힌 <b>검은색 ㄱ자 가스 연결구</b>를 손으로 잡고 바깥쪽으로 당겨 빼냅니다. ㄱ자 연결구는 손으로 쉽게 빠집니다.</li>
+<li><b>새 배터리에 미리 꽂기:</b> 빼낸 ㄱ자 연결구를 <b>새 바르타 LN5 배터리의 같은 위치(플러스(+) 쪽) 옆면 구멍</b>에 꾹 눌러 끝까지 꽂아 둡니다. 트렁크 안은 좁아서 배터리를 넣은 뒤에 꽂으려면 손이 잘 들어가지 않습니다. <b>넣기 전에 밖에서 미리 꽂아 두는 것</b>이 훨씬 편합니다.</li>
+<li><b>반대쪽 마개 확인:</b> 새 배터리의 <b>마이너스(&minus;) 쪽 옆면 가스 구멍</b>을 보고, <b>흰색/회색 마개</b>로 막혀 있는지 확인합니다. 한쪽(플러스 쪽)만 호스로 가스가 빠지고, 반대쪽은 막혀 있어야 합니다.</li>
+<li>새 배터리의 반대쪽 구멍이 비어 있다면, 새 배터리 단자 보호캡 옆에 붙어 있는 새 마개를 떼어 막거나, 기존 배터리 마이너스(&minus;) 쪽의 하얀 마개를 빼서 막아 줍니다. 기존 배터리의 하얀 마개는 잘 빠지지 않는데, 새 배터리에 마개가 이미 있거나 새 마개가 함께 들어 있다면 굳이 빼지 않아도 됩니다(시행착오 ③ 참고).</li>
+</ol>
+<figure><img src="images/battery-18-pulling-vent-elbow.jpg" alt="기존 배터리 플러스 쪽 옆면 구멍에서 ㄱ자 가스 연결구를 손으로 빼내는 모습" loading="lazy"><figcaption>기존 배터리 플러스(+) 쪽 옆면 구멍에서 검은색 ㄱ자 가스 연결구를 손으로 빼내는 모습.</figcaption></figure>
+<figure><img src="images/battery-05-old-oem-label-vent-elbow.jpg" alt="탈거한 기존 BMW 순정 바르타 배터리 라벨(12V 90Ah 900A AGM)과 빼 둔 ㄱ자 가스 호스 연결구" loading="lazy"><figcaption>기존 배터리에서 빼낸 ㄱ자 가스 연결구. 라벨에 <code>12V 90Ah 900A (EN/GS)</code>, <code>AGM</code>, <code>S: 61 21 9 358 616</code>이 적혀 있습니다.</figcaption></figure>
+<figure><img src="images/battery-09-new-varta-vent-elbow.jpg" alt="새 바르타 AGM 배터리 옆면에 꽂힌 ㄱ자 가스 호스 연결구" loading="lazy"><figcaption>새 바르타 AGM 배터리 옆면에 ㄱ자 가스 연결구를 옮겨 꽂은 모습. 라벨에 <code>LN5 595 901 090</code>, <code>12V 95Ah 900A</code>가 적혀 있습니다.</figcaption></figure>
+<figure class="portrait"><img src="images/battery-06-white-vent-plug.jpg" alt="배터리 옆면 가스 구멍에 끼워진 하얀 마개를 손가락으로 가리키는 모습" loading="lazy"><figcaption>반대쪽(마이너스(&minus;) 쪽) 옆면 가스 구멍에 끼워진 하얀 마개. 이쪽은 막혀 있어야 합니다.</figcaption></figure>
+
+<h3>STEP 6. 새 배터리 안착 &amp; 역순 조립</h3>
+<ol>
+<li><b>방향 먼저 확인:</b> 새 배터리를 넣기 전에 <b>플러스(+)·마이너스(&minus;) 단자 위치</b>와 ㄱ자 연결구를 꽂은 쪽이 차량 배선과 맞는지 확인합니다. 저는 처음에 반대로 넣었다가 25kg이 넘는 배터리를 다시 꺼내고 180도 돌려 넣어야 했습니다(시행착오 ④).</li>
+<li><b>안착:</b> 방향을 맞춘 새 배터리를 트렁크 배터리 자리에 수직으로 내려놓고, 안쪽 벽까지 밀어 자리를 잡습니다.</li>
+<li><b>하단 은색 브라켓 고정 (13mm):</b> 커버 위에 모아 둔 은색 브라켓을 배터리 아래쪽 바닥 모서리에 걸고 13mm 볼트를 조입니다. 90~95Ah(LN5) 배터리는 브라켓 볼트 구멍 두 곳 중 <b>바깥쪽 구멍</b>을 씁니다. 다시 끼우기가 까다로운 부분이라, 요령은 시행착오 ⑤에 따로 정리했습니다.</li>
+<li><b>상단 검은색 고정 바 고정 (10mm):</b> 검은색 고정 바를 배터리 위에 가로로 올리고, 와셔 볼트 2개를 10mm로 조여 배터리가 흔들리지 않게 고정합니다.</li>
+<li><b>가스 배출 호스 재체결:</b> STEP 3에서 빼 두었던 차량 쪽 가스 배출 호스를, 새 배터리에 미리 꽂아 둔 <b>ㄱ자 연결구 끝에 끝까지 밀어 넣어</b> 다시 연결합니다. 호스가 연결구에서 빠지지 않고 끝까지 들어갔는지 손으로 살짝 당겨 확인합니다.</li>
+<li><b>플러스(+) 단자 먼저 연결:</b> 빨간 배전박스를 제자리에 얹고, 단자를 기둥에 끝까지 누른 뒤 10mm 너트를 조이고 빨간 커버를 닫습니다.</li>
+<li><b>마이너스(&minus;) 단자 마지막 연결:</b> 세차타올을 벗기고 단자를 기둥에 끝까지 누른 뒤 10mm 너트를 조입니다. 연결하기 전까지는 마이너스 단자가 기둥에 닿지 않게 주의합니다(시행착오 ⑥).</li>
+<li>수건을 치우고 커버와 매트를 덮은 뒤 시동을 확인합니다. 전원이 끊겼다가 다시 들어오면서 시계가 초기화될 수 있습니다(시행착오 ⑦).</li>
+<li>마지막으로 BimmerLink에서 <b>배터리 교체 등록</b>을 하고 고장 코드를 확인·삭제합니다(5장 참고).</li>
+</ol>
+<figure class="portrait"><img src="images/battery-20-lower-bracket-bolt-holes.jpg" alt="기존 배터리를 꺼낸 뒤 비어 있는 트렁크 배터리 자리 바닥, 하단 고정 브라켓 13mm 볼트를 끼우는 나사 구멍 2개" loading="lazy"><figcaption>하단 은색 브라켓을 13mm 볼트로 고정하는 바닥 나사 구멍. 바닥 나사 구멍 2개 중 <b>오른쪽(바깥쪽) 구멍</b>이 90~95Ah(LN5) 배터리용이고, <b>왼쪽(안쪽) 구멍</b>은 80Ah 배터리용입니다.</figcaption></figure>
+<figure class="portrait"><img src="images/battery-07-battery-tilted-in-bay.jpg" alt="트렁크 배터리 자리에 기울여 넣고 있는 배터리" loading="lazy"><figcaption>배터리를 트렁크 배터리 자리에 기울여 넣는 모습.</figcaption></figure>
+<figure class="portrait"><img src="images/battery-19-gas-hose-reconnected.jpg" alt="새 바르타 LN5 배터리 옆면의 검은색 ㄱ자 연결구에 흰색 가스 배출 호스가 다시 연결된 모습" loading="lazy"><figcaption>가스 배출 호스를 다시 연결한 모습. 새 바르타 LN5 배터리 옆면의 검은색 ㄱ자 연결구에 흰색 가스 배출 호스가 끼워져 있습니다.</figcaption></figure>
+<figure class="portrait"><img src="images/battery-10-new-battery-installed.jpg" alt="트렁크 배터리 자리에 장착을 마친 새 바르타 AGM 배터리" loading="lazy"><figcaption>트렁크 배터리 자리에 장착을 마친 새 바르타 AGM 배터리.</figcaption></figure>
+<div class="callout">
+<p>단자 순서를 기억하기 쉽게 정리하면, <b>뺄 때는 마이너스(&minus;) 먼저, 끼울 때는 플러스(+) 먼저</b>입니다.</p>
+</div>
+
+<h2 id="s4">4. 직접 갈면서 겪은 시행착오</h2>
+<p>순서만 보면 단순해 보이지만, 실제로 해 보니 손이 멈추는 순간이 몇 번 있었습니다. 같은 작업을 하실 분들이 덜 헤매도록 그대로 적어 둡니다.</p>
+
+<h3>① 단자 너트가 어느 이상 안 풀린다</h3>
+<p>플러스(+)·마이너스(-) 단자 너트를 풀다가 <b>일정 이상 풀리지 않아서</b> 그냥 힘을 더 줘서 끝까지 빼야 하나 고민했습니다. 알고 보니 BMW 배터리 단자 너트는 <b>원래 끝까지 빠지지 않도록</b> 끝부분이 막혀 있는 구조입니다. 그래서 너트를 끝까지 빼려고 힘을 줄 필요가 전혀 없습니다. 클램프가 헐거워져서 단자를 들어 올릴 수 있을 만큼만 풀면 충분하고, 그 이상 억지로 돌리지 않아도 됩니다.</p>
+
+<h3>② 너트를 풀었는데 마이너스 단자가 꿈쩍하지 않는다</h3>
+<p>너트를 풀고 나서도 <b>마이너스 단자가 꿈쩍하지 않았습니다.</b> 위로만 당겨서는 빠지지 않았고, 개인 일자드라이버를 단자 클램프의 갈라진 틈 사이에 넣어 살짝 벌린 뒤, 단자 몸통을 잡고 좌우로 살살 돌리면서 위로 당겨서야 빠졌습니다. 오래 물려 있던 단자라 생각보다 시간이 걸렸습니다.</p>
+
+<h3>③ 기존 배터리의 하얀 가스 구멍 마개가 잘 안 빠진다</h3>
+<p>기존 배터리에서 <b>ㄱ자 호스 연결구는 잘 빠졌는데, 반대쪽 하얀 마개는 빼기가 쉽지 않았습니다.</b> 새 배터리에 마개가 따로 있거나 이미 막혀 있다면 굳이 기존 마개를 빼지 않아도 됩니다. 새 바르타 배터리의 플러스(+) 단자 운송용 보호캡 옆에 새 가스 구멍 마개가 붙어 있었습니다.</p>
+<figure class="portrait"><img src="images/battery-06-white-vent-plug.jpg" alt="배터리 옆면 가스 구멍에 끼워진 하얀 마개를 손가락으로 가리키는 모습" loading="lazy"><figcaption>배터리 옆면 가스 구멍에 끼워진 하얀 마개. ㄱ자 연결구와 달리 이쪽은 빼기가 쉽지 않았습니다.</figcaption></figure>
+
+<h3>④ 새 배터리를 반대로 넣었다</h3>
+<p>처음에 새 배터리를 트렁크 자리에 넣을 때 <b>플러스(+)·마이너스(-) 단자 방향을 반대로 넣었습니다.</b> 25kg이 넘는 무거운 배터리를 다시 꺼냈다가, 180도 돌려서 다시 넣어야 했습니다. 넣기 전에 <b>플러스(+)·마이너스(-) 단자 방향과 가스 배출구 위치</b>를 기존 배터리 배선과 맞춰 꼭 먼저 확인하면 이 수고를 줄일 수 있습니다.</p>
+
+<h3>⑤ 아래 고정 브라켓 다시 끼우기</h3>
+<p>새 배터리를 넣고 나서 <b>아래 고정 브라켓을 다시 끼우는 게 어려웠습니다.</b> 바닥 쪽이라 잘 보이지 않고, 브라켓 볼트가 들어갈 구멍도 헷갈렸습니다. 브라켓 볼트 구멍이 두 곳인데, 이번에 넣은 90~95Ah(LN5) 배터리에는 <b>바깥쪽 구멍</b>을 쓰면 됐습니다. 안쪽 구멍은 더 작은 80Ah 배터리용이라고 합니다.</p>
+<figure class="portrait"><img src="images/battery-08-lower-bracket.jpg" alt="배터리 옆 바닥에 놓인 아래 고정 브라켓(612 860-03 BMW)" loading="lazy"><figcaption>배터리 아래쪽을 잡아 주는 아래 고정 브라켓(<code>612 860-03 BMW</code>). 다시 끼우는 게 이번 작업에서 가장 까다로웠습니다.</figcaption></figure>
+
+<h3>⑥ 수건을 치웠다가 마이너스 단자가 닿아 불이 들어왔다</h3>
+<p>고정 작업을 하던 중 수건을 치웠다가 마이너스 단자가 닿으면서 <b>차 안 불이 몇 번 들어왔습니다.</b> 플러스(+)가 연결된 상태에서 마이너스 단자가 기둥에 스치면 잠깐 전원이 들어왔다 꺼질 수 있어서, 연결하기 전까지는 단자가 닿지 않게 옆에 치워 두는 게 좋습니다.</p>
+
+<h3>⑦ 전원이 끊기면서 시계가 초기화되고 경고가 떴다</h3>
+<p>배터리를 분리했다가 다시 연결하니 계기판 시계가 초기화됐고, iDrive에는 <b>&ldquo;CC메시지 시간/날짜를 설정하십시오&rdquo;</b> 알림이 떴습니다. 시간 설정은 iDrive의 <b>내 차량 → iDrive 설정 → 날짜 및 시간</b>에서 합니다.</p>
+<figure class="portrait"><img src="images/battery-11-idrive-time-alert.jpg" alt="iDrive 알림 화면의 'CC메시지 시간/날짜를 설정하십시오'" loading="lazy"><figcaption>배터리 교체 뒤 iDrive에 뜬 &ldquo;CC메시지 시간/날짜를 설정하십시오&rdquo; 알림.</figcaption></figure>
+
+<h2 id="s5">5. 비머링크(BimmerLink) 배터리 등록</h2>
+<h3>왜 등록이 필요한가</h3>
+<p>BMW의 IBS(지능형 배터리 센서)는 기존 배터리의 상태에 맞춰 충전 전압과 전류를 조절합니다. 오래된 배터리에 맞춰져 있던 충전 방식이 새 배터리에도 그대로 적용되면 과충전이나 수명 저하로 이어질 수 있어서, 배터리를 바꾼 뒤에는 배터리 등록을 해 줘야 합니다.</p>
+<h3>등록 순서</h3>
+<ol>
+<li>운전석 아래 OBD 단자에 ENET 케이블을 꽂고, USB-C 이더넷 어댑터로 아이폰에 연결합니다.</li>
+<li>시동은 끄고, 브레이크를 밟지 않은 채 시동 버튼만 눌러 전원을 켭니다.</li>
+<li>BimmerLink에서 OBD 어댑터를 <code>ENET cable</code>로 선택하고 연결합니다.</li>
+<li><code>12 V 배터리</code> 메뉴에서 <code>배터리 교체 등록</code>을 누릅니다.</li>
+<li>등록 조건을 확인합니다. 엔진 꺼짐, 점화 켜짐(위치 2), 엔진 제어 장치의 오류 없음, 메모리에 오류 없음.</li>
+<li>등록이 끝나면 <code>마지막 배터리 교체 시 주행거리</code>가 갱신됐는지 확인합니다.</li>
+</ol>
+<p>저는 ENET 케이블로 연결했지만, 케이블 없이 무선으로 연결하려면 <a href="https://link.coupang.com/a/jH2AoRFkjY" target="_blank" rel="noopener noreferrer sponsored">Vgate 무선 OBD 어댑터</a> 같은 어댑터를 쓰는 방법도 있습니다.</p>
+<figure class="portrait"><img src="images/battery-13-bimmerlink-registered.jpg" alt="BimmerLink 12V 배터리 화면: 90Ah AGM, 충전 상태 65%, 마지막 배터리 교체 시 주행거리 156,590km" loading="lazy"><figcaption>배터리 등록을 마친 BimmerLink 화면. 배터리 유형 <code>90 Ah AGM</code>, 충전 상태 <code>65%</code>, 마지막 배터리 교체 시 주행거리 <code>156,590km</code>로 표시됩니다. 이전 배터리 교체 시 주행거리는 <code>-</code>로 남아 있습니다.</figcaption></figure>
+<p>등록 직후 충전 상태가 <code>65%</code>로 표시돼서 괜찮은 건지 걱정했는데, 교체 직후에는 IBS가 새 배터리 상태를 아직 학습하기 전이라 낮게 보일 수 있다고 합니다.</p>
+
+<h3>고장 코드 확인과 삭제</h3>
+<p>등록한 김에 BimmerLink의 <code>오류 메모리 → 고장 코드</code>를 확인했더니 <b>&ldquo;28개의 오류를 찾음&rdquo;</b>이 떠 있었습니다. 배터리를 뺐다 끼우면서 여러 모듈에 일시적인 오류가 한꺼번에 기록된 것이었습니다. 오른쪽 위 <code>지우기</code>로 삭제한 뒤 다시 확인하니 고장 코드는 남지 않았습니다.</p>
+<figure class="portrait"><img src="images/battery-14-fault-codes.jpg" alt="BimmerLink 고장 코드 목록, 하단에 '28개의 오류를 찾음' 표시" loading="lazy"><figcaption>배터리 교체 뒤 BimmerLink 고장 코드 목록. 여러 모듈에 오류가 기록돼 &ldquo;28개의 오류를 찾음&rdquo;으로 표시됐습니다.</figcaption></figure>
+
+<h2 id="s6">6. 배터리 셀프 교체, 이런 분께 추천 / 비추천 &amp; 사설 비용 비교</h2>
+<h3>추천하는 분</h3>
+<ul>
+<li>BimmerLink 앱을 이미 갖고 있는 분 (앱 자체가 66,000원으로 꽤 비쌉니다)</li>
+<li>DIY 자체를 즐기는 분</li>
+<li>25kg 배터리를 들어 올려도 다음 날 몸살이 안 나는 분</li>
+</ul>
+<h3>비추천하는 분</h3>
+<ul>
+<li>BimmerLink 앱이 없는 분. 배터리 교체 한 번 하려고 66,000원짜리 앱과 어댑터까지 새로 사면 오히려 출장이나 사설 정비소에 맡기는 편이 나을 수 있습니다. 다만 앞으로 고장 코드 진단, DPF 확인 등에 계속 쓸 예정이라면 투자할 가치가 있습니다.</li>
+<li>손재주가 좋지 않은 분</li>
+<li>무거운 것을 들기 힘든 분</li>
+</ul>
+<h3>같은 바르타 AGM LN5 95Ah 기준 비용 비교</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>방법</th><th class="num">예상 비용</th><th>비고</th></tr></thead>
+<tbody>
+<tr><td>셀프 DIY (앱·어댑터 보유 시)</td><td class="num">약 20만~22만 원</td><td>폐배터리 반납·공구 무료 대여 기준. 출장·사설 대비 약 6만~13만 원 절약</td></tr>
+<tr><td>셀프 DIY (앱·어댑터 신규 구매 시)</td><td class="num">약 29만~33만 원</td><td>배터리 + BimmerLink 66,000원 + 어댑터 2만~5만 원</td></tr>
+<tr><td>출장·매장 배터리 전문점</td><td class="num">약 27만~30만 원</td><td>바르타 AGM 95Ah LN5 기준. 등록비가 별도면 +2만~3만 원</td></tr>
+<tr><td>수입차 사설 정비소</td><td class="num">약 30만~35만 원</td><td>배터리 + 공임 + 진단기 등록 포함</td></tr>
+</tbody></table></div>
+<p class="note">비용은 대략적인 시세 범위로, 구매처·지역·시점에 따라 달라질 수 있습니다.</p>
+
+<h2 id="s7">7. 마무리하며</h2>
+<p>저녁 7시 조금 넘어 준비를 시작해서, 9시 조금 넘어 배터리 등록과 고장 코드 정리까지 마쳤습니다. 큰 작업은 아니지만 단자, 가스 구멍 마개, 아래 고정 브라켓처럼 처음 하면 막히는 지점이 분명히 있었습니다. 그래도 빌린 공구와 ENET 케이블만으로 교체부터 등록까지 혼자 끝낼 수 있었습니다.</p>
+<p class="note">이 글은 제 2018 F30 320d에서 직접 작업한 기록입니다. 연식이나 사양에 따라 세부 구조가 다를 수 있습니다.</p>
+  </div>
+</article>
+<div class="post-tags" aria-label="태그"><span class="tag">#BMW배터리교체</span><span class="tag">#F30</span><span class="tag">#320d</span><span class="tag">#셀프정비</span><span class="tag">#비머링크</span><span class="tag">#AGM배터리</span></div>
+<nav class="post-nav" aria-label="이전 글 · 다음 글">
+  <a class="post-nav-link prev" href="carplay-hud-faq.html" rel="prev"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">[BMW] 카플레이 HUD 연동, 내 차도 되나요? (릴스 댓글 116개 FAQ 총정리)</span></a>
+</nav>
+<section id="comments" data-slug="f30-battery-diy" data-api="https://doichisuk-blog-comments.doichisukmaniac.workers.dev"></section>
+<script src="../comments.js" defer></script>
+
+</main>
+<footer class="site-foot"><div class="wrap"><span>독썩매니악</span><span class="foot-links"><a href="https://www.instagram.com/doichisuk_maniac/" rel="noopener">Instagram</a><span aria-hidden="true">·</span><a href="https://www.youtube.com/@doichisuk_maniac" rel="noopener">YouTube</a><span aria-hidden="true">·</span><a href="../feed.xml">RSS</a></span></div></footer>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "69430fbbf23c45e7aa6b2fe2ffb4341e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
