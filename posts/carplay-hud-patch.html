@@ -31,6 +31,17 @@
 :root[data-theme="dark"] .prose .coupang-disclosure,:root[data-theme="dark"] .prose .coupang-disclosure b{color:#a9c6ff}
 :root[data-theme="dark"] .prose .coupang-disclosure{background:#172033;border-color:#2c3d63}
 </style>
+<style>
+.prose .update-log{border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:0 0 1.6em;font-size:15px;line-height:1.7}
+.prose .update-log b.log-title{display:block;margin-bottom:.3em}
+.prose .update-log ul{margin:.2em 0 0;padding-left:1.2em}
+.prose .beginner-tip{border-left:3px solid #0b4fc4;background:var(--soft);border-radius:4px;padding:10px 14px;margin:1.2em 0 1.6em;font-size:15.5px;line-height:1.75}
+.prose .beginner-tip p{margin:0 0 .5em}
+.prose .beginner-tip p:last-child{margin:0}
+.prose ol.steps{padding-left:1.4em}
+.prose ol.steps>li{margin:.35em 0}
+.prose .cmd-legend{font-size:14.5px;color:var(--muted)}
+</style>
 <link rel="stylesheet" href="../comments.css">
 <style>
 /* 초안 전용: 사진과 소요 시간 */
@@ -69,6 +80,13 @@
   <header class="post-head"><h1>[BMW F30] 카플레이 길안내를 순정 HUD에 띄우기 (iDrive 6 · NBT Evo)</h1><p class="p-meta"><time datetime="2026-12-22">2026.12.22</time><span class="p-cat">헤드유닛 소프트웨어 수정</span></p></header>
   <div class="prose">
 <p class="coupang-disclosure"><b>[광고]</b> 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+<div class="update-log" id="updates">
+<b class="log-title">수정 이력</b>
+<ul>
+<li><b>2026.12.23 업데이트</b> — 깃허브·터미널 경험이 없는 초보자도 그대로 따라 할 수 있도록 파일 다운로드, 터미널 실행, 네트워크·SSH 접속 단계별 설명을 보강했습니다. 헤드유닛 SSH 비밀번호를 확인할 위치(<code>carplay-advanced.sh</code> 33번째 줄 <code>SSH_PASSWORD</code>) 안내도 추가했습니다. (처음이라면 <a href="#beginner">초보자를 위한 준비</a>부터 보세요.)</li>
+<li>2026.12.22 최초 작성</li>
+</ul>
+</div>
 <p class="lede">순정 HUD에는 원래 BMW 순정 내비의 안내만 나옵니다. 저는 카플레이로 네이버 지도를 쓰기 때문에, 길안내 중에 HUD는 사실상 속도만 보여 주는 화면이었습니다. 오픈소스 프로젝트 <a href="https://github.com/st1ng/nbtevo-carplay-advanced" rel="noopener">st1ng/nbtevo-carplay-advanced</a>에 HUD 연동 기능이 있다는 것을 보고, 이미 적용해 둔 안내음 패치는 건드리지 않는 방법(<code>--hud</code> 모드)으로 설치해 봤습니다. 이 글은 제 차에서 실제로 입력한 순서와 결과를 정리한 것입니다.</p>
 <div class="facts">
   <div><b>v1.5.3</b><span>설치 스크립트 버전</span></div>
@@ -79,7 +97,8 @@
 <ul>
 <li><a href="#before">시작하기 전에</a></li>
 <li><a href="#why-hud">왜 전체 설치가 아니라 <code>--hud</code> 모드였나</a></li>
-<li><a href="#s0">0. 준비와 연결</a></li>
+<li><a href="#beginner">초보자를 위한 준비 (깃허브 다운로드 · 터미널 · 폴더 이동)</a></li>
+<li><a href="#s0">0. 준비와 연결 (ENET · 네트워크 · SSH 접속 확인)</a></li>
 <li><a href="#s1">1. 상태 확인</a></li>
 <li><a href="#s2">2. 시험 실행 (dry-run)</a></li>
 <li><a href="#s3">3. 설치</a></li>
@@ -87,6 +106,7 @@
 <li><a href="#result">결과</a></li>
 <li><a href="#settings">iDrive에서 HUD 표시 바꾸기</a></li>
 <li><a href="#issue">실사용 트러블슈팅과 해결 방법</a></li>
+<li><a href="#beginner-errors">초보자가 자주 막히는 곳</a></li>
 </ul></nav>
 
 <h2 id="before">시작하기 전에</h2>
@@ -109,6 +129,7 @@
 <pre><code>./carplay-advanced.sh install --hud</code></pre>
 <p>기존 설정은 그대로 유지됩니다.</p>
 </blockquote>
+<p class="cmd-legend">원본 안내의 <code>./carplay-advanced.sh</code>는 파일에 실행 권한이 있어야 동작합니다. 처음이라면 이 글처럼 앞에 <code>sh</code>를 붙여 <code>sh carplay-advanced.sh install --hud</code>로 실행하면 권한과 상관없이 똑같이 동작합니다.</p>
 
 <h2 id="why-hud">왜 전체 설치가 아니라 <code>--hud</code> 모드였나</h2>
 <p>이 프로젝트는 전체를 설치하는 모드와 HUD 부분만 설치하는 <code>--hud</code> 모드를 제공합니다. 저는 이미 적용해 둔 카플레이 안내음 패치(<code>Connectivity</code>)를 그대로 두고 싶었기 때문에 전체 모드가 아니라 <code>--hud</code> 모드만 설치했습니다.</p>
@@ -129,7 +150,55 @@
 
 <p><code>--hud</code> 모드는 <code>mm-ipod</code> 쪽만 건드리고 <code>Connectivity</code>는 그대로 유지합니다. 그리고 헤드유닛에 <code>scp</code>가 없어도, v1.5.3은 SSH <code>cat</code> 파이프로 파일을 주고받기 때문에 파일 전송에서 막히지 않고 진행됩니다. 안내음 패치 때 <code>scp</code>가 없어서 고생했던 부분이 여기서는 스크립트가 알아서 처리해 줘서 편했습니다.</p>
 
-<h2 id="s0">0. 준비와 연결</h2>
+<h2 id="beginner">초보자를 위한 준비 (깃허브 다운로드 · 터미널 · 폴더 이동)</h2>
+<p>처음 올렸을 때는 제가 이미 안내음 패치를 해 본 상태라, 파일 받기나 터미널 사용 같은 앞부분은 "안내음 패치 때와 같다"는 말로 넘어갔습니다. 다시 읽어 보니 깃허브나 터미널을 한 번도 써 보지 않은 분은 거기서부터 막힐 수 있겠더라고요. 그래서 이 부분을 처음부터 하나씩 다시 적었습니다. 아래 명령은 모두 <b>맥북 터미널</b>에 입력하는 것입니다.</p>
+
+<div class="beginner-tip">
+<p><b>터미널 사용이 처음이라면 이것만 알고 시작하세요</b></p>
+<ul>
+<li>터미널은 마우스로 누르는 대신 <b>글자로 된 명령을 입력하고 <code>return</code>(엔터) 키를 눌러</b> 실행하는 앱입니다.</li>
+<li>이 글의 회색 상자에 있는 명령은 <b>그대로 복사해서 붙여 넣어도</b> 됩니다. 붙여 넣은 뒤 <code>return</code>을 누르면 실행됩니다.</li>
+<li>명령 중간의 <b>띄어쓰기와 하이픈(<code>-</code>) 개수</b>가 중요합니다. 직접 칠 때는 한 글자씩 확인하세요.</li>
+<li>명령을 실행하면 결과가 글자로 나오고, 다시 입력할 수 있는 줄(프롬프트)이 나타납니다. <b>오류 문구 없이 프롬프트가 다시 나오면</b> 일단 정상적으로 끝난 것입니다.</li>
+<li>오타처럼 명령이 잘못 입력되면 대부분 <code>No such file or directory</code> 같은 오류 문구만 나오고 끝납니다. 당황하지 말고 오타를 고쳐서 다시 입력하면 됩니다.</li>
+</ul>
+</div>
+
+<h3>A. 설치 파일 받기 (깃허브에서 ZIP으로)</h3>
+<p>깃허브(GitHub)는 프로그램 파일을 올려 두고 나눠 쓰는 사이트입니다. 개발자는 <code>git clone</code>이라는 명령으로 받지만, <b>처음이라면 명령 없이 웹 화면에서 ZIP 파일로 받는 방법</b>이 가장 쉽습니다. 결과는 똑같습니다.</p>
+<ol class="steps">
+<li>맥북에서 인터넷(사파리나 크롬)을 열고 <a href="https://github.com/st1ng/nbtevo-carplay-advanced" rel="noopener">st1ng/nbtevo-carplay-advanced</a> 페이지로 들어갑니다. 깃허브 가입이나 로그인은 필요 없습니다.</li>
+<li>파일 목록 위쪽의 초록색 <b><code>&lt;&gt; Code</code></b> 버튼을 누릅니다.</li>
+<li>펼쳐진 메뉴 맨 아래의 <b><code>Download ZIP</code></b>을 누릅니다. <code>nbtevo-carplay-advanced-main.zip</code> 같은 파일이 <b>다운로드</b> 폴더에 저장됩니다.<br>(제가 설치한 v1.5.3을 그대로 받고 싶다면, 페이지 오른쪽의 <b>Releases</b>에서 <code>v1.5.3</code>을 찾아 <b>Assets</b> 아래의 <code>nbtevo-carplay-advanced.zip</code>을 받아도 됩니다. 위의 원본 저장소 주의사항에 적힌 <a href="https://github.com/st1ng/nbtevo-carplay-advanced/releases/tag/v2.0.0-rc.1" rel="noopener">2.0.0-rc.1</a>도 같은 방식으로 받습니다.)</li>
+<li>Finder(파인더)를 열고 왼쪽의 <b>다운로드</b> 폴더로 가서, 받은 ZIP 파일을 <b>더블클릭</b>합니다. 압축이 풀리면서 같은 폴더에 <code>nbtevo-carplay-advanced-main</code>(릴리스 파일이면 <code>nbtevo-carplay-advanced</code>) 폴더가 생깁니다.</li>
+<li>압축이 풀린 폴더를 더블클릭해서 열어 봅니다. 안에 <b><code>carplay-advanced.sh</code></b> 파일과 <b><code>plugin</code></b> 폴더가 함께 있으면 제대로 받은 것입니다. 설치 스크립트는 옆에 있는 <code>plugin</code> 폴더의 파일을 올리기 때문에, <b>이 둘은 같은 폴더 안에 그대로 두어야 합니다.</b></li>
+</ol>
+<div class="beginner-tip">
+<p><b>폴더 위치 팁:</b> 다운로드 폴더에 그대로 두고 진행해도 됩니다. 나중에 찾기 쉽게 하고 싶다면 압축 푼 폴더를 <b>도큐멘트</b> 폴더로 옮겨 두어도 됩니다. 폴더 이름은 바꿔도 되지만, 이름에 띄어쓰기가 있으면 나중에 폴더를 끌어다 놓을 때 조금 헷갈릴 수 있어 원래 이름 그대로 두는 편을 권합니다.</p>
+</div>
+
+<h3>B. 터미널 열기</h3>
+<ol class="steps">
+<li>키보드에서 <b><code>command(⌘) + 스페이스</code></b>를 함께 누릅니다. 화면 가운데에 검색창(Spotlight)이 뜹니다.</li>
+<li><b><code>터미널</code></b>이라고 입력하고 <code>return</code>을 누릅니다. (영문 입력 상태라면 <code>terminal</code>)</li>
+<li>검은색 또는 흰색 창이 하나 열리고, 맨 앞에 짧은 글자와 함께 커서가 깜빡이면 준비된 것입니다. 이 창이 <b>맥북 터미널</b>입니다.</li>
+</ol>
+<p class="cmd-legend">검색창이 안 뜨면 Finder &gt; 응용 프로그램 &gt; 유틸리티 폴더 안의 <b>터미널</b>을 열어도 같습니다.</p>
+
+<h3>C. 설치 파일이 있는 폴더로 이동하기 (<code>cd</code>)</h3>
+<p>터미널은 처음에 "홈 폴더"라는 곳에서 시작합니다. 그래서 명령을 입력하기 전에 <b>설치 스크립트가 들어 있는 폴더로 먼저 이동</b>해야 합니다. 이동하지 않고 실행하면 <code>No such file or directory</code>라는 오류가 납니다.</p>
+<ol class="steps">
+<li>터미널에 <b><code>cd</code> 와 띄어쓰기 한 칸</b>까지만 입력합니다. 아직 <code>return</code>은 누르지 않습니다.<pre><code>cd </code></pre></li>
+<li>Finder에서 압축 푼 폴더(<code>nbtevo-carplay-advanced-main</code>)를 찾아, <b>폴더 자체를 마우스로 끌어</b> 터미널 창 안에 놓습니다. 그러면 <code>cd</code> 뒤에 그 폴더의 위치(경로)가 자동으로 붙습니다. 예를 들면 이런 모양이 됩니다.<pre><code>cd /Users/(맥 사용자 이름)/Downloads/nbtevo-carplay-advanced-main </code></pre></li>
+<li>이제 <code>return</code>을 누릅니다. 아무 글자 없이 다음 입력 줄이 나오면 이동된 것입니다.</li>
+<li>제대로 들어왔는지 확인합니다. 아래를 입력했을 때 목록에 <b><code>carplay-advanced.sh</code></b>와 <b><code>plugin</code></b>이 보이면 됩니다.<pre><code>ls</code></pre></li>
+</ol>
+<div class="beginner-tip">
+<p><b>참고:</b> 위 경로의 <code>(맥 사용자 이름)</code> 자리에는 각자 맥북에 설정한 계정 이름이 들어갑니다. 폴더를 끌어다 놓으면 알아서 채워지니 직접 입력하지 않아도 됩니다.</p>
+<p><b>파이썬이나 다른 프로그램은 따로 설치하지 않아도 됩니다.</b> 설치 스크립트는 맥에 기본으로 들어 있는 <code>sh</code>와 <code>ssh</code>만 사용합니다.</p>
+</div>
+
+<h2 id="s0">0. 준비와 연결 (ENET · 네트워크 · SSH 접속 확인)</h2>
 <ul>
 <li><a href="https://link.coupang.com/a/jH0gbjHqSW" target="_blank" rel="noopener noreferrer sponsored">맥북</a> (macOS)</li>
 <li>랜포트가 있는 <a href="https://link.coupang.com/a/jH0nNGUUnZ" target="_blank" rel="noopener noreferrer sponsored">USB-C 허브</a></li>
@@ -137,18 +206,57 @@
 <li><a href="https://link.coupang.com/a/jH0s5wfWJU" target="_blank" rel="noopener noreferrer sponsored">USB 메모리</a> (원본 파일 백업용)</li>
 <li><a href="https://github.com/st1ng/nbtevo-carplay-advanced" rel="noopener">st1ng/nbtevo-carplay-advanced</a> 설치 스크립트 v1.5.3</li>
 </ul>
-<p>연결 방식은 안내음 패치 때와 같습니다. ENET 케이블을 차의 OBD 단자에 꽂고, USB-C 허브를 거쳐 맥북에 연결했습니다. 헤드유닛은 <code>root@169.254.199.99</code>로 SSH 접속합니다.</p>
+<p>연결 방식은 안내음 패치 때와 같습니다. ENET 케이블을 차의 OBD 단자에 꽂고, USB-C 허브를 거쳐 맥북에 연결했습니다. 처음 하시는 분을 위해 연결부터 접속 확인까지 순서대로 적습니다.</p>
+<ol class="steps">
+<li>차를 안전한 곳에 세우고, <b>이그니션(전원)을 켭니다.</b> 헤드유닛 화면이 켜져 있어야 합니다. 작업이 길어질 것 같으면 시동을 걸어 두는 편이 배터리에 안전합니다.</li>
+<li>ENET 케이블의 OBD 쪽 단자를 차의 <b>OBD 단자</b>(운전석 아래쪽)에 꽂습니다.</li>
+<li>ENET 케이블의 랜선 쪽을 <b>USB-C 허브의 랜포트</b>에 꽂고, 허브를 맥북에 연결합니다.</li>
+<li>맥북에서 <b>시스템 설정 &gt; 네트워크</b>를 열고, 허브의 랜 어댑터(USB 랜, 또는 어댑터 이름이 붙은 항목)를 선택합니다. <b>세부사항 &gt; TCP/IP</b>에서 <b>IPv4 구성</b>이 <b>DHCP 사용</b>으로 되어 있는지 확인합니다. 맥은 이렇게 두면 1분쯤 지나 <code>169.254.x.x</code> 주소를 스스로 잡습니다.</li>
+<li>터미널에서 헤드유닛과 연결됐는지 확인합니다.<pre><code>ping 169.254.199.99</code></pre><code>64 bytes from 169.254.199.99</code>처럼 응답이 계속 올라오면 연결된 것입니다. 확인이 끝나면 <b><code>control + C</code></b>를 눌러 멈춥니다. <code>Request timeout</code>이나 <code>No route to host</code>가 나오면 케이블, 허브, 이그니션, 네트워크 설정을 다시 확인합니다.</li>
+</ol>
 <figure class="portrait"><img src="images/carplay-hud-01-setup.jpg" alt="트렁크 위에 올려 둔 맥북과 USB-C 허브, 노란색 ENET 케이블" loading="lazy"><figcaption>트렁크 위에 올려 둔 맥북, USB-C 이더넷 허브, 노란색 ENET 케이블.</figcaption></figure>
 <div class="callout coupang-note">
 <p>제가 작업에 쓴 장비와 같거나 비슷한 사양의 제품을 참고용으로 걸어 둔 링크라서, 실제로 쓴 모델과 정확히 같지는 않을 수 있습니다.</p>
 </div>
 
+<h3>SSH 접속이 되는지 미리 확인하기</h3>
+<p>헤드유닛은 <code>root@169.254.199.99</code>로 SSH 접속합니다. SSH는 네트워크로 다른 기기(여기서는 차의 헤드유닛)에 들어가 명령을 주고받는 방식입니다. 설치 스크립트가 알아서 SSH로 접속하기 때문에 <b>이 단계는 꼭 하지 않아도 되지만</b>, 처음이라면 먼저 한 번 접속해 보고 비밀번호와 확인 질문에 익숙해지는 것을 권합니다.</p>
+<ol class="steps">
+<li>터미널에 아래를 입력하고 <code>return</code>을 누릅니다. 최신 macOS에서는 옵션 없이 <code>ssh root@...</code>만 입력하면 <code>no matching host key type found</code> 오류가 나서, 앞에 옵션을 붙입니다.<pre><code>ssh -o HostKeyAlgorithms=+ssh-rsa root@169.254.199.99</code></pre></li>
+<li><b>처음 접속할 때만</b> 아래처럼 계속할지 묻는 문구가 나옵니다.<pre><code>The authenticity of host '169.254.199.99' can't be established.
+...
+Are you sure you want to continue connecting (yes/no/[fingerprint])? </code></pre>여기서 <b><code>yes</code></b>를 입력하고 <code>return</code>을 누릅니다. <code>y</code>만 입력하면 다시 물어보니 <b>yes 세 글자</b>를 모두 입력해야 합니다. 한글 입력 상태면 <code>ㅛㄷㄴ</code>처럼 들어가서 진행되지 않으니, <b>영문 입력 상태</b>인지 먼저 확인하세요.</li>
+<li>이어서 <code>Password:</code>(또는 <code>...password:</code>)가 나오면 헤드유닛 접속 비밀번호를 입력하고 <code>return</code>을 누릅니다. <b>비밀번호를 입력해도 화면에는 점(<code>•</code>)이나 별표(<code>*</code>)가 전혀 나타나지 않습니다.</b> 입력이 안 되는 것처럼 보여도 정상입니다. 그냥 끝까지 입력하고 <code>return</code>을 누르면 됩니다.</li>
+<li>접속되면 입력 줄 앞부분이 바뀌고, 헤드유닛 쪽 이름(<code>hu-jacinto</code>)이 보입니다. 여기까지 되면 접속이 되는 상태입니다.</li>
+<li>확인이 끝났으면 <b><code>exit</code></b>를 입력하고 <code>return</code>을 눌러 맥북 터미널로 돌아옵니다. 이후 설치 명령은 <b>맥북 터미널에서, 설치 파일이 있는 폴더 안에서</b> 입력합니다.</li>
+</ol>
+<div class="beginner-tip" id="ssh-password">
+<p><b>헤드유닛 접속 비밀번호는 어디서 확인하나요?</b> 비밀번호 값은 이 글에 적지 않았습니다. 대신 깃허브에서 받은 설치 파일 안에 들어 있으니, 아래 순서대로 직접 확인하면 됩니다.</p>
+<ol class="steps">
+<li>압축을 푼 폴더(<code>nbtevo-carplay-advanced-main</code>) 안에 있는 <b><code>carplay-advanced.sh</code></b> 파일을 찾습니다.</li>
+<li>맥에서 이 파일을 <b>오른쪽 클릭</b>(또는 <code>control</code>을 누른 채 클릭)하고 <b>다음으로 열기</b> → <b>텍스트 편집기</b>를 선택합니다. 파일을 그냥 더블클릭하면 열리지 않거나 실행되려고 할 수 있습니다.</li>
+<li>텍스트 편집기에서 <code>command + F</code>를 누르고 <b><code>SSH_PASSWORD</code></b>를 입력해 찾습니다.</li>
+<li>위에서 <b>33번째 줄</b> 근처에 <code>SSH_PASSWORD='...'</code> 줄이 보입니다(설치 스크립트 v1.5.3 기준). <b>작은따옴표 두 개 사이에 있는 글자</b>가 비밀번호입니다. 줄 끝의 <code>#</code> 뒤에 이어지는 영어 설명은 비밀번호가 아닙니다.</li>
+<li>확인이 끝나면 파일을 <b>저장하지 말고</b> 닫습니다. 실수로 글자를 바꿨다면 저장하지 않고 닫으면 됩니다.</li>
+</ol>
+<p><b>참고:</b> <code>SSH_PASSWORD</code>에 값이 이미 채워져 있으면, <code>sh carplay-advanced.sh status</code>처럼 <b>설치 스크립트를 실행할 때는 스크립트가 이 비밀번호를 알아서 넘겨주기 때문에</b> 따로 입력하지 않아도 될 수 있습니다. 비밀번호를 직접 입력해야 하는 경우는 위의 <code>ssh</code> 명령으로 <b>직접 접속해 볼 때</b>, 또는 이 항목이 비어 있을 때입니다. 스크립트를 실행했는데도 <code>Password:</code>가 나오면 여기서 확인한 비밀번호를 입력하면 됩니다.</p>
+<p>나중에 스크립트 버전이 바뀌면 줄 번호가 조금 달라질 수 있습니다. 그때도 <code>SSH_PASSWORD</code>로 검색하면 찾을 수 있습니다.</p>
+</div>
+<div class="beginner-tip">
+<p><b>헤드유닛의 SSH는 기본으로 꺼져 있는 경우가 많습니다.</b> 비밀번호를 맞게 넣었는데도 접속이 안 되거나 연결이 바로 끊긴다면, 헤드유닛에서 SSH가 켜져 있는지부터 확인해야 합니다. 저는 앞선 <a href="carplay-voice-patch.html">안내음 패치</a> 때 이미 SSH로 접속해 본 상태였습니다.</p>
+</div>
+
 <h2 id="s1">1. 상태 확인</h2>
-<p>먼저 아무것도 바꾸지 않는 읽기 전용 명령으로 현재 상태를 확인했습니다. 스크립트가 있는 폴더에서 실행합니다.</p>
+<p>먼저 아무것도 바꾸지 않는 읽기 전용 명령으로 현재 상태를 확인했습니다. <b>설치 스크립트가 있는 폴더로 이동한 상태</b>(위의 C 단계)에서, 맥북 터미널에 입력합니다.</p>
 <pre><code>sh carplay-advanced.sh status</code></pre>
+<ol class="steps">
+<li>실행하면 <code>Password:</code>가 나올 수 있습니다. 앞에서처럼 화면에 아무것도 표시되지 않아도 괜찮으니, 비밀번호를 입력하고 <code>return</code>을 누릅니다. 처음 접속하는 경우라면 <code>yes</code> 질문이 먼저 나올 수 있습니다.</li>
+<li>잠시 뒤 <code>CarPlay Advanced Settings installer 1.5.3</code>으로 시작하는 결과가 나옵니다. 아직 설치하지 않았다면 <code>Plugin: not installed</code>, <code>Boot hook: not installed</code> 같은 줄이 보입니다. 이렇게 현재 상태가 글자로 나오면 <b>연결과 접속이 모두 정상이라는 뜻</b>입니다.</li>
+<li>설치 스크립트는 접속할 때 비밀번호를 한 번만 묻고, 이후 단계에서는 같은 연결을 다시 씁니다. 다만 명령을 새로 실행할 때마다 다시 물을 수 있습니다.</li>
+</ol>
 
 <h2 id="s2">2. 시험 실행 (dry-run)</h2>
-<p>실제로 쓰기 전에 <code>--dry-run</code>을 붙여 확인만 했습니다.</p>
+<p>실제로 쓰기 전에 <code>--dry-run</code>을 붙여 확인만 했습니다. dry-run(드라이 런)은 <b>설치 전에 하는 모든 점검은 그대로 하되, 차에는 아무것도 쓰지 않는 연습 실행</b>입니다. 여기서 문제가 나오면 설치하지 않고 멈출 수 있어서, 처음이라면 꼭 한 번 해 보시길 권합니다.</p>
 <pre><code>sh carplay-advanced.sh install --hud --dry-run</code></pre>
 <p>여기서 <code>/var/opt</code> 여유 공간도 함께 확인됩니다. 제 차에서는 <code>387392 KiB free, about 2947 KiB needed</code>로 공간이 충분했고, 마지막에 아래 문구가 나오면서 통과했습니다.</p>
 <pre><code>DRY RUN: all checks passed. Nothing was written, linked, remounted or restarted.</code></pre>
@@ -156,11 +264,24 @@
 <h2 id="s3">3. 설치</h2>
 <p>확인이 끝났으니 <code>--dry-run</code>을 빼고 실제로 설치했습니다.</p>
 <pre><code>sh carplay-advanced.sh install --hud</code></pre>
-<p>설치가 끝나면 헤드유닛을 재시작할지 물어보는데, 재시작을 선택했습니다.</p>
+<p>실행하면 스크립트가 차례로 점검을 진행합니다. 정상일 때는 아래처럼 보입니다.</p>
+<pre><code>CarPlay Advanced Settings installer 1.5.3  (install, root@169.254.199.99)
+===&gt; Checking the plugin files
+  ✓ Plugin files in plugin/ checked (14 files).
+===&gt; Connecting to root@169.254.199.99
+  ✓ 169.254.199.99 answers on port 22.
+  ✓ Connected (one login; every step reuses it).</code></pre>
+<p>중간에 설치할지 한 번 물어봅니다.</p>
+<pre><code>  Proceed with the installation? [Y/n] </code></pre>
+<p><code>[Y/n]</code>에서 대문자 <code>Y</code>가 기본값이라, <b>그냥 <code>return</code>만 눌러도 진행</b>됩니다. 진행하려면 <code>y</code>를 입력하고 <code>return</code>을 눌러도 됩니다. 여기서 스크립트는 바꾸게 될 헤드유닛 파일을 <b>먼저 맥북의 <code>BACKUP</code> 폴더(설치 스크립트와 같은 폴더 안에 생깁니다)로 복사</b>한 다음에 설치합니다. 그래서 나중에 문제가 생기면 <code>sh carplay-advanced.sh uninstall</code>로 원래 상태로 되돌릴 수 있습니다. 준비물의 USB 메모리는 이렇게 생긴 <code>BACKUP</code> 폴더를 한 번 더 복사해 두는 용도로 쓰면 됩니다.</p>
+<p>설치가 끝나면 헤드유닛을 재시작할지 물어봅니다.</p>
+<pre><code>  Restart the head unit now? [Y/n] </code></pre>
+<p>여기서도 <code>return</code>만 누르거나 <code>y</code>를 입력하면 재시작합니다. 저는 재시작을 선택했습니다. 재시작이 시작되면 SSH 연결이 끊기면서 오류처럼 보이는 문구가 나올 수 있는데, 헤드유닛이 다시 켜지는 과정이라 놀라지 않아도 됩니다.</p>
 <figure><img src="images/carplay-hud-02-install-terminal.jpg" alt="맥북 터미널에서 sh carplay-advanced.sh install --hud 를 실행한 화면" loading="lazy"><figcaption>설치 스크립트 v1.5.3 실행 화면. 위쪽에 dry-run 통과 결과(<code>DRY RUN: all checks passed</code>)와 <code>/var/opt</code> 여유 공간이 보이고, 이어서 <code>install --hud</code>를 실행했습니다. 터미널 프롬프트의 계정명은 가렸습니다.</figcaption></figure>
 
 <h2 id="s4">4. 재시작과 확인</h2>
 <p>재시작 중에 <code>/opt/core/bin/OnOffDSICommander appreset</code>이 라이브러리(<code>libsys_dsi_servicebroker.cpp-ne.so.4</code>)를 불러오지 못하는 오류를 냈습니다. 순간 멈칫했는데, 설치 스크립트가 자동으로 <code>/var/opt/hmi/data/rw/Plugins/CarPlayMenu/libcpreboot.so</code>(<code>sysmgr_reboot</code>)를 이용한 방법으로 넘어갔고, 약 1분 만에 정상적으로 재부팅이 끝났습니다.</p>
+<p>스크립트로 재시작하지 않았거나 재시작이 되지 않았다면, 볼륨 노브를 약 30초 길게 눌러 iDrive를 직접 재부팅해도 됩니다.</p>
 <p>재부팅 뒤 아이폰 카플레이가 자동으로 다시 연결되는 것을 확인했고, 네이버 지도에 목적지를 설정해 주행하면서 HUD 표시를 확인했습니다.</p>
 <figure class="portrait"><img src="images/carplay-hud-03-idrive-applemaps.jpg" alt="야간 고속도로 주행 중 iDrive 화면의 카플레이 네이버 지도 길안내: 성남, 안양, 일직분기점까지 2.4km" loading="lazy"><figcaption>야간 고속도로 주행 중 iDrive 화면의 카플레이 네이버 지도 길안내. 다음 분기 &lsquo;성남, 안양, 일직분기점&rsquo;까지 2.4km로 표시돼 있습니다.</figcaption></figure>
 
@@ -194,8 +315,23 @@
 <pre><code>ssh -o HostKeyAlgorithms=+ssh-rsa root@169.254.199.99 "on -f hu-omap /bin/sh -c 'printf "36 16 89 69
 " &gt; /var/opt/hmi/data/rw/carplaymenu/hud_box &amp;&amp; cat /var/opt/hmi/data/rw/carplaymenu/hud_box'"</code></pre>
 
+<div class="beginner-tip">
+<p><b>초보자라면:</b> 이 명령은 위의 설치 과정과 달리, 화살표가 커지는 현상이 <b>계속 반복될 때만</b> 쓰는 선택 작업입니다. 설치 직후라면 먼저 임시 해결(카플레이 연결을 끊었다 다시 연결)로 충분한지 확인해 보세요. 실행할 때는 맥북 터미널(헤드유닛에 접속한 상태가 아닌 곳)에 회색 상자 전체를 한 번에 복사해 붙여 넣습니다. 상자 안의 줄바꿈까지 그대로 붙여 넣어야 하고, 따옴표나 기호를 하나라도 빠뜨리면 동작하지 않습니다. 붙여 넣은 뒤 <code>Password:</code>가 나오면 비밀번호를 입력합니다.</p>
+</div>
+
 <p>12월 15일에 개인 GitHub 계정(<code>doichisukmaniac</code>)으로 저장소 <a href="https://github.com/st1ng/nbtevo-carplay-advanced/issues/90" rel="noopener">이슈 #90</a>에 F30 320d + iDrive 6 + 6WA + 한글 도로명 조합에서 성공한 후기와 과속카메라 경고 뒤 복귀 지연 현상을 함께 남겨 두었습니다. 같은 구성으로 해 보시는 분들께 참고가 되면 좋겠습니다.</p>
-<p class="note">이 글에는 헤드유닛 접속 비밀번호를 적지 않았습니다. 화면을 공유하거나 영상으로 찍을 때도 비밀번호나 계정명이 보이지 않게 주의하세요.</p>
+<h2 id="beginner-errors">초보자가 자주 막히는 곳</h2>
+<ul>
+<li><b><code>sh: carplay-advanced.sh: No such file or directory</code></b> — 터미널이 설치 스크립트 폴더에 있지 않을 때 나옵니다. 위의 C 단계처럼 <code>cd </code>를 입력하고 폴더를 끌어다 놓은 뒤, <code>ls</code>로 <code>carplay-advanced.sh</code>가 보이는지 확인하고 다시 실행합니다.</li>
+<li><b><code>Missing, empty or linked .../plugin/파일명</code></b> — <code>plugin</code> 폴더가 스크립트 옆에 없을 때 나옵니다. ZIP 압축을 풀지 않고 실행했거나, <code>carplay-advanced.sh</code>만 다른 곳으로 옮긴 경우입니다. 압축을 푼 폴더 안에서 다시 실행합니다.</li>
+<li><b><code>169.254.199.99 does not answer on port 22 (SSH)</code></b> — 차가 응답하지 않는 상태입니다. 이그니션이 켜져 있는지, ENET 케이블과 허브가 제대로 꽂혀 있는지 확인하고, 전원을 켠 뒤 1분쯤 기다렸다가 다시 해 봅니다. 맥 네트워크에 <code>169.254.x.x</code> 주소가 잡혔는지도 확인합니다.</li>
+<li><b><code>no matching host key type found</code></b> — 옵션 없이 <code>ssh root@...</code>로 접속했을 때 나옵니다. <code>-o HostKeyAlgorithms=+ssh-rsa</code>를 붙인 명령을 씁니다. 설치 스크립트는 이 옵션을 알아서 붙여 줍니다.</li>
+<li><b><code>yes</code>를 입력했는데 계속 다시 물어봄</b> — 한글 입력 상태이거나 <code>y</code>만 입력한 경우입니다. 영문으로 바꾸고 <code>yes</code>를 모두 입력합니다.</li>
+<li><b>비밀번호가 틀린다고 나옴 (<code>Permission denied</code>)</b> — 화면에는 입력한 글자가 보이지 않아서 잘못 입력하기 쉽습니다. 천천히 다시 입력해 봅니다. 입력 도중 한글 상태였는지도 확인합니다. 비밀번호가 기억나지 않으면 <a href="#ssh-password">헤드유닛 접속 비밀번호는 어디서 확인하나요?</a>를 참고하세요.</li>
+<li><b>명령이 끝나지 않고 멈춘 것처럼 보임</b> — 설치나 점검은 파일 확인과 복사 때문에 시간이 조금 걸릴 수 있습니다. 창을 닫지 말고 기다립니다. <code>ping</code>처럼 계속 반복되는 명령은 <code>control + C</code>로 멈춥니다.</li>
+</ul>
+
+<p class="note">이 글에는 헤드유닛 접속 비밀번호를 적지 않았습니다. 비밀번호는 <a href="#ssh-password">위의 방법</a>으로 <code>carplay-advanced.sh</code> 파일에서 직접 확인할 수 있습니다. 화면을 공유하거나 영상으로 찍을 때도 비밀번호나 계정명이 보이지 않게 주의하세요.</p>
   </div>
 </article>
 <div class="post-tags" aria-label="태그"><span class="tag">#BMW코딩</span><span class="tag">#셀프코딩</span><span class="tag">#F30코딩</span><span class="tag">#F30</span><span class="tag">#320d</span><span class="tag">#카플레이</span><span class="tag">#HUD</span></div>
