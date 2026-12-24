@@ -284,7 +284,11 @@ a{overflow-wrap:anywhere}
 .post-search input:focus{outline:none;border-color:var(--muted)}
 .post-count{grid-column:1 / -1;margin:0;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .post-list li[hidden]{display:none}
+.post-list[hidden],.search-results[hidden]{display:none}
 .post-empty[hidden]{display:none}
+.search-results a{flex-direction:column;align-items:stretch;gap:4px}
+.search-results .p-meta{margin-top:2px}
+.search-results .p-snip{display:block;margin-top:4px;font-size:14px;line-height:1.65;color:var(--muted);font-weight:400}
 
 /* record timeline */
 .timeline{list-style:none;margin:8px 0 0;padding:0;position:relative}
