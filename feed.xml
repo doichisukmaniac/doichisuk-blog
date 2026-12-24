@@ -5,8 +5,16 @@
     <link>https://doichisukmaniac.github.io/doichisuk-blog/</link>
     <description>2018 BMW F30 320d를 좋아해서 남기는 기록입니다.</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 23 Dec 2026 15:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 15:00:00 +0900</lastBuildDate>
     <atom:link href="https://doichisukmaniac.github.io/doichisuk-blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>15만km BMW F30 320d, 비머링크로 DPF 상태 확인하기 (신차 비교·그을음·오일 재·차압 보는 법)</title>
+      <link>https://doichisukmaniac.github.io/doichisuk-blog/posts/f30-bimmerlink-dpf-check.html</link>
+      <guid isPermaLink="true">https://doichisukmaniac.github.io/doichisuk-blog/posts/f30-bimmerlink-dpf-check.html</guid>
+      <pubDate>Thu, 24 Dec 2026 15:00:00 +0900</pubDate>
+      <category>셀프 정비</category>
+      <description>2018 BMW F30 320d(B47)를 15만km대까지 타면서 비머링크(BimmerLink)로 DPF 상태를 직접 확인한 기록. 그을음 23.06g, 오일 재 34.52g, 차압 0.70kPa, 남은 주행 거리 111,920km를 신차 기준과 비교하고, 항목별 의미와 DPF 관리 비법을 정리했습니다.</description>
+    </item>
     <item>
       <title>[BMW F30] 320d 배터리 셀프 교체 + 비머링크(BimmerLink) 등록</title>
       <link>https://doichisukmaniac.github.io/doichisuk-blog/posts/f30-battery-diy.html</link>
