@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
-<meta name="description" content="2018 BMW F30 320d LCI(NBT Evo ID6)에 크리스마스를 맞아 iDriveDeck으로 눈 내리는 계절 효과를 넣고, 산타모자를 쓴 알파인 화이트 F30과 독썩매니악(DSC OFF) 번호판 커스텀 이미지를 '내 차량' 타일에 적용한 헤드유닛 소프트웨어 수정 기록입니다. CarPlayDeck 제외 이유와 실사용 메뉴 추천도 정리했습니다.">
-<meta name="keywords" content="BMW F30, 320d LCI, NBT Evo, ID6, iDriveDeck, iDrive Appearance, 헤드유닛 소프트웨어 수정, 크리스마스, 산타모자, 독썩매니악">
+<meta name="description" content="2018 BMW F30 320d LCI(NBT Evo ID6)에 크리스마스를 맞아 iDriveDeck으로 눈 내리는 계절 효과를 넣고, 산타모자 독썩매니악 차량 이미지(id6hero_f30.png)를 '내 차량' 타일에 적용한 헤드유닛 소프트웨어 수정 기록. 준비물, USB 백업·덮어쓰기 절차, 라이브 콘텐츠·누끼·윈도우 OpenSSH 시행착오 정리.">
+<meta name="keywords" content="BMW F30, 320d LCI, NBT Evo, ID6, iDriveDeck, iDrive Appearance, 헤드유닛 소프트웨어 수정, id6hero_f30, 크리스마스, 산타모자, 독썩매니악, ENET, OpenSSH">
 <link rel="canonical" href="https://doichisukmaniac.github.io/doichisuk-blog/posts/f30-id6-christmas-custom.html">
 <meta property="og:site_name" content="독썩매니악">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="BMW F30 320d LCI 크리스마스 ID6 헤드유닛 소프트웨어 수정 (눈 내리는 화면 + 산타모자 독썩매니악 차량 이미지) · 독썩매니악">
-<meta property="og:description" content="2018 BMW F30 320d LCI(NBT Evo ID6)에 크리스마스를 맞아 iDriveDeck으로 눈 내리는 계절 효과를 넣고, 산타모자를 쓴 알파인 화이트 F30과 독썩매니악(DSC OFF) 번호판 커스텀 이미지를 '내 차량' 타일에 적용한 헤드유닛 소프트웨어 수정 기록입니다. CarPlayDeck 제외 이유와 실사용 메뉴 추천도 정리했습니다.">
+<meta property="og:description" content="2018 BMW F30 320d LCI(NBT Evo ID6)에 크리스마스를 맞아 iDriveDeck으로 눈 내리는 계절 효과를 넣고, 산타모자 독썩매니악 차량 이미지(id6hero_f30.png)를 '내 차량' 타일에 적용한 헤드유닛 소프트웨어 수정 기록. 준비물, USB 백업·덮어쓰기 절차, 라이브 콘텐츠·누끼·윈도우 OpenSSH 시행착오 정리.">
 <meta property="og:url" content="https://doichisukmaniac.github.io/doichisuk-blog/posts/f30-id6-christmas-custom.html">
 <meta property="og:image" content="https://doichisukmaniac.github.io/doichisuk-blog/posts/images/id6-christmas-hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="BMW F30 320d LCI 크리스마스 ID6 헤드유닛 소프트웨어 수정 (눈 내리는 화면 + 산타모자 독썩매니악 차량 이미지) · 독썩매니악">
-<meta name="twitter:description" content="2018 BMW F30 320d LCI(NBT Evo ID6)에 크리스마스를 맞아 iDriveDeck으로 눈 내리는 계절 효과를 넣고, 산타모자를 쓴 알파인 화이트 F30과 독썩매니악(DSC OFF) 번호판 커스텀 이미지를 '내 차량' 타일에 적용한 헤드유닛 소프트웨어 수정 기록입니다. CarPlayDeck 제외 이유와 실사용 메뉴 추천도 정리했습니다.">
+<meta name="twitter:description" content="2018 BMW F30 320d LCI(NBT Evo ID6)에 크리스마스를 맞아 iDriveDeck으로 눈 내리는 계절 효과를 넣고, 산타모자 독썩매니악 차량 이미지(id6hero_f30.png)를 '내 차량' 타일에 적용한 헤드유닛 소프트웨어 수정 기록. 준비물, USB 백업·덮어쓰기 절차, 라이브 콘텐츠·누끼·윈도우 OpenSSH 시행착오 정리.">
 <meta name="twitter:image" content="https://doichisukmaniac.github.io/doichisuk-blog/posts/images/id6-christmas-hero.jpg">
 <link rel="alternate" type="application/rss+xml" title="독썩매니악 RSS" href="https://doichisukmaniac.github.io/doichisuk-blog/feed.xml">
 <title>BMW F30 320d LCI 크리스마스 ID6 헤드유닛 소프트웨어 수정 (눈 내리는 화면 + 산타모자 독썩매니악 차량 이미지) · 독썩매니악</title>
@@ -81,28 +81,61 @@
   <div><b>378×243</b><span>커스텀 차량 이미지 · 32-bit 투명 PNG</span></div>
 </div>
 
-<h2 id="s1">1. 크리스마스 기념, 산타모자 F30 만들기</h2>
+<nav class="toc" aria-label="목차"><b>순서</b>
+<ul>
+<li><a href="#s1">1. 준비물</a></li>
+<li><a href="#s2">2. 산타모자 F30 만들기 · 적용 · 시행착오</a></li>
+<li><a href="#s3">3. iDriveDeck으로 눈 내리는 효과 설치</a></li>
+<li><a href="#s4">4. CarPlayDeck은 왜 뺐을까?</a></li>
+<li><a href="#s5">5. 실사용 꿀팁: 메뉴는 꼭 쓰는 것만</a></li>
+<li><a href="#s6">6. 마무리하며</a></li>
+</ul></nav>
+
+<h2 id="s1">1. 준비물</h2>
+<ul>
+<li><b>윈도우 노트북</b> — 이번 작업은 Windows용 iDriveDeck 인스톨러와 윈도우 OpenSSH로 진행했습니다.</li>
+<li><a href="https://link.coupang.com/a/jH0jEM3lN6" target="_blank" rel="noopener noreferrer sponsored">ENET 케이블</a> — 차량 OBD 단자와 노트북을 유선으로 연결합니다. 인스톨러 연결 방식은 <code>Wired ENET</code>으로 둡니다.</li>
+<li><a href="https://link.coupang.com/a/jH0s5wfWJU" target="_blank" rel="noopener noreferrer sponsored">USB 메모리</a> (원본 파일 백업용) — 헤드유닛에 넣기 전에 <code>id6hero_f30.png</code> 원본을 따로 받아 둡니다.</li>
+</ul>
+<p>노트북에 랜포트가 없다면 <a href="https://link.coupang.com/a/jH0nNGUUnZ" target="_blank" rel="noopener noreferrer sponsored">USB-C 이더넷 허브</a>가 필요합니다. ENET 케이블을 허브 랜포트에 꽂아 쓰면 됩니다.</p>
+
+<h2 id="s2">2. 산타모자 F30 만들기 · 적용 · 시행착오</h2>
 <p>먼저 준비한 건 ID6 홈 화면 &lsquo;내 차량&rsquo; 타일에 들어갈 차량 이미지입니다. 제 차와 같은 <b>알파인 화이트 F30 320d LCI(기본 범퍼)</b> 모델에 산타모자를 씌우고, 앞 번호판 자리에는 블로그 이름이기도 한 <b>&lsquo;독썩매니악(DSC OFF)&rsquo;</b> 골드 로고를 넣었습니다. 파일은 ID6가 쓰는 규격에 맞춰 <b>378×243 크기의 32-bit 투명 PNG</b>(<code>id6hero_f30.png</code>)로 만들었습니다.</p>
 <figure class="wide"><img src="images/id6-christmas-santa-png.png" alt="산타모자를 쓰고 앞 번호판에 독썩매니악 DSC OFF 골드 로고가 들어간 알파인 화이트 F30 커스텀 이미지" loading="lazy"><figcaption>미리 만들어 둔 산타모자 F30 커스텀 이미지. 배경이 투명한 378×243, 32-bit PNG입니다.</figcaption></figure>
-<p>적용하기 전에 라이브 콘텐츠를 끄면 &lsquo;내 차량&rsquo; 타일에 커스텀 차량 이미지가 표시된다는 것도 실차에서 미리 확인해 두었습니다. 그래서 이미지를 바꾼 뒤에는 홈 화면 &lsquo;내 차량&rsquo; 타일에서 <b>라이브 콘텐츠를 끄고</b> 확인하면 됩니다. 맨 위 사진처럼 눈 내리는 효과와 산타 F30이 같이 나오니 크리스마스 느낌이 제대로 납니다.</p>
 
-<h2 id="s2">2. iDriveDeck으로 눈 내리는 효과 설치</h2>
-<p>눈 내리는 계절 효과는 <b>iDriveDeck</b>(<code>installer-v0.8.1</code>, Windows용)으로 넣었습니다. iDrive Appearance 메뉴에서 눈·비 같은 계절 효과와 20가지 색상 테마 등을 고를 수 있어서, 이번 크리스마스 작업의 핵심이었습니다. 노트북과 차량은 <a href="https://link.coupang.com/a/jH0jEM3lN6" target="_blank" rel="noopener noreferrer sponsored">ENET 케이블</a>로 연결했고, 인스톨러의 연결 방식도 <code>Wired ENET</code>으로 두었습니다.</p>
+<h3 id="s2-apply">적용 절차</h3>
+<p>이미지를 헤드유닛에 넣기 전에 <b>반드시 원본을 USB에 백업</b>한 뒤, 같은 파일 이름으로 덮어쓰고 재부팅해 확인합니다.</p>
+<ol>
+<li><b>USB에 원본 파일 백업:</b> 차 USB 포트에 메모리를 꽂고, 원본을 <code>/fs/usb0/id6hero_f30_backup.png</code>로 받아 둡니다.</li>
+<li><b>헤드유닛 경로에 덮어쓰기:</b> 준비한 커스텀 PNG를 아래 경로의 <code>id6hero_f30.png</code>에 덮어씁니다.<br><code>/net/hu-omap/fs/sda0/opt/hmi/ID5/data/ro/bmw/id6l/assetDB/Domains/Main/Heroes/hero_myvehicle_F30/id6hero_f30.png</code></li>
+<li><b>헤드유닛 재부팅 후 적용 확인:</b> iDrive를 재시작한 뒤 홈 화면 &lsquo;내 차량&rsquo; 타일에서 산타모자 F30이 보이는지 확인합니다.</li>
+</ol>
+
+<h3 id="s2-troubles">겪은 시행착오 3가지</h3>
+<p><b>시행착오 1 — 라이브 콘텐츠.</b> ID6 메인 &lsquo;내 차량&rsquo; 타일이 <b>라이브 콘텐츠</b>로 설정되어 있으면, 파일을 바꿔도 커스텀 차량 이미지가 아예 안 보입니다. 처음엔 덮어쓰기가 실패한 줄 알았는데, 타일에서 라이브 콘텐츠를 끄고 고정 이미지로 바꾸니 바로 나왔습니다. 적용 뒤에는 홈 화면 &lsquo;내 차량&rsquo; 타일에서 <b>라이브 콘텐츠를 끈 상태</b>로 확인하세요.</p>
+<p><b>시행착오 2 — 이미지 규격·누끼.</b> 파일은 <b>378×243</b>, <b>32-bit 투명 PNG</b>, 파일명 <code>id6hero_f30.png</code>에 맞춰야 합니다. 단순 자동 배경 제거를 쓰면 검은 타이어·그릴·안개등까지 같이 날아가서 차 형태가 망가졌습니다. 그래서 크로마키 방식으로 배경만 깔끔하게 누끼 처리한 뒤 산타모자와 독썩매니악 번호판을 올렸습니다.</p>
+<p><b>시행착오 3 — 윈도우 OpenSSH 접속.</b> QNX 기반 헤드유닛은 구형 SSH 알고리즘을 쓰기 때문에, 윈도우 기본 <code>ssh</code> 명령만으로는 접속이 막혔습니다. 아래처럼 옵션을 붙여서 해결했습니다.</p>
+<pre><code>ssh -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa -o MACs=+hmac-sha1 root@169.254.199.99</code></pre>
+<p>접속 비밀번호나 PC 계정명은 이 글에 적지 않습니다. 화면·영상을 공유할 때도 보이지 않게 주의하세요.</p>
+<p>맨 위 사진처럼 눈 내리는 효과와 산타 F30이 같이 나오니 크리스마스 느낌이 제대로 납니다.</p>
+
+<h2 id="s3">3. iDriveDeck으로 눈 내리는 효과 설치</h2>
+<p>눈 내리는 계절 효과는 <b>iDriveDeck</b>(<code>installer-v0.8.1</code>, Windows용)으로 넣었습니다. iDrive Appearance 메뉴에서 눈·비 같은 계절 효과와 20가지 색상 테마 등을 고를 수 있어서, 이번 크리스마스 작업의 핵심이었습니다. 노트북과 차량은 ENET 케이블로 연결했고, 인스톨러의 연결 방식도 <code>Wired ENET</code>으로 두었습니다.</p>
 <figure class="portrait"><img src="images/id6-christmas-installer-menus.jpg" alt="iDriveDeck 인스톨러 메뉴 선택 화면. CarPlayDeck은 체크 해제, iDrive Appearance는 체크된 상태" loading="lazy"><figcaption>iDriveDeck 인스톨러 메뉴 선택 화면. 오른쪽 &lsquo;Appearance&rsquo;의 iDrive Appearance는 체크하고, &lsquo;CarPlayDeck&rsquo;은 체크를 해제했습니다.</figcaption></figure>
 <p>설치가 끝나면 인스톨러 아래쪽에 <code>Installed and verified 11 menus on NBTEvo_Y22292I</code>라는 로그가 떴습니다. 제 헤드유닛 펌웨어가 <b>NBTEvo_Y22292I</b>이고, 메뉴 11개가 설치·검증됐다는 뜻입니다. 로그 안내대로 주차한 상태에서 iDrive를 재시작하니 새 메뉴들이 올라왔습니다.</p>
 <figure><img src="images/id6-christmas-install-log.jpg" alt="iDriveDeck 인스톨러 하단 로그: Installed and verified 11 menus on NBTEvo_Y22292I" loading="lazy"><figcaption>설치 완료 로그. &lsquo;Installed and verified 11 menus on NBTEvo_Y22292I&rsquo;가 보입니다.</figcaption></figure>
 
-<h2 id="s3">3. CarPlayDeck은 왜 뺐을까?</h2>
+<h2 id="s4">4. CarPlayDeck은 왜 뺐을까?</h2>
 <p>인스톨러에는 CarPlay 내비게이션 방향을 HUD와 계기판에 띄워 주는 <b>CarPlayDeck</b>도 있습니다. 그런데 제 차에는 이미 <a href="carplay-hud-patch.html">st1ng 카플레이 HUD 연동 패치</a>가 들어가 있어서, 같은 영역을 건드리는 CarPlayDeck을 같이 설치하면 서로 충돌할 수 있습니다. 그래서 <b>CarPlayDeck만 체크를 해제</b>하고 나머지 <b>11개 메뉴</b>를 설치했습니다.</p>
 <div class="callout warn"><p><b>이미 카플레이 HUD 패치를 적용한 차라면 CarPlayDeck은 체크 해제하고 설치하는 걸 추천합니다.</b> 인스톨러 설명에도 CarPlayDeck은 활성화된 CarPlay와 EntryNav2가 필요하다고 나와 있습니다.</p></div>
 
-<h2 id="s4">4. 실사용 꿀팁: 메뉴는 꼭 쓰는 것만</h2>
+<h2 id="s5">5. 실사용 꿀팁: 메뉴는 꼭 쓰는 것만</h2>
 <p>이번에는 궁금한 마음에 11개 메뉴를 한 번에 다 설치해 봤는데, 시동을 걸고 메뉴가 처음 올라올 때 <b>초기 로딩이 살짝 길어지는</b> 느낌이 있었습니다. 재미로 이것저것 눌러 보는 건 즐거웠지만, 매일 타는 차에서 매번 기다리기엔 조금 아쉬웠습니다.</p>
 <figure class="wide"><img src="images/id6-christmas-recommended-3menus.jpg" alt="iDriveDeck 인스톨러에서 WarmDeck, DPFDeck, iDrive Appearance 3개만 체크한 화면 (3 of 17 selected)" loading="lazy"><figcaption>실사용 추천 구성 예시. WarmDeck, DPFDeck, iDrive Appearance 3개만 체크한 모습입니다(3 of 17 selected).</figcaption></figure>
 <div class="callout"><p><b>평소에는 iDrive Appearance, DPFDeck, WarmDeck처럼 꼭 쓰는 2~3개만 남겨 두는 걸 추천합니다.</b> 계절 효과와 테마는 iDrive Appearance, 디젤 DPF 상태는 DPFDeck, 냉각수·미션 오일 예열 상태는 WarmDeck으로 볼 수 있어서 이 정도면 충분합니다.</p></div>
 <p>메뉴를 줄이고 싶을 때도 같은 인스톨러에서 남길 메뉴만 체크하고 다시 설치하면 됩니다. 인스톨러 화면에도 체크하지 않은 차량 메뉴는 설치할 때 백업된 뒤 제거된다고 안내되어 있습니다.</p>
 
-<h2 id="s5">5. 마무리하며</h2>
+<h2 id="s6">6. 마무리하며</h2>
 <p>순정 상태 그대로도 F30 ID6 화면은 깔끔하지만, 크리스마스 하루쯤은 눈이 내리고 산타모자를 쓴 내 차가 반겨 주는 것도 꽤 행복했습니다. 번호판의 &lsquo;독썩매니악(DSC OFF)&rsquo;까지 들어가니 정말 &lsquo;내 차&rsquo; 같고요. 시즌이 끝나면 산타모자는 다시 원래 이미지로 돌려놓을지, 아니면 다음 시즌까지 그냥 둘지 고민 중입니다.</p>
 <p class="note">이 글은 제 2018 F30 320d LCI(NBT Evo ID6)에서 직접 작업한 기록입니다. 헤드유닛 소프트웨어 수정은 펌웨어 버전과 기존 설치 상태에 따라 결과가 다를 수 있고, 작업 전 백업을 권장합니다.</p>
   </div>

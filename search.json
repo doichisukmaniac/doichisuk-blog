@@ -4,7 +4,7 @@
     "url": "posts/f30-id6-christmas-custom.html",
     "date": "2026-12-24",
     "category": "헤드유닛 소프트웨어 수정",
-    "excerpt": "2018 BMW F30 320d LCI(NBT Evo ID6)에 크리스마스를 맞아 iDriveDeck으로 눈 내리는 계절 효과를 넣고, 산타모자를 쓴 알파인 화이트 F30과 독썩매니악(DSC OFF) 번호판 커스텀 이미지를 '내 차량' 타일에 적용한 헤드유닛 소프트웨어 수정 기록입니다. CarPlayDeck 제외 이유와 실사용 메뉴 추천도 정리했습니다.",
+    "excerpt": "2018 BMW F30 320d LCI(NBT Evo ID6)에 크리스마스를 맞아 iDriveDeck으로 눈 내리는 계절 효과를 넣고, 산타모자 독썩매니악 차량 이미지(id6hero_f30.png)를 '내 차량' 타일에 적용한 헤드유닛 소프트웨어 수정 기록. 준비물, USB 백업·덮어쓰기 절차, 라이브 콘텐츠·누끼·윈도우 OpenSSH 시행착오 정리.",
     "content": "크리스마스이브인 오늘, 제 2018 BMW F30 320d LCI의 ID6 화면에 크리스마스 분위기를 한번 입혀 봤습니다. 헤드유닛 소프트웨어를 수정해서 iDrive 화면에 눈이 내리게 하고, 홈 화면 ‘내 차량’ 타일에는 산타모자를 쓴 알파인 화이트 F30에 ‘독썩매니악(DSC OFF)’ 번호판을 단 커스텀 이미지를 넣었습니다. 결과는 생각보다 훨씬 귀여워서 혼자 한참 웃었습니다. 완성된 ID6 홈 화면. 눈이 내리고, ‘내 차량’ 타일에는 산타모자를 쓴 F30과 독썩매니악(DSC OFF) 번호판이 보입니다. ID6NBT Evo · F30 320d LCI iDriveDeckinstaller-v0.8.1 · Windows 11개설치한 메뉴 · CarPlayDeck 제외 378×243커스텀 차량 이미지 ·…"
   },
   {
