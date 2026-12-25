@@ -75,6 +75,7 @@
 <div class="update-log" id="updates">
 <b class="log-title">수정 이력</b>
 <ul>
+<li><b>2026.12.25 업데이트</b> — "맥북이 꼭 있어야 하나요?" 항목에 윈도우 노트북으로 설치하는 방법과 주의사항을 추가하고, 윈도우 노트북 준비물을 넣었습니다.</li>
 <li><b>2026.12.23 업데이트</b> — 릴스 댓글 119개 기준으로 새 질문(링컨 네비게이터, 구형 ID4, 스마트폰 설치, 비용)을 추가했습니다. 설치에 필요한 노트북을 맥(macOS)·리눅스 기준으로 정정하고, 윈도우 노트북은 WSL2 등 리눅스 환경이 필요하다는 안내를 넣었습니다. 초보자용으로 보강한 HUD 설치 글의 <a href="carplay-hud-patch.html#beginner">초보자 준비</a>, <a href="carplay-hud-patch.html#ssh-password">SSH 비밀번호 확인 위치</a>, <a href="carplay-hud-patch.html#beginner-errors">자주 막히는 곳</a>으로 바로 가는 링크도 연결했습니다.</li>
 <li>2026.12.23 최초 작성</li>
 </ul>
@@ -155,10 +156,15 @@
 <h2 id="install">3. 설치 방법과 작업 대행 문의</h2>
 
 <h3 id="mac">맥북이 꼭 있어야 하나요?</h3>
-<p>맥북이 꼭 필요한 것은 아니지만, <b>맥(macOS) 또는 리눅스 노트북</b>이 필요합니다. 원본 프로젝트도 설치에 맥 또는 리눅스 컴퓨터를 요구합니다. <b>윈도우 노트북은 기본 환경에서는 바로 안 되고</b>, WSL2 같은 리눅스 환경을 따로 세팅해야 합니다. WSL2에서는 ENET 케이블로 연결한 유선 네트워크를 잡는 설정이 추가로 필요할 수 있어서, 터미널이 익숙하지 않은 초보자라면 맥이나 리눅스 노트북을 권합니다. 저는 맥북에서 작업했습니다.</p>
+<p>맥북이 꼭 필요한 것은 아닙니다. 원본 프로젝트의 설치 스크립트는 맥(macOS) 또는 리눅스 컴퓨터를 기준으로 만들어졌지만, <b>윈도우 노트북으로도 설치할 수 있습니다.</b> 원본 저장소의 <a href="https://github.com/st1ng/nbtevo-carplay-advanced/releases/tag/v2.0.0-rc.1" rel="noopener">2.0.0-rc.1</a> 릴리스에는 윈도우용 설치 파일 <code>carplay-advanced.exe</code>가 함께 들어 있어서, Git Bash나 WSL2를 따로 설치하지 않고 명령 프롬프트에서 <code>carplay-advanced.exe install --hud</code>처럼 실행하면 됩니다. 헤드유닛이 쓰는 구형 SSH 방식도 이 프로그램이 알아서 맞춰 줍니다.</p>
+<p>제가 설치했던 v1.5.3에는 이 윈도우용 파일이 없습니다. 그 버전을 윈도우에서 쓰려면 Git Bash로 스크립트를 실행할 수 있지만, 윈도우용 SSH가 스크립트의 연결 유지 방식을 지원하지 않아 접속 단계에서 멈출 수 있습니다. WSL2는 기본 설정에서 ENET 케이블로 연결한 헤드유닛(<code>169.254.x.x</code>)에 바로 닿지 않을 수 있어 추가 설정이 필요할 수 있습니다. 그래서 윈도우 노트북이라면 2.0.0-rc.1의 <code>carplay-advanced.exe</code>를 권합니다. 저는 맥북에서 작업했습니다.</p>
+<p>윈도우에서 명령 프롬프트나 PowerShell로 헤드유닛에 직접 SSH 접속해 볼 때는 아래처럼 옵션을 붙입니다.</p>
+<pre><code>ssh -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa -o MACs=+hmac-sha1 root@169.254.199.99</code></pre>
+<p>윈도우에서의 준비와 실행 순서는 <a href="carplay-hud-patch.html#windows">카플레이 길안내를 순정 HUD에 띄우기</a> 글의 <b>윈도우 노트북으로 작업하기</b>에 정리해 두었습니다.</p>
 <p>제가 쓴 준비물은 아래와 같습니다.</p>
 <ul>
 <li><a href="https://link.coupang.com/a/jH0gbjHqSW" target="_blank" rel="noopener noreferrer sponsored">맥북</a> (macOS) — 저는 맥북 프로로 작업했지만, SSH와 스크립트 실행에는 <a href="https://link.coupang.com/a/jIiOWeF604" target="_blank" rel="noopener noreferrer sponsored">맥북 에어</a>면 사양이 충분합니다.</li>
+<li><a href="https://link.coupang.com/a/jKnCT6EFd6" target="_blank" rel="noopener noreferrer sponsored">윈도우 노트북</a> — 맥북 대신 쓸 수 있습니다. 2.0.0-rc.1의 윈도우용 설치 파일을 권합니다.</li>
 <li>랜포트가 있는 <a href="https://link.coupang.com/a/jH0nNGUUnZ" target="_blank" rel="noopener noreferrer sponsored">USB-C 허브</a></li>
 <li><a href="https://link.coupang.com/a/jH0jEM3lN6" target="_blank" rel="noopener noreferrer sponsored">ENET 케이블</a> (OBD 연결용)</li>
 <li><a href="https://link.coupang.com/a/jH0s5wfWJU" target="_blank" rel="noopener noreferrer sponsored">USB 메모리</a> (원본 파일 백업용)</li>
@@ -178,7 +184,7 @@
 </ul>
 
 <h3 id="phone">스마트폰(갤럭시)으로도 설치할 수 있나요?</h3>
-<p>릴스 댓글에 갤럭시 폰에서 깃허브에 있는 앱을 받아 설치했고 어렵지 않았다는 후기가 있었습니다. 다만 이 블로그의 설치 가이드는 노트북(맥 또는 리눅스) 기준으로 정리한 것이고, 스마트폰으로 설치하는 방식은 제가 직접 해 보지 않아 확인하지 못했습니다. 그래서 처음 하시는 분이라면 노트북으로 진행하시길 권합니다.</p>
+<p>릴스 댓글에 갤럭시 폰에서 깃허브에 있는 앱을 받아 설치했고 어렵지 않았다는 후기가 있었습니다. 다만 이 블로그의 설치 가이드는 노트북(맥·리눅스, 윈도우) 기준으로 정리한 것이고, 스마트폰으로 설치하는 방식은 제가 직접 해 보지 않아 확인하지 못했습니다. 그래서 처음 하시는 분이라면 노트북으로 진행하시길 권합니다.</p>
 
 <h3 id="cost">비용이 드나요?</h3>
 <p>설치에 쓰는 소프트웨어는 무료로 공개된 오픈소스라서 소프트웨어 비용은 들지 않습니다. 다만 ENET 케이블, 랜포트가 있는 USB-C 허브, 백업용 USB 메모리 같은 준비물이 없다면 그 비용은 듭니다. 준비물은 위의 <a href="#mac">맥북이 꼭 있어야 하나요?</a> 항목에 정리해 두었습니다.</p>
@@ -191,7 +197,7 @@
 <li>가능 여부는 차종보다 <b>내비 버전 <code>EVO</code> 표시 + 순정 카플레이 + 순정 HUD</b> 3가지로 확인하는 게 가장 확실합니다.</li>
 <li>일반 NBT(NEXT), CIC, 사제 내비·모듈, 안드로이드 오토, 타 브랜드는 해당하지 않고, iDrive 7 이상은 순정에서 이미 지원합니다.</li>
 <li>기존 차량 설정 값이나 FSC는 건드리지 않고, 평소에는 순정 HUD를 그대로 쓸 수 있습니다.</li>
-<li>설치에는 맥(macOS) 또는 리눅스 노트북과 ENET 케이블이 필요합니다. 윈도우 노트북은 WSL2 등 리눅스 환경을 따로 세팅해야 합니다.</li>
+<li>설치에는 노트북과 ENET 케이블이 필요합니다. 맥(macOS)·리눅스 노트북을 쓸 수 있고, 윈도우 노트북은 2.0.0-rc.1에 들어 있는 윈도우용 설치 파일로 진행할 수 있습니다.</li>
 </ul>
 <p>설치 과정은 <a href="carplay-hud-patch.html">카플레이 길안내를 순정 HUD에 띄우기</a>, 목적지 없이도 단속카메라 안내음이 나오게 한 작업은 <a href="carplay-voice-patch.html">카플레이 단속카메라 안내음 패치</a> 글에 있습니다. 여기 없는 질문이 있으면 댓글로 남겨 주세요.</p>
   </div>
