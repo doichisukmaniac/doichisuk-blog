@@ -81,6 +81,10 @@
 :root[data-theme="dark"] .prose a[href="#s3-bimmercode"]{color:#a9c6ff}
 @media print{.prose a[href="#s3-bimmercode"]{color:#0b4fc4!important}}
 </style>
+<style>
+.prose figure.portrait img[src="images/bmw-nbt-id4-aacp-23.jpg"]{max-width:min(100%,420px);max-height:620px}
+@media print{.prose figure.portrait img[src="images/bmw-nbt-id4-aacp-23.jpg"]{max-height:620px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -200,10 +204,19 @@
 </ul>
 <p>설치만 했다고 휴대폰이 바로 연결되지는 않습니다. 휴대폰을 케이블로 연결하거나 차량과 블루투스로 페어링한 뒤, 아래 <b>Connections</b> 메뉴에서 사용할 휴대폰을 한 번 체크해 주세요. 첫 연결은 최대 3분 정도 걸릴 수 있고, 아이폰에서는 <b>신뢰</b>를 누른 뒤 암호를 입력하면 됩니다. 이후 연결은 보통 10~30초 정도 걸립니다.</p>
 
+<p>휴대폰이 아직 연결되지 않았으면 아래처럼 <b>No phone connected</b> 화면이 나옵니다. 이때는 <b>OPTION</b> 버튼을 눌러 설정으로 이동하세요.</p>
+<figure><img src="images/bmw-nbt-id4-aacp-14.jpg" alt="휴대폰이 연결되지 않았을 때의 초기 화면. No phone connected와 Press OPTION for Settings 안내가 표시됩니다." width="993" height="495" loading="lazy"><figcaption>휴대폰이 연결되지 않았을 때의 초기 화면. No phone connected와 Press OPTION for Settings 안내가 표시됩니다.</figcaption></figure>
+
 <h2 id="s2">2. nbt-aacp 메뉴별 기능 상세</h2>
 <p><b>BACK 길게 누르기 → OPTION → Settings</b> 순서로 들어가면 설정 메뉴가 열립니다. 설정은 크게 여섯 가지로 나뉘며, 처음에는 <b>Connections</b>만 설정해도 사용할 수 있습니다.</p>
-<p>유선으로 연결할 때는 아래 화면처럼 <b>Wired (uses USB)</b>에서 사용할 휴대폰을 체크합니다. 이 사진에서는 <b>SAMSUNG_Android</b>가 체크되어 있습니다.</p>
+<p><b>옵션(OPTION)</b> 메뉴에서 <b>Settings</b>를 선택하면 Connections, Display, Sound, Interaction, Navigation, System의 여섯 가지 메뉴가 나타납니다.</p>
+<figure><img src="images/bmw-nbt-id4-aacp-15.jpg" alt="옵션 메뉴에서 Settings를 선택하는 화면." width="1155" height="539" loading="lazy"><figcaption>옵션 메뉴에서 Settings를 선택하는 화면.</figcaption></figure>
+<figure><img src="images/bmw-nbt-id4-aacp-16.jpg" alt="Settings 메인 메뉴. Connections, Display, Sound, Interaction, Navigation, System으로 구성됩니다." width="1186" height="545" loading="lazy"><figcaption>Settings 메인 메뉴. Connections, Display, Sound, Interaction, Navigation, System으로 구성됩니다.</figcaption></figure>
+<p><b>Connections</b>에 들어가면 유선 연결은 <b>Wired (uses USB)</b>, 무선 연결은 <b>Wireless (uses Bluetooth and Wi-Fi)</b>에서 설정할 수 있습니다.</p>
+<figure><img src="images/bmw-nbt-id4-aacp-17.jpg" alt="Connections 메뉴. Wired (uses USB)와 Wireless (uses Bluetooth and Wi-Fi)에서 연결할 휴대폰을 선택합니다." width="1187" height="540" loading="lazy"><figcaption>Connections 메뉴. Wired (uses USB)와 Wireless (uses Bluetooth and Wi-Fi)에서 연결할 휴대폰을 선택합니다.</figcaption></figure>
+<p>유선으로 연결할 때는 <b>Wired (uses USB)</b>에서 사용할 휴대폰을 체크합니다. 아래 첫 번째 사진에서는 <b>SAMSUNG_Android</b>가 체크되어 있습니다.</p>
 <figure><img src="images/bmw-nbt-id4-aacp-10.jpg" alt="Connections → Wired (uses USB) 화면. SAMSUNG_Android가 체크되어 있고, 아래에 iPhone과 Limit supplied power for connected device 항목이 있습니다." width="1400" height="784" loading="lazy"><figcaption>Connections → Wired (uses USB) 화면. SAMSUNG_Android가 체크되어 있고, 아래에 iPhone과 Limit supplied power for connected device 항목이 있습니다.</figcaption></figure>
+
 <div class="table-wrap"><table>
 <thead><tr><th>메뉴</th><th>주요 기능</th><th>사용 팁</th></tr></thead>
 <tbody>
@@ -220,11 +233,31 @@
 <p>버전에 따라 메뉴 이름이나 위치가 조금 다를 수 있습니다. 예를 들어 현재 공식 문서에서는 Android Auto의 글자·아이콘 크기(DPI, 100~200)를 <b>System → Developer Options → Android Auto DPI</b>에서 조절하고, 진단 로그 파일은 PC 설치기의 <b>Save diagnostic logs</b>로 저장하도록 안내합니다. 별표(*)가 붙은 설정은 재부팅 후 적용됩니다. 세부 항목은 <a href="https://github.com/valinet/nbt-aacp/blob/main/docs/SETTINGS.md" target="_blank" rel="noopener">공식 설정 문서</a>에서 확인할 수 있습니다.</p>
 <p>계기판과 HUD의 회전 안내는 공식 문서 기준으로 카플레이에서는 Apple 지도, Google 지도, Waze, Yandex, 안드로이드 오토에서는 Google 지도와 Waze를 지원합니다. 다른 내비게이션 앱도 똑같이 표시된다고 보장되지는 않습니다. 다만 이번 F10 테스트에서는 <b>안드로이드 오토와 애플 카플레이 모두 네이버 지도의 턴바이턴 안내가 계기판과 순정 HUD에 출력되는 것을 확인했습니다.</b></p>
 
+<h3 id="s2-iphone">아이폰을 유선으로 연결하는 순서</h3>
+<p>아이폰을 데이터 케이블로 암레스트 USB 포트에 연결한 뒤, <b>Settings → Connections → Wired (uses USB)</b>에서 <b>iPhone</b>을 체크합니다. 유선 연결이 자주 끊긴다면 바로 아래의 <b>Limit supplied power for connected device</b>도 체크해 보세요.</p>
+<figure><img src="images/bmw-nbt-id4-aacp-18.jpg" alt="Wired (uses USB)에서 iPhone을 체크한 화면." width="1187" height="526" loading="lazy"><figcaption>Wired (uses USB)에서 iPhone을 체크한 화면.</figcaption></figure>
+<figure><img src="images/bmw-nbt-id4-aacp-19.jpg" alt="Wired (uses USB)의 Limit supplied power for connected device 항목. 아이폰 유선 연결이 끊길 때 체크합니다." width="1135" height="526" loading="lazy"><figcaption>Wired (uses USB)의 Limit supplied power for connected device 항목. 아이폰 유선 연결이 끊길 때 체크합니다.</figcaption></figure>
+<p>아이폰에 <b>"이 컴퓨터를 신뢰하겠습니까?"</b>라는 창이 뜨면 <b>신뢰</b>를 누르고 아이폰 암호를 입력합니다. 이어서 전화기가 잠겨 있는 동안에도 차량에서 CarPlay를 허용할지 묻는 창이 나오면 <b>허용</b>을 누르세요. 연결이 완료되면 F10의 와이드스크린에 애플 카플레이 홈 화면이 표시됩니다.</p>
+<figure><img src="images/bmw-nbt-id4-aacp-20.jpg" alt="아이폰의 &#x27;이 컴퓨터를 신뢰하겠습니까?&#x27; 팝업. 신뢰를 선택합니다." width="951" height="576" loading="lazy"><figcaption>아이폰의 &#x27;이 컴퓨터를 신뢰하겠습니까?&#x27; 팝업. 신뢰를 선택합니다.</figcaption></figure>
+<figure class="portrait"><img src="images/bmw-nbt-id4-aacp-21.jpg" alt="아이폰의 CarPlay 허용 팝업. 허용을 누르면 아이폰이 잠겨 있어도 CarPlay를 사용할 수 있습니다." width="1290" height="1398" loading="lazy"><figcaption>아이폰의 CarPlay 허용 팝업. 허용을 누르면 아이폰이 잠겨 있어도 CarPlay를 사용할 수 있습니다.</figcaption></figure>
+<figure><img src="images/bmw-nbt-id4-aacp-22.jpg" alt="F10 NBT 와이드스크린에 표시된 애플 카플레이 홈 화면." width="1155" height="503" loading="lazy"><figcaption>F10 NBT 와이드스크린에 표시된 애플 카플레이 홈 화면.</figcaption></figure>
+
 <h3 id="s2-nav">F10에서 확인한 네이버 지도와 계기판·HUD 길안내</h3>
 <p>설치 후 F10에서 <b>안드로이드 오토와 애플 카플레이 모두 네이버 지도의 턴바이턴 안내가 계기판과 순정 HUD에 출력되는 것을 확인했습니다.</b> 아래 사진은 안드로이드 오토로 네이버 지도를 실행했을 때의 화면입니다. NBT 와이드스크린에 지도와 <b>27m 우회전</b> 안내가 표시되었고, <b>6WB 디지털 계기판</b>과 <b>순정 HUD</b>에도 <b>우회전 30m</b> 안내가 함께 나왔습니다.</p>
 <figure><img src="images/bmw-nbt-id4-aacp-11.jpg" alt="F10 NBT 와이드스크린에서 실행한 Android Auto 네이버 지도. 27m 앞 우회전 안내가 표시됩니다." width="1400" height="662" loading="lazy"><figcaption>F10 NBT 와이드스크린에서 실행한 Android Auto 네이버 지도. 27m 앞 우회전 안내가 표시됩니다. 안드로이드 오토와 애플 카플레이 모두 네이버 지도의 턴바이턴 안내가 계기판과 순정 HUD에 출력되었습니다.</figcaption></figure>
 <figure><img src="images/bmw-nbt-id4-aacp-12.jpg" alt="F10 6WB 디지털 계기판에 표시된 우회전 30m 길안내." width="1400" height="560" loading="lazy"><figcaption>F10 6WB 디지털 계기판에 표시된 네이버 지도 우회전 30m 길안내(사진은 안드로이드 오토). 안드로이드 오토와 애플 카플레이 모두 계기판과 순정 HUD에 네이버 지도 턴바이턴 안내가 출력되었습니다.</figcaption></figure>
 <figure><img src="images/bmw-nbt-id4-aacp-13.jpg" alt="F10 순정 HUD에 표시된 우회전 30m 길안내." width="1400" height="800" loading="lazy"><figcaption>F10 순정 HUD에 표시된 네이버 지도 우회전 30m 길안내(사진은 안드로이드 오토). 안드로이드 오토와 애플 카플레이 모두 네이버 지도 턴바이턴 안내가 순정 HUD와 계기판에 출력되었습니다.</figcaption></figure>
+
+<h3 id="s2-carplay-hud">아이폰 네이버 지도에서 카플레이 HUD 켜기</h3>
+<p>아이폰으로 애플 카플레이를 사용할 때는 <b>네이버 지도 앱에서도 카플레이 HUD 설정을 켜 주세요.</b></p>
+<ol class="steps">
+<li>아이폰에서 <b>네이버 지도</b> 앱을 열고 <b>설정 → 내비게이션</b>으로 들어갑니다.</li>
+<li>화면을 아래로 내려 <b>카플레이 HUD</b> 항목을 찾고, 오른쪽 토글을 켜서 사진처럼 <b>파란색(ON)</b>으로 바꿉니다.</li>
+<li>차량의 <code>nbt-aacp</code>에서도 <b>Settings → Navigation → Show directions in cluster / HUD</b>가 켜져 있는지 확인한 뒤, 카플레이에서 네이버 지도로 경로 안내를 시작합니다.</li>
+</ol>
+<figure class="portrait"><img src="images/bmw-nbt-id4-aacp-23.jpg" alt="아이폰 네이버 지도의 내비게이션 설정. 카플레이 HUD 토글이 켜져 있습니다." width="1400" height="2586" loading="lazy"><figcaption>아이폰 네이버 지도의 내비게이션 설정. 카플레이 HUD 토글이 켜져 있습니다.</figcaption></figure>
+<p>네이버 지도에는 카플레이 HUD가 iOS에서 지원하는 기능으로, 일부 동작이 불안정할 수 있다는 안내가 함께 표시됩니다. 주행 중에는 차량 화면을 함께 참고하세요. 이번 F10에서는 이 설정을 켠 상태로 애플 카플레이의 네이버 지도를 사용했고, 아래 사진처럼 <b>6WB 디지털 계기판에 좌회전 안내</b>가 표시되었습니다.</p>
+<figure><img src="images/bmw-nbt-id4-aacp-24.jpg" alt="애플 카플레이로 네이버 지도를 실행했을 때 F10 6WB 디지털 계기판에 표시된 좌회전 안내." width="1290" height="689" loading="lazy"><figcaption>애플 카플레이로 네이버 지도를 실행했을 때 F10 6WB 디지털 계기판에 표시된 좌회전 안내.</figcaption></figure>
 
 <h2 id="s3">3. 자주 발생하는 오류 원인과 해결 방법</h2>
 <p>문제가 생기면 아래 표에서 증상을 찾아 쉬운 방법부터 차례로 시도해 보세요. 주행 중 연결이 끊겼다면 케이블 재연결이나 재부팅은 <b>안전한 곳에 정차한 뒤</b> 진행하는 것이 좋습니다.</p>
@@ -330,6 +363,10 @@
 </ol>
 <p>이번 F10에서는 <b>안드로이드 오토와 애플 카플레이 모두 네이버 지도의 턴바이턴 안내가 계기판과 순정 HUD에 출력되는 것을 확인했습니다.</b></p>
 <p>NBT iDrive 4 차량에서 순정 화면 그대로 카플레이와 안드로이드 오토를 쓰고 싶은 분들께 도움이 되었으면 합니다. 설치 파일과 최신 변경 사항은 <a href="https://github.com/valinet/nbt-aacp" target="_blank" rel="noopener">valinet/nbt-aacp 공식 GitHub</a>에서 확인해 주세요.</p>
+<h3 id="s5-thanks">테스트 참여 감사 인사</h3>
+<p>소중한 F10 530d xDrive를 내어 주시고 실제 차량에서 설치와 연결을 확인할 수 있도록 함께해 주신 F10 차주분께 진심으로 감사드립니다. 덕분에 설치 과정부터 아이폰과 안드로이드폰 연결, 고속도로 주행 중 계기판과 순정 HUD의 길안내까지 직접 확인하고 이렇게 기록으로 남길 수 있었습니다. 함께해 주신 시간 덕분에 같은 차량을 타는 분들께 도움이 되는 글을 쓸 수 있었습니다. 정말 고맙습니다!</p>
+<figure class="wide"><img src="images/bmw-nbt-id4-aacp-25.jpg" alt="고속도로 주행 테스트 중 F10 6WB 디지털 계기판과 애플 카플레이 네이버 지도 화면." width="1400" height="787" loading="lazy"><figcaption>고속도로 주행 테스트 중 F10 6WB 디지털 계기판과 애플 카플레이 네이버 지도 화면.</figcaption></figure>
+
 <p class="note">이 글은 2026년 12월 26일 BMW F10 530d xDrive(NBT iDrive 4)에서 진행한 헤드유닛 소프트웨어 수정 기록과 valinet/nbt-aacp 공식 문서를 바탕으로 정리했습니다. 펌웨어 버전과 프로그램 버전에 따라 화면이나 메뉴가 다를 수 있습니다.</p>
   </div>
 </article>
