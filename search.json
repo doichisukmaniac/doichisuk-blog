@@ -1,13 +1,5 @@
 [
   {
-    "title": "[BMW NBT] iDrive 4 카플레이·안드로이드 오토 설치 가이드 (nbt-aacp · USB 설치·설정·무선 연결)",
-    "url": "posts/bmw-nbt-id4-nbt-aacp.html",
-    "date": "2026-12-26",
-    "category": "헤드유닛 소프트웨어 수정",
-    "excerpt": "BMW NBT(iDrive 4)에 valinet/nbt-aacp를 USB로 설치하는 방법부터 설정 메뉴, 자주 발생하는 오류 해결, 무선 카플레이·안드로이드 오토용 USB Wi-Fi 스틱 선택까지 초보자용으로 정리한 헤드유닛 소프트웨어 수정 가이드.",
-    "content": "BMW의 순정 NBT(iDrive 4) 헤드유닛에 카플레이(CarPlay)와 안드로이드 오토(Android Auto)를 추가하는 valinet/nbt-aacp 설치 방법을 정리했습니다. 별도의 화면을 달지 않고 순정 iDrive 화면과 컨트롤러를 그대로 쓰면서 아이폰과 안드로이드폰을 유선 또는 무선으로 연결할 수 있습니다. 이 글은 차량에 노트북을 가져가지 않아도 되는 USB 설치 방식 을 기준으로 썼습니다. 처음 해 보시는 분은 아래 순서대로 한 단계씩 따라 하시면 됩니다. 설치 후 설정 메뉴, 연결이 안 될 때의 해결 방법, 무선 연결용 Wi-Fi 스틱 선택까지 이어서 정리했습니다. 아래 사진은 BMW F10 530d xDrive(NBT iDrive 4) 에 직접 설치하고 연결을 확인하면서 찍은 기록입…"
-  },
-  {
     "title": "[BMW F30] 320d 156,938km, 미션오일·엔진오일·브레이크오일 교체 비용 678,000원",
     "url": "posts/f30-157k-oil-3set.html",
     "date": "2026-12-26",
