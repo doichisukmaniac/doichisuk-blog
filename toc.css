@@ -1,9 +1,14 @@
-/* Chirpy-inspired auto TOC — uses site theme tokens */
+/* Chirpy-style auto TOC — sticky right rail + mobile collapsible */
 :root {
   --toc-accent: var(--link);
-  --toc-width: 11.75rem;
-  --toc-gap: 1.75rem;
-  --toc-top: 5.5rem;
+  --toc-width: 12rem;
+  --toc-gap: 1.85rem;
+  --toc-top: 1.5rem;
+  --toc-rail: var(--line);
+}
+
+:root[data-theme="dark"] {
+  --toc-rail: color-mix(in srgb, var(--line) 85%, var(--fg));
 }
 
 .has-post-toc .prose > nav.toc {
@@ -12,7 +17,7 @@
 
 .prose h2,
 .prose h3 {
-  scroll-margin-top: 1.5rem;
+  scroll-margin-top: 1.75rem;
 }
 
 .post-toc {
@@ -85,8 +90,8 @@
 
 .post-toc-nav {
   margin-top: 10px;
-  padding: 4px 0 2px;
-  border-left: 1px solid var(--line);
+  padding: 2px 0 2px;
+  border-left: 1px solid var(--toc-rail);
 }
 
 .post-toc-title {
@@ -107,20 +112,20 @@
 }
 
 .post-toc-list ul {
-  padding-left: .7rem;
+  padding-left: .55rem;
 }
 
 .post-toc-list > li + li,
 .post-toc-list li > ul {
-  margin-top: .15rem;
+  margin-top: .12rem;
 }
 
 .post-toc-link {
   display: block;
-  padding: .38rem 0 .38rem 1rem;
+  padding: .4rem 0 .4rem .95rem;
   color: var(--muted);
   text-decoration: none;
-  border-left: 1px solid transparent;
+  border-left: 2px solid transparent;
   margin-left: -1px;
   transition: color .15s ease, border-color .15s ease, font-weight .15s ease;
   overflow: hidden;
@@ -135,9 +140,8 @@
 
 .post-toc-link.is-active {
   color: var(--fg);
-  font-weight: 600;
+  font-weight: 700;
   border-left-color: var(--toc-accent);
-  border-left-width: 2px;
 }
 
 .post-toc-link[data-level="3"] {
@@ -162,7 +166,12 @@ html {
 }
 
 /* Desktop: sticky right rail — content column width unchanged */
-@media (min-width: 1100px) {
+@media (min-width: 1200px) {
+  main.wrap,
+  article.post {
+    overflow: visible;
+  }
+
   article.post {
     position: relative;
   }
@@ -201,27 +210,27 @@ html {
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
-    padding: .15rem 0 .5rem;
+    padding: .2rem 0 .6rem;
     pointer-events: auto;
   }
 
   .post-toc-title {
     display: block;
     margin: 0 0 8px;
-    padding-top: .15rem;
+    padding-top: .1rem;
     padding-bottom: 6px;
   }
 
   .prose h2,
   .prose h3 {
-    scroll-margin-top: 1.25rem;
+    scroll-margin-top: 1.5rem;
   }
 }
 
-@media (min-width: 1100px) and (max-width: 1240px) {
+@media (min-width: 1200px) and (max-width: 1320px) {
   :root {
-    --toc-width: 10.25rem;
-    --toc-gap: 1.15rem;
+    --toc-width: 10.5rem;
+    --toc-gap: 1.2rem;
   }
 
   .post-toc-link {

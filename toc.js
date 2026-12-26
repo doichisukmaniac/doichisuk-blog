@@ -4,7 +4,7 @@
 
   var MIN_HEADINGS = 2;
   var HEADING_SELECTOR = 'h2, h3';
-  var DESKTOP_MQ = '(min-width: 1100px)';
+  var DESKTOP_MQ = '(min-width: 1200px)';
 
   function onReady(fn) {
     if (document.readyState === 'loading') {
@@ -181,12 +181,29 @@
       if (!id || id === activeId) return;
       activeId = id;
       links.forEach(function (link) {
-        link.classList.toggle('is-active', link.dataset.target === id);
+        var on = link.dataset.target === id;
+        link.classList.toggle('is-active', on);
+        if (on) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
       });
+
+      var activeLink = aside.querySelector('a.post-toc-link.is-active');
+      var nav = aside.querySelector('.post-toc-nav');
+      if (activeLink && nav && isDesktop()) {
+        var linkTop = activeLink.offsetTop;
+        var linkBottom = linkTop + activeLink.offsetHeight;
+        var viewTop = nav.scrollTop + 8;
+        var viewBottom = nav.scrollTop + nav.clientHeight - 8;
+        if (linkTop < viewTop) {
+          nav.scrollTop = Math.max(0, linkTop - 8);
+        } else if (linkBottom > viewBottom) {
+          nav.scrollTop = linkBottom - nav.clientHeight + 8;
+        }
+      }
     }
 
     function currentHeadingId() {
-      var offset = 96;
+      var offset = 110;
       var position = (window.scrollY || window.pageYOffset) + offset;
       var current = headings[0] && headings[0].id;
       for (var i = 0; i < headings.length; i += 1) {
@@ -213,7 +230,7 @@
 
     if ('IntersectionObserver' in window) {
       var observer = new IntersectionObserver(onScrollOrResize, {
-        rootMargin: '-20% 0px -65% 0px',
+        rootMargin: '-15% 0px -70% 0px',
         threshold: [0, 0.25, 0.5, 1]
       });
       headings.forEach(function (heading) {
@@ -242,8 +259,7 @@
 
     var list = buildList(headings);
     var parts = createToc(list);
-    var insertBefore = prose;
-    article.insertBefore(parts.aside, insertBefore);
+    article.insertBefore(parts.aside, prose);
 
     document.documentElement.classList.add('has-post-toc');
     document.body.classList.add('has-post-toc');
