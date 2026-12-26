@@ -154,16 +154,32 @@
 
 <h3 id="s1-steps">USB 설치 순서</h3>
 <p><b>1단계. 사전 헤드유닛 소프트웨어 수정</b></p>
-<p>아래 두 가지 방법 중 <b>하나만</b> 선택하면 됩니다.</p>
+<p>아래 두 가지 방법 중 <b>하나만</b> 선택하면 됩니다. 기본 정석 설치는 <b>A안</b>입니다.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>방법</th><th>진행 내용</th></tr></thead>
 <tbody>
-<tr><td>A. 사전 설정</td><td>헤드유닛(<code>HU_NBT</code>) 소프트웨어 수정으로 <code>REMOTE_HMI</code>와 <code>TERMINAL_UI</code>를 활성화합니다. 바꾸기 전에 기존 설정을 백업해 두세요.</td></tr>
-<tr><td>B. SRM 옵션</td><td>사전 헤드유닛 소프트웨어 수정을 하지 않았다면, 다음 단계에서 설치 USB를 만들 때 설치기의 <b>Install with SRM</b>(별도 장비 없이 설치기가 메뉴를 활성화하는 실험적 방식)을 체크합니다. <strong class="srm-warning">주의: SRM 방식은 아직 실험적인 기능입니다. A안(사전 설정)이 더 안정적입니다.</strong></td></tr>
+<tr><td>A. 사전 설정</td><td>비머코드(BimmerCode)로 헤드유닛(<code>HU_NBT</code>)에서 <code>REMOTE_HMI</code>·<code>TERMINAL_UI</code>를 <b>aktiv</b>로 활성화합니다. 바꾸기 전에 기존 설정을 백업해 두세요.</td></tr>
+<tr><td>B. SRM 옵션</td><td>사전 활성화를 하지 않았다면, 다음 단계에서 설치 USB를 만들 때 설치기의 실험적 옵션 <b>Install with SRM (without REMOTE_HMI coding)</b>을 체크합니다. 이 경우 위 2개 항목을 따로 활성화하지 않아도 됩니다. <strong class="srm-warning">주의: SRM 방식은 아직 실험적인 기능입니다. A안(사전 설정)이 더 안정적입니다.</strong></td></tr>
 </tbody>
 </table></div>
 
-<p>이 F10에서는 비머코드(BimmerCode)의 전문가 모드에서 <code>HU_NBT</code>를 열어 사전 헤드유닛 소프트웨어 수정을 진행했습니다.</p>
+<h4 id="s1-bimmercode-activate">A안: BimmerCode에서 필수 항목 활성화하기</h4>
+<p>A안을 선택했다면, 설치 USB를 만들기 <b>전에</b> 아래 순서로 헤드유닛 설정을 바꿔 주세요. 모듈 이름은 앱 언어에 따라 <b>Headunit</b> 또는 <b>헤드유닛</b>으로 보일 수 있고, 괄호 안의 <code>HU_NBT</code>가 같으면 맞습니다.</p>
+<ol class="steps">
+<li>OBD 어댑터를 차량에 연결하고, 비머코드(BimmerCode) 앱으로 차량에 접속합니다.</li>
+<li>제어 장치 목록에서 <b>Headunit (<code>HU_NBT</code>)</b>을 연 뒤, 우측 상단의 <b>전문가 모드(Expert Mode)</b>로 들어갑니다.</li>
+<li>검색창에 <code>3000 HMI</code>를 입력해 해당 경로로 이동합니다. (목록을 직접 스크롤해도 됩니다.)</li>
+<li>아래 두 파라미터를 각각 <b><code>aktiv</code></b>로 바꿉니다.
+  <ul>
+  <li><code>REMOTE_HMI</code> → <b><code>aktiv</code></b></li>
+  <li><code>TERMINAL_UI</code> → <b><code>aktiv</code></b></li>
+  </ul>
+</li>
+<li>저장(적용)을 누르면 헤드유닛이 <b>자동으로 재부팅</b>됩니다. 재부팅이 끝날 때까지 연결을 끊지 마세요.</li>
+</ol>
+<div class="beginner-tip"><p><b>무선 연결·HUD·오디오는 별도 설정이 더 필요하지 않습니다.</b> 무선 연결(과거에 필요했던 <code>BTAS_IAP</code> 포함), HUD·계기판 길안내, 오디오·USB는 모두 <code>nbt-aacp</code> 내부 설정으로 처리됩니다. A안에서 꼭 바꿔야 하는 항목은 위의 <code>REMOTE_HMI</code>·<code>TERMINAL_UI</code> 두 개뿐입니다.</p></div>
+
+<p>이 F10에서는 비머코드(BimmerCode)의 전문가 모드에서 <code>HU_NBT</code>를 열어 위 필수 항목을 활성화했습니다.</p>
 <figure class="portrait"><img src="images/bmw-nbt-id4-aacp-04.png" alt="BimmerCode 전문가 모드에서 연 HU_NBT 헤드유닛 화면." width="1290" height="2796" loading="lazy"><figcaption>BimmerCode 전문가 모드에서 연 HU_NBT 헤드유닛 화면.</figcaption></figure>
 <figure class="portrait"><img src="images/bmw-nbt-id4-aacp-05.png" alt="BimmerCode로 헤드유닛 소프트웨어 수정 내용을 기록하는 중." width="1290" height="2796" loading="lazy"><figcaption>BimmerCode로 헤드유닛 소프트웨어 수정 내용을 기록하는 중.</figcaption></figure>
 
@@ -171,7 +187,7 @@
 <ol class="steps">
 <li><a href="https://github.com/valinet/nbt-aacp/releases/latest" target="_blank" rel="noopener">valinet/nbt-aacp 공식 릴리스 페이지</a>에서 윈도우용 설치기(<code>.exe</code>)를 내려받아 실행합니다.</li>
 <li>USB 메모리를 PC에 꽂고, 설치기에서 <b>Method</b>를 <b>USB stick</b>으로 바꾼 뒤 사용할 USB 드라이브를 선택합니다.</li>
-<li><b>Slot</b>은 기본값(현재 실행 중이지 않은 슬롯) 그대로 둡니다. 위의 B 방법을 선택했다면 여기서 <b>Install with SRM</b>을 체크합니다.</li>
+<li><b>Slot</b>은 기본값(현재 실행 중이지 않은 슬롯) 그대로 둡니다. 위의 B 방법을 선택했다면 여기서 <b>Install with SRM (without REMOTE_HMI coding)</b>을 체크합니다.</li>
 <li>USB가 FAT32가 아니면 <b>Format the drive as FAT32 first</b>를 체크합니다. 선택한 드라이브가 맞는지 한 번 더 확인하세요.</li>
 <li><b>Write USB update</b>를 누르고, USB에 <code>UPD12345.BIN</code> 파일이 생성됐는지 확인합니다. 파일 이름은 바꾸지 마세요.</li>
 </ol>
@@ -366,7 +382,7 @@
 <h2 id="s5">5. 마무리하며</h2>
 <p>전체 과정을 다시 정리하면 다음과 같습니다.</p>
 <ol class="steps">
-<li><code>REMOTE_HMI</code>·<code>TERMINAL_UI</code> 활성화 또는 <b>Install with SRM</b> 선택</li>
+<li>A안: BimmerCode <code>HU_NBT</code> → <code>3000 HMI</code>에서 <code>REMOTE_HMI</code>·<code>TERMINAL_UI</code>를 <code>aktiv</code>로 활성화 / B안: <b>Install with SRM (without REMOTE_HMI coding)</b> 선택</li>
 <li>설치기로 <code>UPD12345.BIN</code> 생성 → 암레스트 USB 삽입 → <b>설정 → 소프트웨어 업데이트</b></li>
 <li>USB 제거 후 재부팅 → 2분 대기 → <b>Success</b> 확인</li>
 <li><b>BACK 길게 → OPTION → Settings → Connections</b>에서 휴대폰 체크</li>
