@@ -117,19 +117,46 @@
 <p>바로 앞의 <a href="carplay-voice-patch.html">카플레이 단속카메라 안내음 패치</a> 글에서 헤드유닛의 <code>Connectivity</code> 파일을 바꿔 두었기 때문에, 이번에는 그 부분을 건드리지 않는 것이 가장 중요했습니다.</p>
 
 <h3 id="compat-table">지원 가능 헤드유닛·차종 (공식 README 기준)</h3>
-<p>아래 표는 <a href="https://github.com/st1ng/nbtevo-carplay-advanced" rel="noopener">st1ng/nbtevo-carplay-advanced</a> 공식 README를 요약한 것입니다. 이 프로젝트는 <b>BMW / MINI NBT Evo(iDrive 5·6)</b>용 Apple CarPlay 확장입니다. 차종 이름보다 헤드유닛·계기판 구성이 기준입니다.</p>
+<p>아래 표는 <a href="https://github.com/st1ng/nbtevo-carplay-advanced" rel="noopener">st1ng/nbtevo-carplay-advanced</a> 공식 README를 요약한 것입니다. 대상은 <b>BMW / MINI NBT Evo (iDrive 5 · iDrive 6)</b>이며, 차종 이름보다 헤드유닛·계기판·카플레이 조건이 기준입니다.</p>
+
+<p><b>1) 대상·필수 조건</b></p>
 <div class="table-wrap"><table>
-<thead><tr><th>구분</th><th>지원</th><th>내용</th></tr></thead>
+<thead><tr><th>구분</th><th>내용</th></tr></thead>
 <tbody>
-<tr><td>대상 헤드유닛</td><td>지원</td><td><b>NBT Evo</b> · <b>iDrive 5</b> 및 <b>iDrive 6</b></td></tr>
-<tr><td>필수에 가까운 조건</td><td>—</td><td>순정 <b>Apple CarPlay</b>가 동작해야 합니다. 길안내는 카플레이 경로 안내를 계기판·HUD에 표시하는 방식입니다.</td></tr>
-<tr><td>F시리즈 (MOST 계기판)</td><td>실차 검증</td><td>공식 README: MINI F54/F55/F56, BMW <b>6WA·6WB</b> 계기판, HUD가 있는 아날로그 계기판 등. 실차 예: <b>MINI F54</b>, <b>BMW F30</b>(NBT Evo ID5 1803, Build 66). 이전 테스트에 <b>F25</b>도 언급</td></tr>
-<tr><td>G시리즈 · J29 (Ethernet KOMBI)</td><td>코드 있음 · 실차 미검증</td><td>공식 README: KOMBI로 경로 데이터를 보내는 방식은 구현돼 있으나 <b>실차에서는 아직 테스트되지 않음</b>(모의 KOMBI만 확인). G시리즈는 설치 전 <b>FSC 백업</b>을 강하게 권고</td></tr>
-<tr><td>계기판·HUD 유형</td><td>—</td><td>메뉴에서 <b>6WA</b> / <b>6WB</b> / <b>6WB+HUD</b> / <b>6WB HUD only</b> / <b>MINI</b> 등을 선택 가능. 순정 HUD가 있으면 앞유리에도 표시</td></tr>
-<tr><td>미지원·해당 없음</td><td>불가</td><td>README 범위 밖: <b>CIC</b>, 일반 <b>NBT(NEXT · iDrive 4)</b>, EntryNav, iDrive 7 이상(순정에서 이미 카플레이 HUD를 지원하는 경우가 많음), 사제 내비·모듈</td></tr>
+<tr><td>대상 헤드유닛</td><td><b>NBT Evo</b> · <b>iDrive 5</b> 및 <b>iDrive 6</b> (BMW / MINI)</td></tr>
+<tr><td>필수</td><td>헤드유닛 <b>SSH 루트 접속</b>(ENET), 순정 <b>Apple CarPlay</b> 활성화·동작. 메뉴 표시에는 <b>A4A(앱)</b> 활성화가 필요(없어도 길안내 자체는 기본값으로 동작 가능)</td></tr>
+<tr><td>설치 전 권장</td><td><b>FSC 백업</b> (E-Sys Expert Mode &gt; FSC-Extended). G시리즈에서 활성화 코드 유실 사례가 있으며 F시리즈에서도 보고됨 — 이슈 <a href="https://github.com/st1ng/nbtevo-carplay-advanced/issues/122" rel="noopener">#122</a></td></tr>
+<tr><td><code>--hud</code> 버전</td><td>부팅 루프 가드가 있는 <b>v2.0.0-rc.1 이상</b> 권장</td></tr>
+<tr><td>미지원·해당 없음</td><td><b>CIC</b>, 일반 <b>NBT(NEXT · iDrive 4)</b>, EntryNav, iDrive 7 이상(순정 카플레이 HUD인 경우 많음), 사제 내비·모듈</td></tr>
 </tbody>
 </table></div>
-<p class="note" style="margin-top:0;border-top:0;padding-top:0">같은 차종이라도 연식·옵션에 따라 헤드유닛이 다릅니다. iDrive에서 <code>내비게이션 → 옵션 → 내비게이션 시스템 버전</code>에 <code>EVO</code>가 있는지, 순정 카플레이·순정 HUD가 있는지를 먼저 확인하세요. 댓글 기준 Q&amp;A는 <a href="carplay-hud-faq.html">카플레이 HUD FAQ</a>에 정리해 두었습니다.</p>
+
+<p><b>2) 설치 모드 차이</b></p>
+<div class="table-wrap"><table>
+<thead><tr><th>모드</th><th>주 대상</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td><code>--hud</code> (턴바이턴 HUD 전용)</td><td>주로 <b>iDrive 6</b></td><td><b>HMI 코드 패치 없음</b> → 특정 SW 빌드 해시 목록에 없어도 NBT Evo ID6 전반에 적용 가능. 6WA·6WB·MINI 및 MOST/KOMBI HUD 경로를 지원. 이 글의 설치 방식</td></tr>
+<tr><td><code>--full</code> (풀스크린 + 조작 개선 + HUD)</td><td>주로 <b>iDrive 5</b></td><td>HMI를 패치하므로 <b>내장 해시 매칭</b> 또는 인스톨러 자동 스캔이 필요. ID6에서는 기본이 <code>--hud</code></td></tr>
+</tbody>
+</table></div>
+
+<p><b>3) 공식 실차·매핑 차종 / 계기판</b></p>
+<div class="table-wrap"><table>
+<thead><tr><th>차종 · 빌드</th><th>상태</th><th>비고</th></tr></thead>
+<tbody>
+<tr><td>MINI F54 · ID5 1703 Build 139</td><td>실차 검증</td><td>풀스크린 카플레이, 조작, MOST HUD·이펙트·차선</td></tr>
+<tr><td>BMW F30 · ID5 1803 Build 66</td><td>실차 검증</td><td>풀 설치(스캔 주소) + MOST HUD. 버퍼 126×77 자동 맞춤 확인</td></tr>
+<tr><td>BMW F20 · ID5 1607</td><td>매핑 · 실차</td><td>풀스크린 카플레이 실차 확인(기여자 매핑)</td></tr>
+<tr><td>BMW F32 · ID5 1811</td><td>매핑 · 실차</td><td>HUD 길안내·노브 틸트 실차 확인. 풀스크린은 미시도</td></tr>
+<tr><td>BMW F25 / F36 · ID5 1903</td><td>매핑</td><td>차 HMI에서 매핑. 풀 모드는 실차 미시도(동일 빌드명 다른 해시 이슈 #27)</td></tr>
+<tr><td>BMW F10 / F11 레트로핏 · ID5 1807</td><td>매핑</td><td>차 HMI에서 매핑. 풀 모드 실차 미시도</td></tr>
+<tr><td>F06, F31 등</td><td>기여자 테스트·이슈</td><td>README Credits에 F06(텍스트 필드), F31, F25 등 실차·로그 기여 언급</td></tr>
+<tr><td>본문 차량 · ID6 <code>NBTEvo_Y22292I</code></td><td>블로그 실차</td><td>F30 LCI · 6WA + 순정 HUD · <code>--hud</code> 설치로 확인</td></tr>
+<tr><td>F시리즈 MOST (6WA·6WB·HUD 아날로그)</td><td>실차 검증 계열</td><td>플러그인이 그림을 직접 그림. MINI F54/F55/F56, BMW 6WA·6WB 등</td></tr>
+<tr><td>G시리즈 · J29 (Ethernet KOMBI)</td><td>코드 있음 · 실차 미검증</td><td>KOMBI 자체 그래픽으로 그림. 모의 KOMBI만 확인. 설치 전 FSC 백업 필수에 가깝게 권고</td></tr>
+</tbody>
+</table></div>
+<p class="note" style="margin-top:0;border-top:0;padding-top:0">같은 차종이라도 연식·옵션에 따라 헤드유닛이 다릅니다. iDrive에서 <code>내비게이션 → 옵션 → 내비게이션 시스템 버전</code>에 <code>EVO</code>가 있는지, 순정 카플레이·(HUD 사용 시) 순정 HUD가 있는지를 먼저 확인하세요. 댓글 기준 Q&amp;A는 <a href="carplay-hud-faq.html">카플레이 HUD FAQ</a>에 정리해 두었습니다.</p>
 <div class="callout warn">
 <p><b>주의</b></p>
 <ul>

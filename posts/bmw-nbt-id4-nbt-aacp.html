@@ -138,25 +138,44 @@
 <figure><img src="images/bmw-nbt-id4-aacp-02.jpg" alt="F10 iDrive의 소프트웨어 버전 화면. 차량 ID는 가렸습니다." width="1400" height="760" loading="lazy"><figcaption>F10 iDrive의 소프트웨어 버전 화면. 차량 ID는 가렸습니다.</figcaption></figure>
 
 <h4 id="s1-compat">지원 가능 헤드유닛·차종 (공식 README 기준)</h4>
-<p>아래 표는 <a href="https://github.com/valinet/nbt-aacp#compatibility" target="_blank" rel="noopener">valinet/nbt-aacp 공식 호환성 안내</a>를 요약한 것입니다. 차종 이름보다 <b>헤드유닛이 순정 NBT(iDrive 4)인지</b>가 기준입니다.</p>
+<p>아래 표는 <a href="https://github.com/valinet/nbt-aacp#compatibility" target="_blank" rel="noopener">valinet/nbt-aacp 공식 호환성 안내</a>와 계기판·HUD 설명을 요약한 것입니다. 차종·연식보다 <b>순정 NBT(iDrive 4)</b>인지가 기준입니다.</p>
+
+<p><b>1) 헤드유닛·연식별 호환</b></p>
 <div class="table-wrap"><table>
-<thead><tr><th>구분</th><th>지원</th><th>내용</th></tr></thead>
+<thead><tr><th>구분</th><th>지원</th><th>내용 · 대표 빌드 예</th></tr></thead>
 <tbody>
-<tr><td>대상 헤드유닛</td><td>지원</td><td>순정 <b>NBT (iDrive 4)</b> · 모듈명 <code>HU_NBT</code>. 내비 버전에 지도 이름 <b>NEXT</b> + 마지막 줄 <code>NBT_</code></td></tr>
-<tr><td>NBT 2013~2016</td><td>지원</td><td>공식 README 기준 정상 동작 보고. (예: <code>NBT_O16255A</code> = 2016)</td></tr>
-<tr><td>NBT 2012</td><td>부분 지원</td><td>화면·통화·Siri·내비 음성은 동작. <b>음악 재생 불가</b>, 컨트롤러는 별도 수동 설정 필요할 수 있음</td></tr>
-<tr><td>Alpine NBT</td><td>지원</td><td>공식 README에 Alpine 유닛 동작 보고(소수)</td></tr>
-<tr><td>미지원 헤드유닛</td><td>불가</td><td><b>CIC (iDrive 3)</b>, <b>NBT Evo (iDrive 5·6)</b>, <b>EntryNav</b> 및 그 이후 세대</td></tr>
+<tr><td>대상 헤드유닛</td><td>지원</td><td>BMW / MINI 순정 <b>NBT (iDrive 4)</b> · <code>HU_NBT</code>. 내비 버전: 지도 이름에 <b>NEXT</b>, 마지막 줄 <code>NBT_</code> (예: <code>NBT_O16255A</code> → 2016)</td></tr>
+<tr><td>2016년형</td><td>정상</td><td>M16044A, N16094A, O16255A 등</td></tr>
+<tr><td>2015년형</td><td>정상</td><td>K15072A, L15181A, L15184A, L15325B, M15392A 등</td></tr>
+<tr><td>2014년형</td><td>정상</td><td>G14024I, H14163B, H14174A, H14202A, I14275A, I14375A, I14472A, L14275A, L14472A 등. <b>예외:</b> X5 F15 중 음악 미출력 보고 1건</td></tr>
+<tr><td>2013년형</td><td>정상</td><td>B13185A, B13222A, B13322A 등. 초기에 음악이 안 나오면 공식 README의 설정 1개 변경으로 해결되는 경우가 있음</td></tr>
+<tr><td>2012년형</td><td>부분 지원</td><td>화면·통화·Siri·내비 음성 가능. <b>음악 재생 불가</b>. 컨트롤러는 수동 설정 필요 (A12201I, C12341I, D12505I 등)</td></tr>
+<tr><td>Alpine NBT</td><td>정상</td><td>소유자 보고(소수). ALB095, ALB1166, N135675 등</td></tr>
+<tr><td>미지원</td><td>불가</td><td><b>CIC (iDrive 3)</b>, <b>NBT Evo (iDrive 5·6)</b>, <b>EntryNav</b> 및 그 이후 세대</td></tr>
 </tbody>
 </table></div>
+
+<p><b>2) 동작 확인 차종 (Seen working in)</b></p>
 <div class="table-wrap"><table>
-<thead><tr><th>구분</th><th>대표 차종 (공식 “Seen working in”)</th></tr></thead>
+<thead><tr><th>구분</th><th>내용</th></tr></thead>
 <tbody>
-<tr><td>실차 보고 차대</td><td>F01, F02, F06, F07, <b>F10</b>, F11, F13, <b>F15</b>, F16, F18, F20, F22, <b>F25</b>, F26, <b>F30</b>, F31, <b>F32</b>, F33, F34, F35, F36, F45, F80, F82, F85, i3(I01), MINI F56</td></tr>
-<tr><td>목록에 없어도</td><td>공식 안내: 순정 NBT만 있으면 대부분 동작할 가능성이 큼. 최종 확인은 내비 버전의 <code>NBT_</code> 여부</td></tr>
+<tr><td>공식 실차 보고</td><td>F01, F02, F06, F07, <b>F10</b>, F11, F13, <b>F15</b>, F16, F18, F20, F22, <b>F25</b>, F26, <b>F30</b>, F31, <b>F32</b>, F33, F34, F35, F36, F45, F80, F82, F85, i3(I01), MINI F56</td></tr>
+<tr><td>목록에 없어도</td><td>순정 NBT만 있으면 대부분 동작할 가능성이 큼. 최종 확인은 내비 버전의 <code>NBT_</code> 여부. 소유자 보고는 공식 <a href="https://github.com/valinet/nbt-aacp/blob/master/docs/COMPATIBILITY.md" target="_blank" rel="noopener">COMPATIBILITY.md</a>에 더 있음</td></tr>
 </tbody>
 </table></div>
-<p class="note" style="margin-top:0;border-top:0;padding-top:0">연식·트림만으로 단정하지 마세요. 같은 F30이라도 NBT와 NBT Evo가 섞여 있습니다. 반드시 차량에서 헤드유닛 버전을 확인하세요.</p>
+
+<p><b>3) 계기판·HUD 턴바이턴</b></p>
+<div class="table-wrap"><table>
+<thead><tr><th>계기판 유형</th><th>턴바이턴</th><th>대표 차대 · 비고</th></tr></thead>
+<tbody>
+<tr><td>Basic (기본)</td><td>미지원</td><td>계기판 중앙(또는 MINI 속도계)의 작은 화면. 폰 길안내 화살표 아직 없음</td></tr>
+<tr><td>6WA-extended</td><td>지원</td><td>우측(회전계 아래) 화면. F30, F31, F32, F33, F34, F36, F82 등에서 확인</td></tr>
+<tr><td>6WA-full</td><td>지원</td><td>양쪽 바늘 아래를 가로지르는 화면. F10, F11, F15, F25 등에서 확인</td></tr>
+<tr><td>6WB</td><td>지원</td><td>계기판 전체가 디스플레이. F02, F07, F10, F11 등에서 확인</td></tr>
+<tr><td>순정 HUD</td><td>대부분 지원</td><td>공식 안내: 대부분 <b>6WA</b> 차량과 <b>6WB 단독</b>에서도 HUD에 동일 안내 표시. HUD는 옵션이며 계기판 명칭을 바꾸지 않음</td></tr>
+</tbody>
+</table></div>
+<p class="note" style="margin-top:0;border-top:0;padding-top:0">연식·트림만으로 단정하지 마세요. 같은 F30이라도 NBT와 NBT Evo가 섞여 있습니다. 반드시 차량에서 헤드유닛 버전(<code>NEXT</code> + <code>NBT_</code>)을 확인하세요. 계기판 화살표·HUD가 안 보이면 iDrive <b>Navigation → Show directions in cluster / HUD</b>를 켠 뒤 경로를 시작하세요.</p>
 
 <h3 id="s1-prepare">준비물</h3>
 <div class="table-wrap"><table>
