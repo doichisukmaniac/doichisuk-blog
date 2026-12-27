@@ -115,6 +115,21 @@
 <h2 id="before">시작하기 전에</h2>
 <p>내 차는 2018 BMW F30 320d 후기형(LCI)이고, 헤드유닛은 NBT Evo iDrive 6, 계기판은 6WA(바늘과 하단 디스플레이가 함께 있는 반전자식), 순정 HUD가 있는 구성입니다. 작업은 맥북에서 했습니다.</p>
 <p>바로 앞의 <a href="carplay-voice-patch.html">카플레이 단속카메라 안내음 패치</a> 글에서 헤드유닛의 <code>Connectivity</code> 파일을 바꿔 두었기 때문에, 이번에는 그 부분을 건드리지 않는 것이 가장 중요했습니다.</p>
+
+<h3 id="compat-table">지원 가능 헤드유닛·차종 (공식 README 기준)</h3>
+<p>아래 표는 <a href="https://github.com/st1ng/nbtevo-carplay-advanced" rel="noopener">st1ng/nbtevo-carplay-advanced</a> 공식 README를 요약한 것입니다. 이 프로젝트는 <b>BMW / MINI NBT Evo(iDrive 5·6)</b>용 Apple CarPlay 확장입니다. 차종 이름보다 헤드유닛·계기판 구성이 기준입니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>지원</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td>대상 헤드유닛</td><td>지원</td><td><b>NBT Evo</b> · <b>iDrive 5</b> 및 <b>iDrive 6</b></td></tr>
+<tr><td>필수에 가까운 조건</td><td>—</td><td>순정 <b>Apple CarPlay</b>가 동작해야 합니다. 길안내는 카플레이 경로 안내를 계기판·HUD에 표시하는 방식입니다.</td></tr>
+<tr><td>F시리즈 (MOST 계기판)</td><td>실차 검증</td><td>공식 README: MINI F54/F55/F56, BMW <b>6WA·6WB</b> 계기판, HUD가 있는 아날로그 계기판 등. 실차 예: <b>MINI F54</b>, <b>BMW F30</b>(NBT Evo ID5 1803, Build 66). 이전 테스트에 <b>F25</b>도 언급</td></tr>
+<tr><td>G시리즈 · J29 (Ethernet KOMBI)</td><td>코드 있음 · 실차 미검증</td><td>공식 README: KOMBI로 경로 데이터를 보내는 방식은 구현돼 있으나 <b>실차에서는 아직 테스트되지 않음</b>(모의 KOMBI만 확인). G시리즈는 설치 전 <b>FSC 백업</b>을 강하게 권고</td></tr>
+<tr><td>계기판·HUD 유형</td><td>—</td><td>메뉴에서 <b>6WA</b> / <b>6WB</b> / <b>6WB+HUD</b> / <b>6WB HUD only</b> / <b>MINI</b> 등을 선택 가능. 순정 HUD가 있으면 앞유리에도 표시</td></tr>
+<tr><td>미지원·해당 없음</td><td>불가</td><td>README 범위 밖: <b>CIC</b>, 일반 <b>NBT(NEXT · iDrive 4)</b>, EntryNav, iDrive 7 이상(순정에서 이미 카플레이 HUD를 지원하는 경우가 많음), 사제 내비·모듈</td></tr>
+</tbody>
+</table></div>
+<p class="note" style="margin-top:0;border-top:0;padding-top:0">같은 차종이라도 연식·옵션에 따라 헤드유닛이 다릅니다. iDrive에서 <code>내비게이션 → 옵션 → 내비게이션 시스템 버전</code>에 <code>EVO</code>가 있는지, 순정 카플레이·순정 HUD가 있는지를 먼저 확인하세요. 댓글 기준 Q&amp;A는 <a href="carplay-hud-faq.html">카플레이 HUD FAQ</a>에 정리해 두었습니다.</p>
 <div class="callout warn">
 <p><b>주의</b></p>
 <ul>

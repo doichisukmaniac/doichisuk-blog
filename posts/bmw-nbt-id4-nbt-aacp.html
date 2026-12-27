@@ -137,6 +137,27 @@
 <p>차량에서 <b>MENU → Navigation</b>으로 들어간 뒤 <b>OPTION</b>을 누르고, 아래쪽의 <b>Navigation system version</b>(내비게이션 시스템 버전)을 엽니다. 지도 이름에 <b>NEXT</b>가 있고 마지막 줄이 <code>NBT_</code>로 시작하면 해당 헤드유닛입니다. 예를 들어 <code>NBT_O16255A</code>는 2016년 버전입니다. 2012년 버전은 음악 재생이 되지 않는 등 제한이 있으니, 시작 전에 <a href="https://github.com/valinet/nbt-aacp#compatibility" target="_blank" rel="noopener">공식 호환성 안내</a>도 확인해 주세요.</p>
 <figure><img src="images/bmw-nbt-id4-aacp-02.jpg" alt="F10 iDrive의 소프트웨어 버전 화면. 차량 ID는 가렸습니다." width="1400" height="760" loading="lazy"><figcaption>F10 iDrive의 소프트웨어 버전 화면. 차량 ID는 가렸습니다.</figcaption></figure>
 
+<h4 id="s1-compat">지원 가능 헤드유닛·차종 (공식 README 기준)</h4>
+<p>아래 표는 <a href="https://github.com/valinet/nbt-aacp#compatibility" target="_blank" rel="noopener">valinet/nbt-aacp 공식 호환성 안내</a>를 요약한 것입니다. 차종 이름보다 <b>헤드유닛이 순정 NBT(iDrive 4)인지</b>가 기준입니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>지원</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td>대상 헤드유닛</td><td>지원</td><td>순정 <b>NBT (iDrive 4)</b> · 모듈명 <code>HU_NBT</code>. 내비 버전에 지도 이름 <b>NEXT</b> + 마지막 줄 <code>NBT_</code></td></tr>
+<tr><td>NBT 2013~2016</td><td>지원</td><td>공식 README 기준 정상 동작 보고. (예: <code>NBT_O16255A</code> = 2016)</td></tr>
+<tr><td>NBT 2012</td><td>부분 지원</td><td>화면·통화·Siri·내비 음성은 동작. <b>음악 재생 불가</b>, 컨트롤러는 별도 수동 설정 필요할 수 있음</td></tr>
+<tr><td>Alpine NBT</td><td>지원</td><td>공식 README에 Alpine 유닛 동작 보고(소수)</td></tr>
+<tr><td>미지원 헤드유닛</td><td>불가</td><td><b>CIC (iDrive 3)</b>, <b>NBT Evo (iDrive 5·6)</b>, <b>EntryNav</b> 및 그 이후 세대</td></tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>대표 차종 (공식 “Seen working in”)</th></tr></thead>
+<tbody>
+<tr><td>실차 보고 차대</td><td>F01, F02, F06, F07, <b>F10</b>, F11, F13, <b>F15</b>, F16, F18, F20, F22, <b>F25</b>, F26, <b>F30</b>, F31, <b>F32</b>, F33, F34, F35, F36, F45, F80, F82, F85, i3(I01), MINI F56</td></tr>
+<tr><td>목록에 없어도</td><td>공식 안내: 순정 NBT만 있으면 대부분 동작할 가능성이 큼. 최종 확인은 내비 버전의 <code>NBT_</code> 여부</td></tr>
+</tbody>
+</table></div>
+<p class="note" style="margin-top:0;border-top:0;padding-top:0">연식·트림만으로 단정하지 마세요. 같은 F30이라도 NBT와 NBT Evo가 섞여 있습니다. 반드시 차량에서 헤드유닛 버전을 확인하세요.</p>
+
 <h3 id="s1-prepare">준비물</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>준비물</th><th>용도와 확인할 점</th></tr></thead>

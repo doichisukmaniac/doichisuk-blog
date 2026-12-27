@@ -92,6 +92,7 @@
 <ul>
 <li><a href="#mycar">1. 내 차도 되나요?</a></li>
 <li><a href="#check">확인 방법: 3가지 필수 조건</a></li>
+<li><a href="#official-compat">공식 지원 범위 (st1ng README 요약)</a></li>
 <li><a href="#models">차종별 정리</a></li>
 <li><a href="#id65">헷갈리기 쉬운 부분: iDrive 6(ID6.5)는 원래 지원하지 않나?</a></li>
 <li><a href="#compat">2. 방식·호환 관련 질문</a></li>
@@ -111,6 +112,19 @@
 <li><b>순정 HUD가 달려 있는지:</b> 앞유리에 속도 등을 띄워 주는 순정 헤드업 디스플레이가 있어야 합니다.</li>
 </ol>
 <p>이 3가지가 모두 맞으면 대상이 되는 차량으로 보시면 됩니다. 하나라도 빠지면 이 방법으로는 어렵습니다.</p>
+
+<h3 id="official-compat">공식 지원 범위 (st1ng README 요약)</h3>
+<p><a href="https://github.com/st1ng/nbtevo-carplay-advanced" rel="noopener">st1ng/nbtevo-carplay-advanced</a> 공식 README 기준입니다. 댓글 차종 표와 함께 보시면 됩니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>지원</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td>대상 헤드유닛</td><td>지원</td><td><b>NBT Evo</b> · <b>iDrive 5</b> / <b>iDrive 6</b> (BMW · MINI)</td></tr>
+<tr><td>기능 성격</td><td>—</td><td>순정 <b>Apple CarPlay</b>의 턴바이턴 길안내를 계기판·순정 HUD에 표시. 안드로이드 오토용이 아님</td></tr>
+<tr><td>F시리즈 (MOST)</td><td>실차 검증</td><td>예: MINI F54, BMW F30(ID5). 6WA·6WB·HUD 있는 아날로그 계기판 등. F25 등도 README에 테스트 언급</td></tr>
+<tr><td>G시리즈 · J29</td><td>실차 미검증</td><td>Ethernet KOMBI 경로 코드는 있으나 README상 <b>실차 미테스트</b>. 설치 전 FSC 백업 권고(특히 G시리즈)</td></tr>
+<tr><td>미지원</td><td>불가</td><td>CIC, 일반 NBT(NEXT · iDrive 4), 사제 내비·모듈. iDrive 7 이상은 순정 지원인 경우가 많아 이 패치 대상이 아님</td></tr>
+</tbody>
+</table></div>
 
 <h3 id="models">차종별 정리</h3>
 <p>댓글에 나온 차종을 크게 나눠 보면 아래와 같습니다.</p>
