@@ -118,6 +118,7 @@
 <div class="update-log" id="updates">
 <b class="log-title">수정 이력</b>
 <ul>
+<li><b>2026.12.28 업데이트</b> — 기존 헤드유닛 설정·비머코드(BimmerCode)·E-Sys 영향 여부 FAQ와, 유선 프레임 드랍·무선 동글 미인식 등 <b>실제 보고된 오류·해결 사례</b> 섹션을 추가했습니다.</li>
 <li><b>2026.12.27 업데이트</b> — 공식 README(<a href="https://github.com/valinet/nbt-aacp" target="_blank" rel="noopener">valinet/nbt-aacp</a>) 기준 지원 가능 차종·연식·계기판/HUD 표를 추가했습니다. 무선 Wi-Fi 동글 첫 연결 실패 시 <b>Settings → System → Reboot</b> 리부팅 팁을 넣고, F10 테스트 차량에서 <b>TP-Link Archer T3U Nano</b> 무선 연결을 확인한 내용을 반영했습니다.</li>
 <li><b>2026.12.26 업데이트</b> — BimmerCode <code>HU_NBT</code> 필수 활성화 항목(<code>REMOTE_HMI</code>·<code>TERMINAL_UI</code>) 안내를 추가했습니다.</li>
 <li>2026.12.26 최초 작성</li>
@@ -139,7 +140,12 @@
 <ul>
 <li><a href="#s1">1. 적용 방법 (USB 방식 기준)</a></li>
 <li><a href="#s2">2. nbt-aacp 메뉴별 기능 상세</a></li>
-<li><a href="#s3">3. 자주 발생하는 오류 원인과 해결 방법</a></li>
+<li><a href="#s3">3. 자주 발생하는 오류 원인과 해결 방법</a>
+<ul>
+<li><a href="#s3-bimmercode-esys">기존 헤드유닛 설정에 영향이 있나요? (비머코드·E-Sys)</a></li>
+<li><a href="#s3-reports">실제 보고된 오류·해결 사례</a></li>
+</ul>
+</li>
 <li><a href="#s4">4. 무선 연결 설정법과 호환 USB Wi-Fi 스틱 추천</a></li>
 <li><a href="#s5">5. 마무리하며</a></li>
 </ul></nav>
@@ -352,6 +358,19 @@
 <tr><td><b>볼륨 노브를 30초 눌러도 F10 NBT가 재부팅되지 않음</b></td><td>일부 연식의 F10 NBT는 볼륨 노브를 이용한 버튼 리셋을 지원하지 않습니다.</td><td>비머코드(BimmerCode)로 헤드유닛을 재시작합니다. 자세한 순서는 표 아래의 <a href="#s3-bimmercode">비머코드(BimmerCode)로 헤드유닛 재시작하기</a>를 참고하세요.<br>비머코드가 없으면 시동을 끄고 문을 잠근 채 15~20분 동안 차량이 슬립 모드로 들어가도록 기다린 뒤 다시 시동을 켭니다.</td></tr>
 </tbody>
 </table></div>
+
+<h3 id="s3-bimmercode-esys">기존 헤드유닛 설정에 영향이 있나요? (비머코드·E-Sys 사용 가능 여부)</h3>
+<p><code>nbt-aacp</code>는 FSC 인증이나 CAFD 설정 영역을 패치하지 않고, 헤드유닛 내부 파일 영역에 카플레이·안드로이드 오토용 프로그램을 <b>별도로 추가</b>하는 방식입니다.</p>
+<p>그래서 기존에 비머코드(BimmerCode)·E-Sys로 해 둔 헤드유닛 설정은 그대로 유지됩니다. iDrive 6(NBT Evo)에서 사제 카플레이를 활성화할 때와 달리, 설치 후에도 비머코드·E-Sys로 헤드유닛 설정을 바꾸는 작업이 막히지 않습니다.</p>
+<p>다만 나중에 서비스센터나 E-Sys로 <b>헤드유닛 펌웨어 전체를 새로 플래싱</b>하면 추가해 둔 프로그램이 함께 지워질 수 있습니다. 그때는 <code>nbt-aacp</code>만 다시 설치하면 됩니다.</p>
+
+<h3 id="s3-reports">실제 보고된 오류·해결 사례</h3>
+<p>설치·사용 중 실제로 확인되거나 제보된 사례를 아래에 모아 둡니다. 같은 증상이면 먼저 확인해 보세요. 사례가 쌓이면 이 목록을 계속 갱신합니다.</p>
+<ul>
+<li><b>유선 연결 시 화면 프레임 드랍·끊김</b> — 저가형 케이블이나 <b>충전 전용</b> 케이블을 쓰면 데이터 전송이 불안정해 화면이 끊기거나 프레임이 떨어질 수 있습니다. <b>데이터 전송을 안정적으로 지원하는 USB 케이블</b>로 바꾸면 해결되는 경우가 많습니다.</li>
+<li><b>호환 무선 동글(<code>TP-Link Archer T3U Nano</code> 등)을 꽂았는데 인식이 안 됨</b> — 앱에서 <b>Settings → System → Reboot</b>으로 헤드유닛을 한 번 재부팅하면 정상 인식되는 경우가 많습니다. 자세한 무선 연결 안내는 <a href="#s4">4. 무선 연결 설정</a>과 <a href="#s4-trouble">무선으로 연결되지 않을 때</a>를 함께 보세요.</li>
+</ul>
+
 <h3 id="s3-bimmercode">비머코드(BimmerCode)로 헤드유닛 재시작하기</h3>
 <p>OBD 어댑터와 유료 앱인 비머코드(BimmerCode)가 있다면 아래 순서대로 헤드유닛을 재시작할 수 있습니다. 비머코드로 헤드유닛 소프트웨어 수정을 적용하면 해당 헤드유닛이 <b>자동으로 재시작</b>됩니다. 설정을 바꾸지 않으면 오른쪽 위의 적용 버튼이 비활성화되어 있으므로, 현재 설정이 담긴 백업을 다시 기록하는 방법입니다.</p>
 <ol class="steps">
