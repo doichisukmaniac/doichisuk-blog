@@ -16,7 +16,8 @@
 }
 
 .prose h2,
-.prose h3 {
+.prose h3,
+.prose h4 {
   scroll-margin-top: 5.5rem;
 }
 
@@ -222,7 +223,8 @@ html {
   }
 
   .prose h2,
-  .prose h3 {
+  .prose h3,
+  .prose h4 {
     scroll-margin-top: 5.5rem;
   }
 }
