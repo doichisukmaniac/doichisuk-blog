@@ -1,5 +1,13 @@
 [
   {
+    "title": "BMW · MINI 내 차 iDrive 버전 확인하는 방법 (CIC · NBT · NBT Evo ID5/ID6 · ID7 한눈에 구분)",
+    "url": "posts/bmw-mini-idrive-version-check.html",
+    "date": "2026-12-27",
+    "category": "헤드유닛 소프트웨어 수정",
+    "excerpt": "BMW·MINI 내 차 iDrive 버전을 내비게이션 지도 코드·메인 메뉴 UI·VIN으로 확인하는 방법. CIC, NBT(ID4), EntryNav, NBT Evo ID5/ID6, MGU ID7을 한눈에 구분하고 맞는 가이드로 연결합니다.",
+    "content": "카플레이·안드로이드 오토나 HUD 연동 글을 보면, 가장 먼저 묻는 질문이 내 차는 어떤 iDrive인가요? 입니다. 같은 F30이라도 NBT(ID4)와 NBT Evo(ID5/ID6)가 섞여 있고, 중고로 헤드유닛만 바꾼 차도 있어서 차종·연식만으로는 단정할 수 없습니다. 내비게이션 시스템 버전에서 PREMIUM/MOTION/MOVE는 CIC, NEXT+NBT_는 NBT ID4, ROUTE는 EntryNav, WAY는 EntryNav2, EVO+NBTEvo_는 NBT Evo ID5/ID6, LIVE는 MGU ID7+입니다. 메인 메뉴 UI로 정적 타일(ID5)과 라이브 타일(ID6)을 보조 구분하고, VIN 조회(bimmer.work, mdecoder.com)는 참고용이며 레트로핏 차량은 실차 화면이 최종입니다. 확인 후 NBT 카플레이 가이드, 카플레이 HUD 패치, HUD FAQ로 바로 연결합니다."
+  },
+  {
     "title": "[BMW NBT] iDrive 4 카플레이·안드로이드 오토 설치 가이드 (nbt-aacp · USB 설치·설정·무선 연결)",
     "url": "posts/bmw-nbt-id4-nbt-aacp.html",
     "date": "2026-12-26",
