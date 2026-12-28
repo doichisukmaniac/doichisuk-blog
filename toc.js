@@ -142,16 +142,159 @@
     return window.matchMedia(DESKTOP_MQ).matches;
   }
 
+  function headingScrollMargin(target) {
+    var raw = window.getComputedStyle(target).scrollMarginTop;
+    var n = parseFloat(raw);
+    return isFinite(n) ? n : 88;
+  }
+
+  function scrollToHeading(target, behavior) {
+    if (!target) return;
+    var top =
+      target.getBoundingClientRect().top +
+      (window.scrollY || window.pageYOffset) -
+      headingScrollMargin(target);
+    window.scrollTo({
+      top: Math.max(0, Math.round(top)),
+      behavior: behavior || 'auto'
+    });
+  }
+
+  var activeScrollToken = 0;
+  var activeScrollTimers = [];
+  var activeScrollImgHandlers = [];
+  var userScrollCancelBound = false;
+
+  function clearActiveScrollWork() {
+    activeScrollTimers.forEach(function (id) {
+      window.clearTimeout(id);
+    });
+    activeScrollTimers = [];
+    activeScrollImgHandlers.forEach(function (item) {
+      item.img.removeEventListener('load', item.fn);
+    });
+    activeScrollImgHandlers = [];
+  }
+
+  function invalidateActiveScroll() {
+    activeScrollToken += 1;
+    clearActiveScrollWork();
+  }
+
+  function bindUserScrollCancel() {
+    if (userScrollCancelBound) return;
+    userScrollCancelBound = true;
+    var cancel = function () {
+      invalidateActiveScroll();
+    };
+    window.addEventListener('wheel', cancel, { passive: true });
+    window.addEventListener('touchstart', cancel, { passive: true });
+    window.addEventListener('keydown', function (event) {
+      var keys = {
+        ArrowUp: 1,
+        ArrowDown: 1,
+        PageUp: 1,
+        PageDown: 1,
+        Home: 1,
+        End: 1,
+        ' ': 1,
+        Spacebar: 1
+      };
+      if (keys[event.key]) cancel();
+    });
+  }
+
+  function settleScrollToHeading(target) {
+    if (!target) return;
+    bindUserScrollCancel();
+    invalidateActiveScroll();
+    var token = activeScrollToken;
+
+    // Jump once immediately to the exact spot.
+    scrollToHeading(target, 'auto');
+
+    function stillActive() {
+      return token === activeScrollToken;
+    }
+
+    function adjustIfNeeded() {
+      if (!stillActive()) return;
+      var desired =
+        target.getBoundingClientRect().top +
+        (window.scrollY || window.pageYOffset) -
+        headingScrollMargin(target);
+      desired = Math.max(0, Math.round(desired));
+      var current = Math.round(window.scrollY || window.pageYOffset);
+      if (Math.abs(current - desired) <= 2) return;
+      window.scrollTo({ top: desired, behavior: 'auto' });
+    }
+
+    // Only micro-correct after layout/image changes while this click is still active.
+    [120, 320].forEach(function (delay) {
+      var id = window.setTimeout(function () {
+        adjustIfNeeded();
+      }, delay);
+      activeScrollTimers.push(id);
+    });
+
+    var prose = document.querySelector('article.post .prose');
+    if (!prose) return;
+    Array.prototype.forEach.call(prose.querySelectorAll('img'), function (img) {
+      if (img.complete) return;
+      var onLoad = function () {
+        adjustIfNeeded();
+      };
+      img.addEventListener('load', onLoad, { once: true });
+      activeScrollImgHandlers.push({ img: img, fn: onLoad });
+    });
+  }
+
+  function setupHashScroll(aside, toggle) {
+    function handleAnchorClick(event) {
+      var link = event.target.closest('a[href^="#"]');
+      if (!link) return;
+      var href = link.getAttribute('href') || '';
+      if (href.length < 2 || href === '#') return;
+      var id = decodeURIComponent(href.slice(1));
+      var target = document.getElementById(id);
+      if (!target) return;
+      if (!target.matches('h2, h3, h4') && !target.closest('.prose')) return;
+
+      event.preventDefault();
+      if (aside && toggle && link.classList.contains('post-toc-link') && !isDesktop()) {
+        setOpen(aside, toggle, false);
+      }
+      settleScrollToHeading(target);
+      if (history.replaceState) {
+        history.replaceState(null, '', '#' + id);
+      } else {
+        location.hash = id;
+      }
+    }
+
+    document.addEventListener('click', handleAnchorClick);
+
+    window.addEventListener('hashchange', function () {
+      var id = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+      if (!id) return;
+      var target = document.getElementById(id);
+      if (target) settleScrollToHeading(target);
+    });
+
+    if (location.hash) {
+      var initial = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (initial) {
+        window.setTimeout(function () {
+          settleScrollToHeading(initial);
+        }, 0);
+      }
+    }
+  }
+
   function setupToggle(aside, toggle) {
     toggle.addEventListener('click', function () {
       if (isDesktop()) return;
       setOpen(aside, toggle, !aside.classList.contains('is-open'));
-    });
-
-    aside.addEventListener('click', function (event) {
-      var link = event.target.closest('a.post-toc-link');
-      if (!link || isDesktop()) return;
-      setOpen(aside, toggle, false);
     });
   }
 
@@ -265,6 +408,7 @@
     document.body.classList.add('has-post-toc');
 
     setupToggle(parts.aside, parts.toggle);
+    setupHashScroll(parts.aside, parts.toggle);
     syncDesktopOffset(parts.aside, prose, article);
     setupScrollSpy(headings, parts.aside);
   }

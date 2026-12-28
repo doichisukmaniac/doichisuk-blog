@@ -84,7 +84,7 @@
 <div class="update-log" id="updates">
 <b class="log-title">수정 이력</b>
 <ul>
-<li><b>2026.12.28 업데이트</b> — <code>169.254.199.99 does not answer on port 22 (SSH)</code> 오류 항목에 순정 출고 시 SSH 잠금(Feature Installer 등으로 사전에 개방되지 않으면 응답하지 않음)과, 맥에서 Wi-Fi를 끄고 ENET으로 시도하라는 안내를 보강했습니다.</li>
+<li><b>2026.12.28 업데이트</b> — <code>169.254.199.99 does not answer on port 22 (SSH)</code> 오류 항목에 순정 출고 시 SSH 잠금·맥 Wi-Fi 해제 안내를 보강했습니다. 이어 공식 저장소 이슈 기준 <b>깃허브에 보고된 주요 오류·해결 사례</b> 6건을 추가하고 상태 뱃지를 달았습니다. <code>hud_box</code> 안내를 <code>v1.5.x</code>/<code>v2.0.0-rc.1</code> 기준으로 정정했으며, 본문 대제목을 1~5번 체계로 정리하고 목차 클릭 스크롤을 보정했습니다.</li>
 <li><b>2026.12.27 업데이트</b> — 공식 README(<a href="https://github.com/st1ng/nbtevo-carplay-advanced" rel="noopener">st1ng/nbtevo-carplay-advanced</a>) 기준 지원 가능 차종·모드별 조건 표를 추가했습니다.</li>
 <li><b>2026.12.25 업데이트</b> — 준비물에 윈도우 노트북을 추가하고, 윈도우 노트북으로 설치하는 방법(2.0.0-rc.1의 <code>carplay-advanced.exe</code>, Git Bash, WSL2)과 주의사항을 정리했습니다.</li>
 <li><b>2026.12.23 업데이트</b> — 깃허브·터미널 경험이 없는 초보자도 그대로 따라 할 수 있도록 파일 다운로드, 터미널 실행, 네트워크·SSH 접속 단계별 설명을 보강했습니다. 헤드유닛 SSH 비밀번호를 확인할 위치(<code>carplay-advanced.sh</code> 33번째 줄 <code>SSH_PASSWORD</code>) 안내도 추가했습니다. (처음이라면 <a href="#beginner">초보자를 위한 준비</a>부터 보세요.)</li>
@@ -99,26 +99,18 @@
 </div>
 <nav class="toc" aria-label="목차"><b>순서</b>
 <ul>
-<li><a href="#before">시작하기 전에</a></li>
-<li><a href="#why-hud">왜 전체 설치가 아니라 <code>--hud</code> 모드였나</a></li>
-<li><a href="#beginner">초보자를 위한 준비 (깃허브 다운로드 · 터미널 · 폴더 이동)</a></li>
-<li><a href="#s0">0. 준비와 연결 (ENET · 네트워크 · SSH 접속 확인)</a></li>
-<li><a href="#windows">윈도우 노트북으로 작업하기</a></li>
-<li><a href="#s1">1. 상태 확인</a></li>
-<li><a href="#s2">2. 시험 실행 (dry-run)</a></li>
-<li><a href="#s3">3. 설치</a></li>
-<li><a href="#s4">4. 재시작과 확인</a></li>
-<li><a href="#result">결과</a></li>
-<li><a href="#settings">iDrive에서 HUD 표시 바꾸기</a></li>
-<li><a href="#issue">실사용 트러블슈팅과 해결 방법</a></li>
-<li><a href="#beginner-errors">초보자가 자주 막히는 곳</a></li>
+<li><a href="#before">1. 시작하기 전에 (지원 차종·설치 옵션)</a></li>
+<li><a href="#beginner">2. 사전 준비와 연결 (파일 받기·ENET·윈도우)</a></li>
+<li><a href="#install-steps">3. 설치 및 적용 순서</a></li>
+<li><a href="#result">4. 적용 결과와 iDrive HUD 설정</a></li>
+<li><a href="#issue">5. 트러블슈팅과 오류·해결 사례</a></li>
 </ul></nav>
 
-<h2 id="before">시작하기 전에</h2>
+<h2 id="before">1. 시작하기 전에 (지원 차종·설치 옵션)</h2>
 <p>내 차는 2018 BMW F30 320d 후기형(LCI)이고, 헤드유닛은 NBT Evo iDrive 6, 계기판은 6WA(바늘과 하단 디스플레이가 함께 있는 반전자식), 순정 HUD가 있는 구성입니다. 작업은 맥북에서 했습니다.</p>
 <p>바로 앞의 <a href="carplay-voice-patch.html">카플레이 단속카메라 안내음 패치</a> 글에서 헤드유닛의 <code>Connectivity</code> 파일을 바꿔 두었기 때문에, 이번에는 그 부분을 건드리지 않는 것이 가장 중요했습니다.</p>
 
-<h3 id="compat-table">지원 가능 헤드유닛·차종 (공식 README 기준)</h3>
+<h3 id="compat-table">지원 가능 헤드유닛·차종</h3>
 <p>아래 표는 <a href="https://github.com/st1ng/nbtevo-carplay-advanced" rel="noopener">st1ng/nbtevo-carplay-advanced</a> 공식 README를 요약한 것입니다. 대상은 <b>BMW / MINI NBT Evo (iDrive 5 · iDrive 6)</b>이며, 차종 이름보다 헤드유닛·계기판·카플레이 조건이 기준입니다.</p>
 
 <p><b>1) 대상·필수 조건</b></p>
@@ -128,7 +120,7 @@
 <tr><td>대상 헤드유닛</td><td><b>NBT Evo</b> · <b>iDrive 5</b> 및 <b>iDrive 6</b> (BMW / MINI)</td></tr>
 <tr><td>필수</td><td>헤드유닛 <b>SSH 루트 접속</b>(ENET), 순정 <b>Apple CarPlay</b> 활성화·동작. 메뉴 표시에는 <b>A4A(앱)</b> 활성화가 필요(없어도 길안내 자체는 기본값으로 동작 가능)</td></tr>
 <tr><td>설치 전 권장</td><td><b>FSC 백업</b> (E-Sys Expert Mode &gt; FSC-Extended). G시리즈에서 활성화 코드 유실 사례가 있으며 F시리즈에서도 보고됨 — 이슈 <a href="https://github.com/st1ng/nbtevo-carplay-advanced/issues/122" rel="noopener">#122</a></td></tr>
-<tr><td><code>--hud</code> 버전</td><td>부팅 루프 가드가 있는 <b>v2.0.0-rc.1 이상</b> 권장</td></tr>
+<tr><td><code>--hud</code> 버전</td><td>부팅 루프 가드가 있는 <b>v2.0.0-rc.1 이상</b> 권장. 다만 일부 차량에서 v1.5.3 → v2.0.0-rc.1 업그레이드 후 HUD 미표시 제보가 있으니 <a href="#github-reports">깃허브 사례 #127</a>도 함께 참고하세요.</td></tr>
 <tr><td>미지원·해당 없음</td><td><b>CIC</b>, 일반 <b>NBT(NEXT · iDrive 4)</b>, EntryNav, iDrive 7 이상(순정 카플레이 HUD인 경우 많음), 사제 내비·모듈</td></tr>
 </tbody>
 </table></div>
@@ -158,7 +150,7 @@
 <tr><td>G시리즈 · J29 (Ethernet KOMBI)</td><td>코드 있음 · 실차 미검증</td><td>KOMBI 자체 그래픽으로 그림. 모의 KOMBI만 확인. 설치 전 FSC 백업 필수에 가깝게 권고</td></tr>
 </tbody>
 </table></div>
-<p class="note" style="margin-top:0;border-top:0;padding-top:0">같은 차종이라도 연식·옵션에 따라 헤드유닛이 다릅니다. iDrive에서 <code>내비게이션 → 옵션 → 내비게이션 시스템 버전</code>에 <code>EVO</code>가 있는지, 순정 카플레이·(HUD 사용 시) 순정 HUD가 있는지를 먼저 확인하세요. 댓글 기준 Q&amp;A는 <a href="carplay-hud-faq.html">카플레이 HUD FAQ</a>에 정리해 두었습니다.</p>
+<p class="note" style="margin-top:0;border-top:0;padding-top:0">같은 차종이라도 연식·옵션에 따라 헤드유닛이 다릅니다. iDrive에서 <code>내비게이션 → 옵션 → 내비게이션 시스템 버전</code>에 <code>EVO</code>가 있는지, 순정 카플레이·(HUD 사용 시) 순정 HUD가 있는지를 먼저 확인하세요. 세대 구분(CIC · NBT · NBT Evo · ID7)은 <a href="bmw-mini-idrive-version-check.html">iDrive 버전 확인 가이드</a>에, 댓글 기준 Q&amp;A는 <a href="carplay-hud-faq.html">카플레이 HUD FAQ</a>에 정리해 두었습니다.</p>
 <div class="callout warn">
 <p><b>주의</b></p>
 <ul>
@@ -171,16 +163,16 @@
 <blockquote class="src-quote">
 <p><b>원본 저장소(<a href="https://github.com/st1ng/nbtevo-carplay-advanced" rel="noopener">st1ng/nbtevo-carplay-advanced</a>)의 주의사항 번역</b></p>
 <p><b>면책 조항.</b> 이 프로젝트는 <b>교육 목적으로만</b> 제공됩니다. 본인이 소유한 차량에서만, 본인 책임하에 실행하세요. 이 프로젝트가 헤드유닛, 차량, 차량 보증에 일으키는 모든 결과와, 운전하는 지역의 법에 맞게 사용하는 것에 대한 책임은 전적으로 사용자 본인에게 있습니다. 운전 중에는 절대 조작하지 마세요. 어떠한 종류의 보증도 제공하지 않습니다(<a href="https://github.com/st1ng/nbtevo-carplay-advanced/blob/main/LICENSE" rel="noopener">LICENSE</a> 참고).</p>
-<p><b>주의(CAUTION) &mdash; 분기 안내 전용(<code>--hud</code>) 모드를 설치한 분들께: <a href="https://github.com/st1ng/nbtevo-carplay-advanced/releases/tag/v2.0.0-rc.1" rel="noopener">2.0.0-rc.1</a>로 업데이트해 주세요.</b><br>2.0.0-rc.1 이전에는 분기 안내 전용 설치에 <b>부팅 루프 방지 장치가 없었습니다.</b> 헤드유닛이 계속 다시 시작에 실패해도 저희가 설치한 부분을 꺼 주는 장치가 없었다는 뜻입니다. 2.0.0-rc.1에서 이 장치가 추가되어, 연속으로 3번 시작에 실패하면 설치 프로그램을 다시 실행할 때까지 저희가 설치한 것을 모두 불러오지 않습니다(안전 모드).</p>
+<p><b>주의(CAUTION) &mdash; 분기 안내 전용(<code>--hud</code>) 모드를 설치한 분들께: <a href="https://github.com/st1ng/nbtevo-carplay-advanced/releases/tag/v2.0.0-rc.1" rel="noopener">2.0.0-rc.1</a>로 업데이트해 주세요.</b><br>2.0.0-rc.1 이전에는 분기 안내 전용 설치에 <b>부팅 루프 방지 장치가 없었습니다.</b> 헤드유닛이 계속 다시 시작에 실패해도 저희가 설치한 부분을 꺼 주는 장치가 없었다는 뜻입니다. 2.0.0-rc.1에서 이 장치가 추가되어, 연속으로 3번 시작에 실패하면 설치 프로그램을 다시 실행할 때까지 저희가 설치한 것을 모두 불러오지 않습니다(안전 모드).<br><b>참고:</b> 일부 사용자는 v1.5.3에서 v2.0.0-rc.1로 올린 뒤 HUD가 안 나온다고 제보했습니다(2018 F30 · 6WA + MOST HUD, 이슈 <a href="https://github.com/st1ng/nbtevo-carplay-advanced/issues/127" rel="noopener">#127</a>, 현재 미해결). 업데이트 전후 HUD 표시를 꼭 확인해 주세요. 자세한 내용은 <a href="#github-reports">깃허브에 보고된 주요 오류·해결 사례</a>를 보세요.</p>
 <p>차량 ENET 케이블에 컴퓨터를 연결한 상태에서 <a href="https://github.com/st1ng/nbtevo-carplay-advanced/releases/tag/v2.0.0-rc.1" rel="noopener">2.0.0-rc.1 릴리스</a>의 <code>nbtevo-carplay-advanced.zip</code>을 내려받아 압축을 풀고 다음을 실행하세요.</p>
 <pre><code>./carplay-advanced.sh install --hud</code></pre>
 <p>기존 설정은 그대로 유지됩니다.</p>
 </blockquote>
 <p class="cmd-legend">원본 안내의 <code>./carplay-advanced.sh</code>는 파일에 실행 권한이 있어야 동작합니다. 처음이라면 이 글처럼 앞에 <code>sh</code>를 붙여 <code>sh carplay-advanced.sh install --hud</code>로 실행하면 권한과 상관없이 똑같이 동작합니다.</p>
 
-<h2 id="why-hud">왜 전체 설치가 아니라 <code>--hud</code> 모드였나</h2>
+<h3 id="why-hud">왜 <code>--hud</code> 모드였나 · 설치 옵션</h3>
 <p>이 프로젝트는 전체를 설치하는 모드와 HUD 부분만 설치하는 <code>--hud</code> 모드를 제공합니다. 저는 이미 적용해 둔 카플레이 안내음 패치(<code>Connectivity</code>)를 그대로 두고 싶었기 때문에 전체 모드가 아니라 <code>--hud</code> 모드만 설치했습니다.</p>
-<h3>설치 옵션과 iDrive 5에서 더 할 수 있는 것</h3>
+<h4 id="hud-options">설치 옵션과 iDrive 5에서 더 할 수 있는 것</h4>
 <p>원본 저장소 안내에 따르면 설치 스크립트의 옵션은 <code>--hud</code> / <code>--full</code>(분기 안내만 설치 또는 전체 설치), <code>--cluster most|kombi|both</code>(스크립트가 자동으로 판별하는 대신 길안내를 보낼 계기판 종류를 직접 지정), <code>--yes</code>(질문 없이 진행), <code>--host user@address</code>(접속 주소 지정), <code>--help</code>입니다. 이 밖에 <code>status</code>(설치 상태 확인), <code>uninstall</code>(원래 상태로 되돌리기, <code>--keep-config</code>를 붙이면 설정 유지), <code>restart</code>(헤드유닛 재시작), <code>check</code>(전체 화면 카플레이를 결정하는 요소를 읽기만 해서 확인), <code>hud-probe</code>(HUD에 아무것도 안 뜰 때 계기판과 HUD를 읽기만 해서 점검) 같은 명령도 있습니다.</p>
 <ul>
 <li><b><code>--hud</code> (분기 안내 전용):</b> 아이폰이 보내는 카플레이 길안내(회전 방향, 남은 거리, 도로명, 차선)를 읽어 BMW 순정 내비가 안내를 표시하던 자리, 즉 계기판과 HUD에 보여 줍니다. HMI 코드는 수정하지 않아서 지원 목록에 없는 소프트웨어 빌드에서도 쓸 수 있습니다. iDrive 6에서는 이 모드가 기본입니다.</li>
@@ -197,7 +189,7 @@
 
 <p><code>--hud</code> 모드는 <code>mm-ipod</code> 쪽만 건드리고 <code>Connectivity</code>는 그대로 유지합니다. 그리고 헤드유닛에 <code>scp</code>가 없어도, v1.5.3은 SSH <code>cat</code> 파이프로 파일을 주고받기 때문에 파일 전송에서 막히지 않고 진행됩니다. 안내음 패치 때 <code>scp</code>가 없어서 고생했던 부분이 여기서는 스크립트가 알아서 처리해 줘서 편했습니다.</p>
 
-<h2 id="beginner">초보자를 위한 준비 (깃허브 다운로드 · 터미널 · 폴더 이동)</h2>
+<h2 id="beginner">2. 사전 준비와 연결 (파일 받기·ENET·윈도우)</h2>
 <p>처음 올렸을 때는 제가 이미 안내음 패치를 해 본 상태라, 파일 받기나 터미널 사용 같은 앞부분은 "안내음 패치 때와 같다"는 말로 넘어갔습니다. 다시 읽어 보니 깃허브나 터미널을 한 번도 써 보지 않은 분은 거기서부터 막힐 수 있겠더라고요. 그래서 이 부분을 처음부터 하나씩 다시 적었습니다. 아래 명령은 모두 <b>맥북 터미널</b>에 입력하는 것입니다.</p>
 
 <div class="beginner-tip">
@@ -211,7 +203,8 @@
 </ul>
 </div>
 
-<h3>A. 설치 파일 받기 (깃허브에서 ZIP으로)</h3>
+<h3 id="beginner-prep">설치 파일 받기와 터미널 준비</h3>
+<h4 id="beginner-download">설치 파일 받기 (깃허브에서 ZIP으로)</h4>
 <p>깃허브(GitHub)는 프로그램 파일을 올려 두고 나눠 쓰는 사이트입니다. 개발자는 <code>git clone</code>이라는 명령으로 받지만, <b>처음이라면 명령 없이 웹 화면에서 ZIP 파일로 받는 방법</b>이 가장 쉽습니다. 결과는 똑같습니다.</p>
 <ol class="steps">
 <li>맥북에서 인터넷(사파리나 크롬)을 열고 <a href="https://github.com/st1ng/nbtevo-carplay-advanced" rel="noopener">st1ng/nbtevo-carplay-advanced</a> 페이지로 들어갑니다. 깃허브 가입이나 로그인은 필요 없습니다.</li>
@@ -224,7 +217,7 @@
 <p><b>폴더 위치 팁:</b> 다운로드 폴더에 그대로 두고 진행해도 됩니다. 나중에 찾기 쉽게 하고 싶다면 압축 푼 폴더를 <b>도큐멘트</b> 폴더로 옮겨 두어도 됩니다. 폴더 이름은 바꿔도 되지만, 이름에 띄어쓰기가 있으면 나중에 폴더를 끌어다 놓을 때 조금 헷갈릴 수 있어 원래 이름 그대로 두는 편을 권합니다.</p>
 </div>
 
-<h3>B. 터미널 열기</h3>
+<h4 id="beginner-terminal">터미널 열기</h4>
 <ol class="steps">
 <li>키보드에서 <b><code>command(⌘) + 스페이스</code></b>를 함께 누릅니다. 화면 가운데에 검색창(Spotlight)이 뜹니다.</li>
 <li><b><code>터미널</code></b>이라고 입력하고 <code>return</code>을 누릅니다. (영문 입력 상태라면 <code>terminal</code>)</li>
@@ -232,7 +225,7 @@
 </ol>
 <p class="cmd-legend">검색창이 안 뜨면 Finder &gt; 응용 프로그램 &gt; 유틸리티 폴더 안의 <b>터미널</b>을 열어도 같습니다.</p>
 
-<h3>C. 설치 파일이 있는 폴더로 이동하기 (<code>cd</code>)</h3>
+<h4 id="beginner-cd">설치 파일이 있는 폴더로 이동하기 (<code>cd</code>)</h4>
 <p>터미널은 처음에 "홈 폴더"라는 곳에서 시작합니다. 그래서 명령을 입력하기 전에 <b>설치 스크립트가 들어 있는 폴더로 먼저 이동</b>해야 합니다. 이동하지 않고 실행하면 <code>No such file or directory</code>라는 오류가 납니다.</p>
 <ol class="steps">
 <li>터미널에 <b><code>cd</code> 와 띄어쓰기 한 칸</b>까지만 입력합니다. 아직 <code>return</code>은 누르지 않습니다.<pre><code>cd </code></pre></li>
@@ -245,7 +238,7 @@
 <p><b>파이썬이나 다른 프로그램은 따로 설치하지 않아도 됩니다.</b> 설치 스크립트는 맥에 기본으로 들어 있는 <code>sh</code>와 <code>ssh</code>만 사용합니다.</p>
 </div>
 
-<h2 id="s0">0. 준비와 연결 (ENET · 네트워크 · SSH 접속 확인)</h2>
+<h3 id="s0">ENET · 네트워크 · SSH 연결 확인</h3>
 <ul>
 <li><a href="https://link.coupang.com/a/jH0gbjHqSW" target="_blank" rel="noopener noreferrer sponsored">맥북</a> (macOS) — 저는 맥북 프로로 작업했지만, SSH와 스크립트 실행에는 <a href="https://link.coupang.com/a/jIiOWeF604" target="_blank" rel="noopener noreferrer sponsored">맥북 에어</a>면 사양이 충분합니다.</li>
 <li><a href="https://link.coupang.com/a/jKnCT6EFd6" target="_blank" rel="noopener noreferrer sponsored">윈도우 노트북</a> — 맥북이 없어도 됩니다. 윈도우에서는 아래 <a href="#windows">윈도우 노트북으로 작업하기</a>를 함께 보세요.</li>
@@ -262,12 +255,12 @@
 <li>맥북에서 <b>시스템 설정 &gt; 네트워크</b>를 열고, 허브의 랜 어댑터(USB 랜, 또는 어댑터 이름이 붙은 항목)를 선택합니다. <b>세부사항 &gt; TCP/IP</b>에서 <b>IPv4 구성</b>이 <b>DHCP 사용</b>으로 되어 있는지 확인합니다. 맥은 이렇게 두면 1분쯤 지나 <code>169.254.x.x</code> 주소를 스스로 잡습니다.</li>
 <li>터미널에서 헤드유닛과 연결됐는지 확인합니다.<pre><code>ping 169.254.199.99</code></pre><code>64 bytes from 169.254.199.99</code>처럼 응답이 계속 올라오면 연결된 것입니다. 확인이 끝나면 <b><code>control + C</code></b>를 눌러 멈춥니다. <code>Request timeout</code>이나 <code>No route to host</code>가 나오면 케이블, 허브, 이그니션, 네트워크 설정을 다시 확인합니다.</li>
 </ol>
-<figure class="portrait"><img src="images/carplay-hud-01-setup.jpg" alt="트렁크 위에 올려 둔 맥북과 USB-C 허브, 노란색 ENET 케이블" loading="lazy"><figcaption>트렁크 위에 올려 둔 맥북, USB-C 이더넷 허브, 노란색 ENET 케이블.</figcaption></figure>
+<figure class="portrait"><img src="images/carplay-hud-01-setup.jpg" alt="트렁크 위에 올려 둔 맥북과 USB-C 허브, 노란색 ENET 케이블" loading="lazy" width="1400" height="1867"><figcaption>트렁크 위에 올려 둔 맥북, USB-C 이더넷 허브, 노란색 ENET 케이블.</figcaption></figure>
 <div class="callout coupang-note">
 <p>제가 작업에 쓴 장비와 같거나 비슷한 사양의 제품을 참고용으로 걸어 둔 링크라서, 실제로 쓴 모델과 정확히 같지는 않을 수 있습니다.</p>
 </div>
 
-<h3>SSH 접속이 되는지 미리 확인하기</h3>
+<h4 id="ssh-check">SSH 접속이 되는지 미리 확인하기</h4>
 <p>헤드유닛은 <code>root@169.254.199.99</code>로 SSH 접속합니다. SSH는 네트워크로 다른 기기(여기서는 차의 헤드유닛)에 들어가 명령을 주고받는 방식입니다. 설치 스크립트가 알아서 SSH로 접속하기 때문에 <b>이 단계는 꼭 하지 않아도 되지만</b>, 처음이라면 먼저 한 번 접속해 보고 비밀번호와 확인 질문에 익숙해지는 것을 권합니다.</p>
 <ol class="steps">
 <li>터미널에 아래를 입력하고 <code>return</code>을 누릅니다. 최신 macOS에서는 옵션 없이 <code>ssh root@...</code>만 입력하면 <code>no matching host key type found</code> 오류가 나서, 앞에 옵션을 붙입니다.<pre><code>ssh -o HostKeyAlgorithms=+ssh-rsa root@169.254.199.99</code></pre></li>
@@ -294,10 +287,10 @@ Are you sure you want to continue connecting (yes/no/[fingerprint])? </code></pr
 <p><b>헤드유닛의 SSH는 기본으로 꺼져 있는 경우가 많습니다.</b> 비밀번호를 맞게 넣었는데도 접속이 안 되거나 연결이 바로 끊긴다면, 헤드유닛에서 SSH가 켜져 있는지부터 확인해야 합니다. 저는 앞선 <a href="carplay-voice-patch.html">안내음 패치</a> 때 이미 SSH로 접속해 본 상태였습니다.</p>
 </div>
 
-<h2 id="windows">윈도우 노트북으로 작업하기</h2>
+<h3 id="windows">윈도우 노트북으로 작업하기</h3>
 <p>이 글의 설치 과정은 맥북 기준으로 적었지만, 윈도우 노트북으로도 진행할 수 있습니다. 다만 설치 스크립트 <code>carplay-advanced.sh</code>는 맥이나 리눅스에서 쓰는 셸 스크립트라서, 윈도우에서는 <b>어떤 버전을 받느냐에 따라 방법이 달라집니다.</b> 저는 맥북에서 작업했기 때문에, 아래 윈도우 안내는 원본 저장소의 파일과 설명을 기준으로 정리했습니다.</p>
 
-<h3>가장 쉬운 방법: 2.0.0-rc.1의 윈도우용 설치 파일 (<code>carplay-advanced.exe</code>)</h3>
+<h4 id="windows-exe">가장 쉬운 방법: 2.0.0-rc.1의 윈도우용 설치 파일 (<code>carplay-advanced.exe</code>)</h4>
 <p>원본 저장소가 권하는 <a href="https://github.com/st1ng/nbtevo-carplay-advanced/releases/tag/v2.0.0-rc.1" rel="noopener">2.0.0-rc.1</a> 릴리스의 <code>nbtevo-carplay-advanced.zip</code>에는 윈도우용 설치 파일 <code>carplay-advanced.exe</code>가 함께 들어 있습니다. 이 파일은 같은 <code>carplay-advanced.sh</code>를 윈도우에서 그대로 실행해 주는 프로그램이라, Git Bash나 WSL2를 따로 설치하지 않아도 됩니다. 헤드유닛이 쓰는 구형 SSH 방식도 이 프로그램이 알아서 맞춰 주기 때문에, 윈도우에서 SSH 옵션을 따로 붙일 필요가 없습니다.</p>
 <p>반면 제가 설치했던 <b>v1.5.3에는 <code>carplay-advanced.exe</code>가 없습니다.</b> 윈도우 노트북이라면 2.0.0-rc.1을 받는 것을 권합니다. <code>--hud</code> 모드와 안전모드가 들어 있다는 점에서도 이쪽이 낫습니다.</p>
 <ol class="steps">
@@ -311,16 +304,16 @@ Are you sure you want to continue connecting (yes/no/[fingerprint])? </code></pr
 </ol>
 <p><code>carplay-advanced.exe</code>를 더블클릭하면 설치·상태 확인·삭제 같은 항목을 번호로 고르는 메뉴가 나옵니다. 다만 이 메뉴에는 <code>--hud</code>를 고르는 항목이 따로 없어서, 저처럼 안내음 패치를 그대로 두고 <code>--hud</code> 모드로 설치하려면 위의 명령으로 실행하는 편이 확실합니다.</p>
 
-<h3>Git Bash로 스크립트를 직접 실행하는 경우</h3>
+<h4 id="windows-gitbash">Git Bash로 스크립트를 직접 실행하는 경우</h4>
 <p>Git Bash는 윈도우에서 맥·리눅스와 비슷한 셸을 쓸 수 있게 해 주는 프로그램입니다. 여기서는 맥북과 같은 명령을 쓸 수 있습니다.</p>
 <pre><code>sh carplay-advanced.sh install --hud --dry-run
 sh carplay-advanced.sh install --hud</code></pre>
 <p>다만 설치 스크립트는 처음에 SSH 연결을 하나 열어 두고 이후 작업을 그 연결로 처리하는 방식(<code>ControlMaster</code>)을 씁니다. 윈도우용 SSH는 이 방식을 지원하지 않는 경우가 있어서, Git Bash에서 스크립트가 접속 단계에서 멈출 수 있습니다. 그래서 윈도우에서는 위의 <code>carplay-advanced.exe</code>를 먼저 권합니다.</p>
 
-<h3>WSL2를 쓰는 경우</h3>
+<h4 id="windows-wsl2">WSL2를 쓰는 경우</h4>
 <p>WSL2는 윈도우 안에 리눅스를 따로 띄우는 방식이라, 기본 설정에서는 윈도우와 네트워크가 분리되어 있습니다. 그래서 ENET 케이블로 연결한 <code>169.254.x.x</code> 주소의 헤드유닛에 WSL2 안에서 바로 닿지 않을 수 있습니다. Windows 11에서는 <code>.wslconfig</code>에 미러링 네트워크 모드(<code>networkingMode=mirrored</code>)를 설정하면 나아질 수 있지만, 초보자에게는 권하지 않습니다.</p>
 
-<h3>윈도우에서 SSH 접속만 미리 확인할 때</h3>
+<h4 id="windows-ssh">윈도우에서 SSH 접속만 미리 확인할 때</h4>
 <p>명령 프롬프트나 PowerShell에서 헤드유닛에 직접 접속해 볼 때는, 윈도우 기본 <code>ssh</code>가 헤드유닛의 구형 SSH 방식을 거부하므로 아래처럼 옵션을 붙입니다. 크리스마스 헤드유닛 작업 때 윈도우 노트북에서 접속했던 것과 같은 옵션입니다.</p>
 <pre><code>ssh -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa -o MACs=+hmac-sha1 root@169.254.199.99</code></pre>
 <p>설치 스크립트(<code>carplay-advanced.sh</code>)는 구형 호스트 키 옵션(<code>-o HostKeyAlgorithms=+ssh-rsa</code>)을 스스로 붙여 주기 때문에, 맥북에서는 설치 명령을 따로 바꿀 필요가 없습니다. 이 확인 단계는 하지 않아도 설치할 수 있습니다.</p>
@@ -334,7 +327,8 @@ sh carplay-advanced.sh install --hud</code></pre>
 </ul>
 </div>
 
-<h2 id="s1">1. 상태 확인</h2>
+<h2 id="install-steps">3. 설치 및 적용 순서</h2>
+<h3 id="s1">상태 확인</h3>
 <p>먼저 아무것도 바꾸지 않는 읽기 전용 명령으로 현재 상태를 확인했습니다. <b>설치 스크립트가 있는 폴더로 이동한 상태</b>(위의 C 단계)에서, 맥북 터미널에 입력합니다.</p>
 <pre><code>sh carplay-advanced.sh status</code></pre>
 <ol class="steps">
@@ -343,13 +337,13 @@ sh carplay-advanced.sh install --hud</code></pre>
 <li>설치 스크립트는 접속할 때 비밀번호를 한 번만 묻고, 이후 단계에서는 같은 연결을 다시 씁니다. 다만 명령을 새로 실행할 때마다 다시 물을 수 있습니다.</li>
 </ol>
 
-<h2 id="s2">2. 시험 실행 (dry-run)</h2>
+<h3 id="s2">시험 실행 (dry-run)</h3>
 <p>실제로 쓰기 전에 <code>--dry-run</code>을 붙여 확인만 했습니다. dry-run(드라이 런)은 <b>설치 전에 하는 모든 점검은 그대로 하되, 차에는 아무것도 쓰지 않는 연습 실행</b>입니다. 여기서 문제가 나오면 설치하지 않고 멈출 수 있어서, 처음이라면 꼭 한 번 해 보시길 권합니다.</p>
 <pre><code>sh carplay-advanced.sh install --hud --dry-run</code></pre>
 <p>여기서 <code>/var/opt</code> 여유 공간도 함께 확인됩니다. 제 차에서는 <code>387392 KiB free, about 2947 KiB needed</code>로 공간이 충분했고, 마지막에 아래 문구가 나오면서 통과했습니다.</p>
 <pre><code>DRY RUN: all checks passed. Nothing was written, linked, remounted or restarted.</code></pre>
 
-<h2 id="s3">3. 설치</h2>
+<h3 id="s3">설치</h3>
 <p>확인이 끝났으니 <code>--dry-run</code>을 빼고 실제로 설치했습니다.</p>
 <pre><code>sh carplay-advanced.sh install --hud</code></pre>
 <p>실행하면 스크립트가 차례로 점검을 진행합니다. 정상일 때는 아래처럼 보입니다.</p>
@@ -365,52 +359,69 @@ sh carplay-advanced.sh install --hud</code></pre>
 <p>설치가 끝나면 헤드유닛을 재시작할지 물어봅니다.</p>
 <pre><code>  Restart the head unit now? [Y/n] </code></pre>
 <p>여기서도 <code>return</code>만 누르거나 <code>y</code>를 입력하면 재시작합니다. 저는 재시작을 선택했습니다. 재시작이 시작되면 SSH 연결이 끊기면서 오류처럼 보이는 문구가 나올 수 있는데, 헤드유닛이 다시 켜지는 과정이라 놀라지 않아도 됩니다.</p>
-<figure><img src="images/carplay-hud-02-install-terminal.jpg" alt="맥북 터미널에서 sh carplay-advanced.sh install --hud 를 실행한 화면" loading="lazy"><figcaption>설치 스크립트 v1.5.3 실행 화면. 위쪽에 dry-run 통과 결과(<code>DRY RUN: all checks passed</code>)와 <code>/var/opt</code> 여유 공간이 보이고, 이어서 <code>install --hud</code>를 실행했습니다. 터미널 프롬프트의 계정명은 가렸습니다.</figcaption></figure>
+<figure><img src="images/carplay-hud-02-install-terminal.jpg" alt="맥북 터미널에서 sh carplay-advanced.sh install --hud 를 실행한 화면" loading="lazy" width="1400" height="883"><figcaption>설치 스크립트 v1.5.3 실행 화면. 위쪽에 dry-run 통과 결과(<code>DRY RUN: all checks passed</code>)와 <code>/var/opt</code> 여유 공간이 보이고, 이어서 <code>install --hud</code>를 실행했습니다. 터미널 프롬프트의 계정명은 가렸습니다.</figcaption></figure>
 
-<h2 id="s4">4. 재시작과 확인</h2>
+<h3 id="s4">재시작과 확인</h3>
 <p>재시작 중에 <code>/opt/core/bin/OnOffDSICommander appreset</code>이 라이브러리(<code>libsys_dsi_servicebroker.cpp-ne.so.4</code>)를 불러오지 못하는 오류를 냈습니다. 순간 멈칫했는데, 설치 스크립트가 자동으로 <code>/var/opt/hmi/data/rw/Plugins/CarPlayMenu/libcpreboot.so</code>(<code>sysmgr_reboot</code>)를 이용한 방법으로 넘어갔고, 약 1분 만에 정상적으로 재부팅이 끝났습니다.</p>
 <p>스크립트로 재시작하지 않았거나 재시작이 되지 않았다면, 볼륨 노브를 약 30초 길게 눌러 iDrive를 직접 재부팅해도 됩니다.</p>
 <p>재부팅 뒤 아이폰 카플레이가 자동으로 다시 연결되는 것을 확인했고, 네이버 지도에 목적지를 설정해 주행하면서 HUD 표시를 확인했습니다.</p>
-<figure class="portrait"><img src="images/carplay-hud-03-idrive-applemaps.jpg" alt="야간 고속도로 주행 중 iDrive 화면의 카플레이 네이버 지도 길안내: 성남, 안양, 일직분기점까지 2.4km" loading="lazy"><figcaption>야간 고속도로 주행 중 iDrive 화면의 카플레이 네이버 지도 길안내. 다음 분기 &lsquo;성남, 안양, 일직분기점&rsquo;까지 2.4km로 표시돼 있습니다.</figcaption></figure>
+<figure class="portrait"><img src="images/carplay-hud-03-idrive-applemaps.jpg" alt="야간 고속도로 주행 중 iDrive 화면의 카플레이 네이버 지도 길안내: 성남, 안양, 일직분기점까지 2.4km" loading="lazy" width="1400" height="1505"><figcaption>야간 고속도로 주행 중 iDrive 화면의 카플레이 네이버 지도 길안내. 다음 분기 &lsquo;성남, 안양, 일직분기점&rsquo;까지 2.4km로 표시돼 있습니다.</figcaption></figure>
 
-<h2 id="result">결과</h2>
+<h2 id="result">4. 적용 결과와 iDrive HUD 설정</h2>
 <p>순정 HUD에 <b>방향 화살표, 차선 안내, 남은 거리, 한글 도로명</b>까지 모두 깔끔하게 나왔습니다. 정차 상태뿐 아니라 실제로 주행하면서도 속도, 제한속도 표지, 좌회전 화살표, 한글 도로명이 함께 표시되는 것을 확인했습니다. 카플레이로 길을 안내받으면서 HUD를 한 번 보는 것만으로 다음 회전을 알 수 있으니, 확실히 편해졌습니다.</p>
-<figure><img src="images/carplay-hud-04-hud-result.jpg" alt="야간 고속도로 주행 중 순정 HUD에 표시된 카플레이 길안내: 성남 안양 일직분기점 2.3km, 제한속도 100, 91 km/h, 분기 화살표" loading="lazy"><figcaption>야간 고속도로 주행 중 순정 HUD에 뜬 카플레이 길안내. 한글 도로명 &lsquo;성남 안양 일직분기점&rsquo;, 남은 거리 2.3km, 분기 화살표와 함께 제한속도 100 표지, 속도 91km/h가 보입니다. 같은 구간에서 카플레이 내비(네이버 지도) 화면에는 2.4km로 표시됐습니다.</figcaption></figure>
+<figure><img src="images/carplay-hud-04-hud-result.jpg" alt="야간 고속도로 주행 중 순정 HUD에 표시된 카플레이 길안내: 성남 안양 일직분기점 2.3km, 제한속도 100, 91 km/h, 분기 화살표" loading="lazy" width="1600" height="1693"><figcaption>야간 고속도로 주행 중 순정 HUD에 뜬 카플레이 길안내. 한글 도로명 &lsquo;성남 안양 일직분기점&rsquo;, 남은 거리 2.3km, 분기 화살표와 함께 제한속도 100 표지, 속도 91km/h가 보입니다. 같은 구간에서 카플레이 내비(네이버 지도) 화면에는 2.4km로 표시됐습니다.</figcaption></figure>
 
-<h2 id="settings">iDrive에서 HUD 표시 바꾸기</h2>
+<h3 id="settings">iDrive에서 HUD 표시 바꾸기</h3>
 <p>앱 메뉴가 활성화된 차량에서는 iDrive의 <code>Media/Radio &gt; CarPlay Advanced Settings</code> 메뉴에서 HUD 효과 색상(주황/회색/검정), 회전 방향 채우기, 회전 직전 깜빡임 등을 노트북 없이 바꾸고, 원래대로 되돌릴 수도 있습니다. 다만 제 차처럼 <code>--hud</code> 모드로만 설치했거나 앱 메뉴가 없는 차량에서는 iDrive에 해당 메뉴가 표시되지 않습니다.</p>
 
-<h2 id="issue">실사용 트러블슈팅과 해결 방법</h2>
+<h2 id="issue">5. 트러블슈팅과 오류·해결 사례</h2>
+<h3 id="issue-detail">실사용 트러블슈팅과 해결 방법</h3>
 <p>설치 직후에는 잘 뜨는 것만 확인했는데, 실제로 주행해 보니 세 가지 눈에 띄는 현상이 있었습니다. 원인을 확인하고 제 차에서 직접 테스트해 해결 방법까지 정리해 둡니다.</p>
 
-<h3>1. 순정 과속카메라 경고와 HUD 길안내가 겹치거나 사라지는 현상</h3>
+<h4 id="issue-speedcam">순정 과속카메라 경고와 HUD 길안내가 겹치거나 사라지는 현상</h4>
 <ul>
 <li><b>증상:</b> 주행 중 순정 내비의 과속카메라 경고가 HUD에 뜨면 카메라 남은 거리와 카플레이 회전 거리가 왔다갔다 깜빡이거나, 과속카메라 경고가 꺼진 뒤 카플레이 방향 화살표와 차선이 사라졌다가 다음 내비 음성 안내가 나올 때 다시 표시됩니다.</li>
 <li><b>원인:</b> 순정 내비 과속카메라 경고와 <code>st1ng</code> 카플레이 HUD 플러그인(<code>src/hud.h</code>)이 HUD의 같은 내비게이션 표시 칸을 나눠 쓰기 때문입니다. 플러그인이 순정 내비의 경고 호출을 완전히 감지하지 못하면 거리를 번갈아 덮어쓰게 되고, 경고가 끝나면서 순정 내비가 그 칸을 비우고 숨겨도 플러그인은 자기 화살표가 아직 떠 있다고 착각해 다음 안내 갱신(보통 다음 음성 안내 시점)까지 다시 그리지 않습니다.</li>
 <li><b>해결 방법 (실차 테스트 완료):</b> 순정 내비게이션 설정(<code>내비게이션 &gt; 지도 &gt; 설정</code> 또는 <code>OPTION</code>)에서 과속·안전운전 경고 및 음성 안내를 끄면 깔끔하게 해결됩니다. 순정 내비의 과속 알림은 함께 꺼지지만, 카플레이 음성 안내 경로와는 별개라서 티맵·카카오내비·네이버 지도 같은 카플레이 내비의 음성 안내는 영향 없이 정상 동작합니다.</li>
 </ul>
 
-<h3>2. 카플레이 연결 전에 폰에서 먼저 길안내를 시작하면 HUD가 안 뜨는 경우</h3>
+<h4 id="issue-nav-order">카플레이 연결 전에 폰에서 먼저 길안내를 시작하면 HUD가 안 뜨는 경우</h4>
 <p>카플레이가 차에 연결되기 전에 아이폰에서 먼저 길안내를 켜 두면, 초기 안내 상태가 헤드유닛 플러그인으로 넘어오지 않아 HUD 화살표가 뜨지 않을 수 있습니다. 이럴 때는 <b>카플레이가 연결된 뒤 길안내를 시작하거나, 이미 켰다면 길안내를 한 번 재시작</b>하면 바로 표시됩니다.</p>
 
-<h3>3. 간헐적으로 HUD 화살표가 확대되어 오른쪽·아래쪽이 잘리는 현상</h3>
+<h4 id="issue-arrow-size">간헐적으로 HUD 화살표가 확대되어 오른쪽·아래쪽이 잘리는 현상</h4>
 <ul>
 <li><b>증상:</b> 간헐적으로 HUD의 카플레이 회전·직진 화살표가 약 1.9배 크게 확대되어 오른쪽과 아래쪽이 잘려 보입니다. 특히 직진 화살표는 왼쪽 절반만 길쭉하게 표시됩니다.</li>
 <li><b>원인:</b> F30 6WA + 순정 MOST HUD의 실제 화살표 버퍼는 <code>126 × 77</code>(정상 축소 영역 <code>36 16 89 69</code>, 53×53)인데, <a href="https://github.com/st1ng/nbtevo-carplay-advanced/blob/main/src/hud.h" rel="noopener"><code>src/hud.h</code></a> 안의 <code>measureBox()</code>가 카플레이 세션 시작 시 2초 안에 HUD 응답을 받지 못하면 재시도 없이 기본값 <code>kBox6wa (70, 20)-(170, 120)</code>(100×100, 중심 <code>x=120</code>)으로 고정되기 때문입니다. <code>v1.5.5</code>와 <code>v2.0.0-beta.16</code>에서도 동일한 로직이 유지되고 있습니다. (<a href="https://github.com/st1ng/nbtevo-carplay-advanced/issues/12" rel="noopener">이슈 #12</a>, <a href="https://github.com/st1ng/nbtevo-carplay-advanced/issues/15" rel="noopener">이슈 #15</a> 참고)</li>
 <li><b>임시 해결:</b> <code>--hud</code> 모드에는 iDrive 설정 메뉴가 없으므로, 아이폰에서 카플레이 연결을 잠깐 해제했다가 다시 연결하면 크기 측정을 다시 실행해 정상 크기로 돌아옵니다.</li>
-<li><b>영구 해결:</b> ENET 케이블을 연결한 뒤 헤드유닛의 <code>/var/opt/hmi/data/rw/carplaymenu/hud_box</code> 파일에 F30 정상 좌표(<code>36 16 89 69</code>)를 저장해 두면 자동 측정을 건너뛰고 정상 크기로 고정됩니다. 실행 후 헤드유닛 재부팅 없이 카플레이 재연결만으로 바로 적용됩니다.</li>
+<li><b><code>hud_box</code> 좌표 고정 (구버전 <code>v1.5.x</code> 우회):</b> ENET으로 헤드유닛의 <code>/var/opt/hmi/data/rw/carplaymenu/hud_box</code>에 F30 정상 좌표(<code>36 16 89 69</code>)를 저장해 두면 자동 측정을 건너뛰고 크기를 고정할 수 있습니다. 이 방법은 <b>구버전(<code>v1.5.x</code>) 기준 우회법</b>입니다.</li>
+<li><b><code>v2.0.0-rc.1</code> 이후 (실차 확인):</b> HUD 엔진이 새 <code>clusterhud</code> 서비스로 바뀌어 <code>hud_box</code> 수동 설정이 <b>필요 없습니다</b>. 2018 F30 실차 테스트에서는 <code>hud_box</code> 파일이 남아 있으면 오히려 HUD가 아예 표시되지 않았습니다. <code>v2.0.0-rc.1</code>에서 HUD가 안 뜰 때는 아래처럼 파일을 삭제하면 정상 크기와 순정 주황색 화살표로 바로 출력됩니다.</li>
 </ul>
+<p><b>구버전(<code>v1.5.x</code>)에서 좌표를 고정할 때</b></p>
 <pre><code>ssh -o HostKeyAlgorithms=+ssh-rsa root@169.254.199.99 "on -f hu-omap /bin/sh -c 'printf "36 16 89 69
 " &gt; /var/opt/hmi/data/rw/carplaymenu/hud_box &amp;&amp; cat /var/opt/hmi/data/rw/carplaymenu/hud_box'"</code></pre>
+<p><b><code>v2.0.0-rc.1</code>에서 <code>hud_box</code> 때문에 HUD가 안 뜰 때 (삭제)</b></p>
+<pre><code>ssh -o HostKeyAlgorithms=+ssh-rsa root@169.254.199.99 "rm -f /var/opt/hmi/data/rw/carplaymenu/hud_box"</code></pre>
 
 <div class="beginner-tip">
-<p><b>초보자라면:</b> 이 명령은 위의 설치 과정과 달리, 화살표가 커지는 현상이 <b>계속 반복될 때만</b> 쓰는 선택 작업입니다. 설치 직후라면 먼저 임시 해결(카플레이 연결을 끊었다 다시 연결)로 충분한지 확인해 보세요. 실행할 때는 맥북 터미널(헤드유닛에 접속한 상태가 아닌 곳)에 회색 상자 전체를 한 번에 복사해 붙여 넣습니다. 상자 안의 줄바꿈까지 그대로 붙여 넣어야 하고, 따옴표나 기호를 하나라도 빠뜨리면 동작하지 않습니다. 붙여 넣은 뒤 <code>Password:</code>가 나오면 비밀번호를 입력합니다.</p>
+<p><b>초보자라면:</b> <code>hud_box</code>에 좌표를 쓰는 명령은 <b>구버전(<code>v1.5.x</code>)</b>에서 화살표가 커지는 현상이 <b>계속 반복될 때만</b> 쓰는 선택 작업입니다. <code>v2.0.0-rc.1</code>을 쓰는 중이라면 좌표를 넣지 말고, HUD가 안 보이면 위의 <b>삭제</b> 명령을 사용하세요. 설치 직후라면 먼저 임시 해결(카플레이 연결을 끊었다 다시 연결)로 충분한지 확인해 보세요. 실행할 때는 맥북 터미널(헤드유닛에 접속한 상태가 아닌 곳)에 회색 상자 전체를 한 번에 복사해 붙여 넣습니다. 상자 안의 줄바꿈까지 그대로 붙여 넣어야 하고, 따옴표나 기호를 하나라도 빠뜨리면 동작하지 않습니다. 붙여 넣은 뒤 <code>Password:</code>가 나오면 비밀번호를 입력합니다.</p>
 </div>
 
 <p>12월 15일에 개인 GitHub 계정(<code>doichisukmaniac</code>)으로 저장소 <a href="https://github.com/st1ng/nbtevo-carplay-advanced/issues/90" rel="noopener">이슈 #90</a>에 F30 320d + iDrive 6 + 6WA + 한글 도로명 조합에서 성공한 후기와 과속카메라 경고 뒤 복귀 지연 현상을 함께 남겨 두었습니다. 같은 구성으로 해 보시는 분들께 참고가 되면 좋겠습니다.</p>
-<h2 id="beginner-errors">초보자가 자주 막히는 곳</h2>
+
+<h3 id="github-reports">깃허브에 보고된 주요 오류·해결 사례</h3>
+<p><a href="https://github.com/st1ng/nbtevo-carplay-advanced" rel="noopener">st1ng/nbtevo-carplay-advanced</a> 이슈에 올라온 실전 사례입니다. 상태 표기는 <b>2026.12.28</b> 기준 최신 <code>v2.0.0-rc.1</code>을 참고합니다. 증상이 같다면 버전·차종을 맞춰 확인하세요. 사례가 쌓이면 이 목록을 계속 갱신합니다.</p>
 <ul>
-<li><b><code>sh: carplay-advanced.sh: No such file or directory</code></b> — 터미널이 설치 스크립트 폴더에 있지 않을 때 나옵니다. 위의 C 단계처럼 <code>cd </code>를 입력하고 폴더를 끌어다 놓은 뒤, <code>ls</code>로 <code>carplay-advanced.sh</code>가 보이는지 확인하고 다시 실행합니다.</li>
+<li><b>설치·재시작 후 카플레이·내비가 사라지거나 설정이 초기화됨</b> <code>[주의 · 백업 필수]</code> (<a href="https://github.com/st1ng/nbtevo-carplay-advanced/issues/122" rel="noopener">#122</a>) — 주로 G시리즈에서 보고됐고 F시리즈 사례도 있습니다. 반복 충돌·재시작이 원인으로 추정됩니다. 설치 전에 <b>FSC와 설정 백업을 각각</b> 해 두세요. 비머코드(BimmerCode) 백업만으로는 FSC가 포함되지 않습니다. 충돌이 반복되면 재시작을 계속하지 마세요.</li>
+<li><b>HUD 회전 화살표가 잘리거나 거리 소수점이 빠짐</b> <code>[해결 · v1.3.0]</code> (<a href="https://github.com/st1ng/nbtevo-carplay-advanced/issues/12" rel="noopener">#12</a>) — <b>v1.3.0</b>에서 수정 완료됐습니다(F32 실차 확인).</li>
+<li><b>6WB 계기판에서 긴 도로명 앞부분이 잘림</b> <code>[해결 · v1.5.5]</code> (<a href="https://github.com/st1ng/nbtevo-carplay-advanced/issues/73" rel="noopener">#73</a>) — <b>v1.5.5</b>에 수정이 포함됐습니다. 일부 사용자는 순정 BMW 내비 길안내를 한 번 실행한 뒤 해소됐다고도 보고했습니다.</li>
+<li><b>일부 6WA 계기판에서 길안내가 안 나오거나 위치가 어긋남</b> <code>[미해결]</code> (<a href="https://github.com/st1ng/nbtevo-carplay-advanced/issues/60" rel="noopener">#60</a>) — HUD가 없는 F15 X5 등에서 좌표 차이로 발생하는 열린 이슈입니다. HUD 디버그 로그는 재시작 없이 약 5초 안에 반영됩니다.</li>
+<li><b>v1.5.3 → v2.0.0-rc.1 업그레이드 후 HUD 미표시 제보</b> <code>[미해결]</code> (<a href="https://github.com/st1ng/nbtevo-carplay-advanced/issues/127" rel="noopener">#127</a>) — 2018 F30(6WA + MOST HUD) 사례가 보고됐고 현재 미해결입니다. 위의 <code>v2.0.0-rc.1</code> 권장·부팅 루프 가드 안내와 함께, 업그레이드 전후 HUD 표시를 꼭 확인하세요. 구버전에서 남긴 <code>hud_box</code>가 원인이면 위 절의 삭제 명령도 확인하세요.</li>
+<li><b>네이버 지도 등 일부 앱에서 HUD 차로 안내가 1초 뒤 사라짐</b> <code>[미해결]</code> (<a href="https://github.com/st1ng/nbtevo-carplay-advanced/issues/44" rel="noopener">#44</a>) — G30 사례로, 앱이 차로 정보를 최초 1회만 보내는 특성 때문으로 보입니다. 공식 수정 여부는 아직 확인되지 않았습니다.</li>
+</ul>
+
+<h3 id="beginner-errors">초보자가 자주 막히는 곳</h3>
+<ul>
+<li><b><code>sh: carplay-advanced.sh: No such file or directory</code></b> — 터미널이 설치 스크립트 폴더에 있지 않을 때 나옵니다. 위의 <a href="#beginner-cd">폴더로 이동하기</a>처럼 <code>cd </code>를 입력하고 폴더를 끌어다 놓은 뒤, <code>ls</code>로 <code>carplay-advanced.sh</code>가 보이는지 확인하고 다시 실행합니다.</li>
 <li><b><code>Missing, empty or linked .../plugin/파일명</code></b> — <code>plugin</code> 폴더가 스크립트 옆에 없을 때 나옵니다. ZIP 압축을 풀지 않고 실행했거나, <code>carplay-advanced.sh</code>만 다른 곳으로 옮긴 경우입니다. 압축을 푼 폴더 안에서 다시 실행합니다.</li>
 <li><b><code>169.254.199.99 does not answer on port 22 (SSH)</code></b> — 차가 응답하지 않는 상태입니다. 이그니션이 켜져 있는지, ENET 케이블과 허브가 제대로 꽂혀 있는지 확인하고, 전원을 켠 뒤 1분쯤 기다렸다가 다시 해 봅니다. 맥 네트워크에 <code>169.254.x.x</code> 주소가 잡혔는지도 확인합니다. <b>순정 출고 상태에서는 SSH(22번 포트)가 닫혀 있어</b>, 예전에 Feature Installer 등으로 사제 카플레이를 켜 두거나 SSH를 열어 두지 않았다면 ping은 돼도 SSH는 응답하지 않습니다. 순정 카플레이가 원래 있는 차량도 SSH는 잠겨 있는 경우가 많습니다. 맥에서는 Wi-Fi가 켜져 있으면 ENET 대신 Wi-Fi로 요청이 빠질 수 있으니, <b>Wi-Fi를 끄고</b> ENET만 연결한 뒤 다시 시도해 보세요.</li>
 <li><b><code>no matching host key type found</code></b> — 옵션 없이 <code>ssh root@...</code>로 접속했을 때 나옵니다. <code>-o HostKeyAlgorithms=+ssh-rsa</code>를 붙인 명령을 씁니다. 설치 스크립트는 이 옵션을 알아서 붙여 줍니다.</li>
