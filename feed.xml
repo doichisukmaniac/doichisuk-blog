@@ -5,8 +5,16 @@
     <link>https://doichisukmaniac.com/</link>
     <description>2018 BMW F30 320d를 좋아해서 남기는 기록입니다.</description>
     <language>ko</language>
-    <lastBuildDate>Sun, 28 Dec 2026 10:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 13:00:00 +0900</lastBuildDate>
     <atom:link href="https://doichisukmaniac.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>[BMW F30 ID6] 윈도우 노트북으로 카플레이 HUD 설치하기 (최신본 v2.0.0-rc.1 · NBT Evo)</title>
+      <link>https://doichisukmaniac.com/posts/f30-carplay-hud-windows-install.html</link>
+      <guid isPermaLink="true">https://doichisukmaniac.com/posts/f30-carplay-hud-windows-install.html</guid>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 +0900</pubDate>
+      <category>헤드유닛 소프트웨어 수정</category>
+      <description>2018 BMW F30 320d(NBT Evo iDrive 6)에 윈도우 노트북으로 nbtevo-carplay-advanced v2.0.0-rc.1을 --hud 모드로 설치한 헤드유닛 소프트웨어 수정 기록. 압축 해제, 명령 프롬프트, ENET 연결 확인, 사전 검증, 설치와 재시작까지 스크린샷으로 정리.</description>
+    </item>
     <item>
       <title>BMW · MINI 내 차 iDrive 버전 확인하는 방법 (CIC · NBT · NBT Evo ID5/ID6 · ID7 한눈에 구분)</title>
       <link>https://doichisukmaniac.com/posts/bmw-mini-idrive-version-check.html</link>
