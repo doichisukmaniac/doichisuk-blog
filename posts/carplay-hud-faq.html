@@ -77,6 +77,7 @@
 <div class="update-log" id="updates">
 <b class="log-title">수정 이력</b>
 <ul>
+<li><b>2026.12.28 업데이트</b> — NBT Evo ID4(<code>EVO</code> 지도 + 목록형 UI + MB/TB) 오픈소스 적용 가능 여부 Q&amp;A를 추가했습니다.</li>
 <li><b>2026.12.27 업데이트</b> — 공식 README(<a href="https://github.com/st1ng/nbtevo-carplay-advanced" rel="noopener">st1ng/nbtevo-carplay-advanced</a>) 기준 지원 범위 표를 반영하고, G시리즈를 실차 미검증으로 표기를 정정했습니다. 정리 항목에 설치 전 FSC 백업 권고도 반영했습니다.</li>
 <li><b>2026.12.25 업데이트</b> — "맥북이 꼭 있어야 하나요?" 항목에 윈도우 노트북으로 설치하는 방법과 주의사항을 추가하고, 윈도우 노트북 준비물을 넣었습니다.</li>
 <li><b>2026.12.23 업데이트</b> — 릴스 댓글 119개 기준으로 새 질문(링컨 네비게이터, 구형 ID4, 스마트폰 설치, 비용)을 추가했습니다. 설치에 필요한 노트북을 맥(macOS)·리눅스 기준으로 정정하고, 윈도우 노트북은 WSL2 등 리눅스 환경이 필요하다는 안내를 넣었습니다. 초보자용으로 보강한 HUD 설치 글의 <a href="carplay-hud-patch.html#beginner">초보자 준비</a>, <a href="carplay-hud-patch.html#ssh-password">SSH 비밀번호 확인 위치</a>, <a href="carplay-hud-patch.html#beginner-errors">자주 막히는 곳</a>으로 바로 가는 링크도 연결했습니다.</li>
@@ -97,6 +98,7 @@
 <li><a href="#official-compat">공식 지원 범위 (st1ng README 요약)</a></li>
 <li><a href="#models">차종별 정리</a></li>
 <li><a href="#id65">헷갈리기 쉬운 부분: iDrive 6(ID6.5)는 원래 지원하지 않나?</a></li>
+<li><a href="#evo-list-id4">지도는 EVO인데 홈이 목록형(MB/TB)이에요. 오픈소스 적용되나요?</a></li>
 <li><a href="#compat">2. 방식·호환 관련 질문</a></li>
 <li><a href="#install">3. 설치 방법과 작업 대행 문의</a></li>
 <li><a href="#phone">스마트폰(갤럭시)으로도 설치할 수 있나요?</a></li>
@@ -173,6 +175,15 @@
 
 <h3 id="nbt">일반 NBT(NEXT)도 되나요?</h3>
 <p>안 됩니다. NBT Evo 전용입니다. 내비 버전 화면에 <code>EVO</code> 표시가 없다면 일반 NBT(NEXT)일 가능성이 높으니, 이 화면부터 확인해 보세요.</p>
+
+<h3 id="evo-list-id4">지도 버전은 EVO인데 홈 화면이 목록형(MB/TB 버전)이에요. 일반 NBT ID4용이나 ID5/ID6용 오픈소스 적용이 되나요?</h3>
+<p><b>바로 적용하기는 어렵습니다.</b> 이 조합은 흔히 헷갈리는 과도기 구성입니다. 구분은 <a href="bmw-mini-idrive-version-check.html#ui">iDrive 버전 확인 가이드</a>도 함께 보시면 됩니다.</p>
+<ol>
+<li><b>무엇인지:</b> <code>Road Map KOREA EVO</code> + 홈 화면 <b>목록형(세로 리스트) UI</b> + <code>MB</code>/<code>TB</code> 버전 조합은 2015.07~2016.06 과도기 모델인 <b>NBT Evo ID4(<code>HU_NBT2</code>)</b>입니다. 지도 이름에 <code>EVO</code>가 있어도 ID5/ID6가 아닙니다.</li>
+<li><b>일반 NBT ID4용(<code>valinet/nbt-aacp</code>):</b> 오리지널 NBT(<code>HU_NBT</code>) 전용입니다. NBT Evo ID4(<code>HU_NBT2</code>)와는 하드웨어·아키텍처가 달라 <b>지원되지 않습니다</b>.</li>
+<li><b>ID5/ID6용(<code>st1ng/nbtevo-carplay-advanced</code>):</b> 순정 Apple CarPlay가 들어간 <code>NBTevo_ID5</code> 이상 HMI가 필수입니다. NBT Evo ID4에는 순정 카플레이가 없어서 <b>바로 적용할 수 없습니다</b>.</li>
+<li><b>(참고)</b> 별도로 ID5/ID6 펌웨어를 플래싱하면 가능해질 수는 있지만, 초기형 <b>2GB 램</b> 한계 때문에 재부팅 등 불안정 이슈가 많아 바로 적용하기는 어렵습니다.</li>
+</ol>
 
 <h3 id="switch">HUD가 카플레이만 보게 되나요, 순정이랑 전환되나요?</h3>
 <p>전환됩니다. HUD가 카플레이 전용으로 바뀌는 것이 아니라, 평소에는 순정 HUD를 그대로 쓰다가 카플레이로 길안내를 할 때 카플레이 안내가 함께 표시되는 방식입니다.</p>
