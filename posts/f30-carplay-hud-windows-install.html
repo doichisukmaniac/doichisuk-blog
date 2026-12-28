@@ -132,8 +132,15 @@
 <figure class="wide"><img width="960" height="235" alt="carplay-hud-2.0.0-rc.1 폴더에 저장한 nbtevo-carplay-advanced ZIP 파일" loading="lazy" src="images/f30-carplay-hud-win-01.png"/><figcaption>1. carplay-hud-2.0.0-rc.1 폴더에 받아 둔 nbtevo-carplay-advanced 압축 파일입니다.</figcaption></figure>
 <p>이 버전에는 윈도우용 실행 파일 <code>carplay-advanced.exe</code>가 포함되어 있습니다. <b>이 프로그램이 자체 SSH 연결을 내장</b>하고 있어서, 설치·상태 확인·재시작에는 Git Bash·WSL2·윈도우 OpenSSH를 따로 쓸 필요가 없습니다. 6번에서 <code>hud_box</code>를 수동으로 지울 때만 윈도우 OpenSSH(<code>ssh</code>)가 필요합니다. 또 원본 저장소에 따르면 2.0.0-rc.1부터는 <code>--hud</code> 모드에도 안전 모드가 들어가서, 헤드유닛이 연속으로 3번 부팅에 실패하면 이 플러그인을 더 이상 불러오지 않습니다. 다만 이 부팅 보호는 에뮬레이션으로 검증된 단계이며, <a href="https://github.com/st1ng/nbtevo-carplay-advanced/issues/127" rel="noopener">이슈 #127</a>처럼 2018 F30(6WA + MOST HUD)에서 <code>v1.5.3 → v2.0.0-rc.1</code> 업그레이드 후 HUD가 안 나온다는 제보도 있습니다. 구버전(<code>v1.5.3</code>)이 이미 잘 동작 중이라면 RC 업그레이드 전후 HUD 표시를 꼭 확인해 주세요.</p>
 <div class="callout warn">
-<p><b>설치 전 FSC 별도 백업을 권합니다</b> (<a href="https://github.com/st1ng/nbtevo-carplay-advanced/issues/122" rel="noopener">#122</a>)</p>
-<p>설치기가 만드는 자동 백업에는 <b>FSC가 포함되지 않습니다</b>. 설치·재시작 후 카플레이·내비가 사라지거나 설정이 초기화되는 사례(주로 G시리즈, F시리즈 보고도 있음)가 있으니, 가능하면 설치 전에 E-Sys의 <b>Expert Mode &gt; FSC-Extended</b>로 FSC를 따로 백업해 두세요. 충돌이 반복되면 재시작을 계속하지 마세요.</p>
+<p><b>설치 전 백업 안내</b> (<a href="https://github.com/st1ng/nbtevo-carplay-advanced/issues/122" rel="noopener">#122</a>)</p>
+<p><b>설치기가 알아서 백업해 주는 것.</b> <code>carplay-advanced.exe</code>는 원본 시스템 파일(<code>start_screen.sh</code>, <code>mm-ipod</code>, <code>Connectivity</code>)을 헤드유닛의 <code>/var/opt/carplay-advanced-backups/originals/</code>와 PC 설치 폴더의 <code>BACKUP/</code>에 자동으로 저장합니다. 그래서 일반적인 원복은 E-Sys 없이도 <code>carplay-advanced.exe uninstall --restart-hmi</code> 한 줄로 깔끔하게 되돌릴 수 있습니다.</p>
+<p><b>자동 백업에 안 들어가는 것(FSC).</b> 설치기의 자동 백업에는 <b>FSC(기능 활성화 코드)</b>가 포함되지 않습니다. 드물게 설치·재시작 후 카플레이나 내비가 사라지거나 설정이 초기화되는 사례가 보고되어 있어서, E-Sys가 없는 일반 오너 기준으로는 아래처럼 대비해 두면 충분합니다.</p>
+<ul>
+<li><b>Feature Installer로 카플레이를 활성화한 차량</b> — 예전에 받은 활성화 코드(또는 복구 코드·구매 메일·PC에 받아 둔 백업 파일)를 설치 전에 미리 찾아 두세요.</li>
+<li><b>순정 카플레이 출고 차량</b> — BMW 서버에 정품 코드가 등록되어 있는 경우가 많습니다. <a href="https://github.com/st1ng/nbtevo-carplay-advanced/issues/122" rel="noopener">이슈 #122</a> 실제 사례에서도 iDrive의 <b>ConnectedDrive 서비스 업데이트</b>로 복구된 경우가 있습니다.</li>
+<li><b>공통 실전 수칙</b> — 충돌·오류가 나면 재시작을 반복하지 말고, 즉시 <code>carplay-advanced.exe uninstall --restart-hmi</code>를 실행하세요.</li>
+<li><b>E-Sys 보유 숙련자 참고(선택)</b> — 이미 E-Sys를 갖고 있는 숙련자라면 <b>Expert Mode &gt; FSC-Extended</b>에서 FSC를 직접 백업해 두면 가장 안전합니다. E-Sys가 없다면 필수로 준비할 필요는 없습니다.</li>
+</ul>
 </div>
 
 <h3>압축 해제</h3>
@@ -203,13 +210,13 @@
 <p>완료 요약에는 턴바이턴 안내와 HUD 전용 메뉴가 설치되었고 HMI 패치는 하지 않았다는 내용(<code>no HMI patch</code>), 플러그인 파일 17개가 설치되었다는 내용이 정리되어 있었습니다. <code>--hud</code> 설치 때 유지되는 것은 <b>이전 설치의 회전 안내·HUD 관련 설정</b>뿐이고, 새로 추가된 옵션은 꺼진 상태로 시작합니다. 화면의 “기존 설정 유지” 문구를 전체 설정이 그대로라는 뜻으로 오해하지 마세요.</p>
 
 <h3>자동 백업 확인</h3>
-<p>설치 프로그램은 파일을 바꾸기 전에 자동으로 백업을 만들고, 노트북의 설치 폴더 안 <code>BACKUP</code> 폴더에도 복사합니다. 이번에 만들어진 백업은 다음과 같습니다.</p>
+<p>설치 프로그램은 파일을 바꾸기 전에 원본 시스템 파일(<code>start_screen.sh</code>, <code>mm-ipod</code>, <code>Connectivity</code>)을 자동으로 백업합니다. 헤드유닛의 <code>/var/opt/carplay-advanced-backups/originals/</code>와 노트북 설치 폴더의 <code>BACKUP/</code>에 함께 저장되므로, 나중에 <code>carplay-advanced.exe uninstall --restart-hmi</code>로 일반적인 원복이 가능합니다. 이번에 만들어진 백업은 다음과 같습니다.</p>
 <ul>
 <li><code>BACKUP/20261226-170059-install-before</code> — 업로드 전 상태의 파일</li>
 <li><code>BACKUP/20261226-080104-2478149-install</code> — 설치 백업과 전체 설치 로그(<code>installer-output.log</code>)</li>
 <li><code>BACKUP/originals</code> — 처음 한 번 보관하는 원본 파일</li>
 </ul>
-<p>헤드유닛 안에도 <code>/var/opt/carplay-advanced-backups/</code> 아래에 백업이 저장됩니다. 폴더 이름의 날짜와 숫자는 설치할 때마다 달라집니다. 설치 폴더를 정리하더라도 <b><code>BACKUP</code> 폴더는 지우지 말고</b> 다른 저장 장치에 한 번 더 복사해 두는 것을 권합니다. 백업 파일이나 설치 로그를 다른 사람에게 공유할 때도 개인정보가 없는지 먼저 확인하세요.</p>
+<p>헤드유닛 안에도 <code>/var/opt/carplay-advanced-backups/</code> 아래에 백업이 저장됩니다. 폴더 이름의 날짜와 숫자는 설치할 때마다 달라집니다. 설치 폴더를 정리하더라도 <b><code>BACKUP</code> 폴더는 지우지 말고</b> 다른 저장 장치에 한 번 더 복사해 두는 것을 권합니다. 다만 이 자동 백업에는 FSC가 들어가지 않으니, 위쪽 <b>설치 전 백업 안내</b>의 대비 방법을 함께 보시면 됩니다. 백업 파일이나 설치 로그를 다른 사람에게 공유할 때도 개인정보가 없는지 먼저 확인하세요.</p>
 
 <h3>설치 후 적용 시점과 재시작</h3>
 <p>설치 완료 화면의 안내에 따르면 기능마다 적용되는 시점이 다릅니다.</p>
