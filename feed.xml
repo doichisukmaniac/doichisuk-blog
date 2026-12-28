@@ -7,13 +7,21 @@
     <language>ko</language>
     <lastBuildDate>Mon, 28 Dec 2026 13:00:00 +0900</lastBuildDate>
     <atom:link href="https://doichisukmaniac.com/feed.xml" rel="self" type="application/rss+xml"/>
+        <item>
+      <title>[모집] 미니 3세대 · BMW F바디 ID5 풀스크린 카플레이(--full) 무료 실차 테스트 (2027.01.09 포항)</title>
+      <link>https://doichisukmaniac.com/posts/event-id5-fullscreen-carplay-test.html</link>
+      <guid isPermaLink="true">https://doichisukmaniac.com/posts/event-id5-fullscreen-carplay-test.html</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
+      <category>헤드유닛 소프트웨어 수정</category>
+      <description>MINI 3세대·BMW F바디 NBT Evo ID5 대상. st1ng/nbtevo-carplay-advanced --full로 순정 반화면 카플레이를 풀스크린으로 확장하는 무료 실차 테스트. 총 2대(MINI ID5·BMW F바디 ID5). 2027.01.09(토) 오전 10시 이후 포항 현장 (직접 방문 필수).</description>
+    </item>
     <item>
       <title>독썩매니악 팔로워 2,000명 기념 무료 헤드유닛 소프트웨어 수정 이벤트 공지</title>
       <link>https://doichisukmaniac.com/posts/event-2000-free-headunit-install.html</link>
       <guid isPermaLink="true">https://doichisukmaniac.com/posts/event-2000-free-headunit-install.html</guid>
       <pubDate>Sun, 27 Dec 2026 15:00:00 +0900</pubDate>
       <category>헤드유닛 소프트웨어 수정</category>
-      <description>독썩매니악 인스타그램 팔로워 2,000명 기념. NBT(iDrive 4) 카플레이·안드로이드 오토 1대, NBT Evo(iDrive 5/6) 카플레이 HUD 연동 1대 — 총 2대 무료 헤드유닛 소프트웨어 수정 이벤트. 모집 ~2027.01.05, 시공 2027.01.09 포항 현장 (직접 방문 필수).</description>
+      <description>독썩매니악 인스타그램 팔로워 2,000명 기념. NBT(iDrive 4) 카플레이·안드로이드 오토 1대, NBT Evo(iDrive 5/6) 카플레이 HUD 연동 1대 — 총 2대 무료 헤드유닛 소프트웨어 수정 이벤트. 모집 ~2027.01.05, 시공 2027.01.09(토) 오후 2시 이후 포항 현장 (직접 방문 필수).</description>
     </item>
     <item>
       <title>[BMW F30 ID6] 윈도우 노트북으로 카플레이 HUD 설치하기 (최신본 v2.0.0-rc.1 · NBT Evo)</title>
