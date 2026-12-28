@@ -17,7 +17,7 @@
 
 .prose h2,
 .prose h3 {
-  scroll-margin-top: 1.75rem;
+  scroll-margin-top: 5.5rem;
 }
 
 .post-toc {
@@ -223,7 +223,7 @@ html {
 
   .prose h2,
   .prose h3 {
-    scroll-margin-top: 1.5rem;
+    scroll-margin-top: 5.5rem;
   }
 }
 
@@ -242,4 +242,11 @@ html {
   .post-toc {
     display: none !important;
   }
+}
+
+
+/* Keep reserved image box when lazy-loading (width/height attrs required) */
+.prose img[width][height] {
+  max-width: 100%;
+  height: auto;
 }

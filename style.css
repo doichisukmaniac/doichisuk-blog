@@ -180,8 +180,8 @@ main.wrap{flex:1;padding-bottom:72px}
 a{overflow-wrap:anywhere}
 .prose{overflow-wrap:break-word}
 .lede{font-size:18px;line-height:1.75;margin:0 0 1.4em}
-.prose h2{font-size:21px;line-height:1.4;margin:2.3em 0 .65em;scroll-margin-top:16px}
-.prose h3{font-size:17px;margin:1.8em 0 .5em;scroll-margin-top:16px}
+.prose h2{font-size:21px;line-height:1.4;margin:2.3em 0 .65em;scroll-margin-top:5.5rem}
+.prose h3{font-size:17px;margin:1.8em 0 .5em;scroll-margin-top:5.5rem}
 .prose ol{padding-left:1.4em;margin:0 0 1.1em}
 .prose li{margin:.3em 0}
 .prose .note{border-top:1px solid var(--line);padding-top:1.2em}
