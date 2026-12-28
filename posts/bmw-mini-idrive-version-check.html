@@ -36,6 +36,9 @@
 .prose .facts b{display:block;font-size:18px;margin-bottom:.2em}
 .prose .facts span{font-size:13px;color:var(--muted);line-height:1.45}
 @media (max-width:640px){.prose .facts{grid-template-columns:1fr}.prose .facts div{border-right:0;border-bottom:1px solid var(--line)}.prose .facts div:last-child{border-bottom:0}}
+.prose .update-log{border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:0 0 1.6em;font-size:15px;line-height:1.7}
+.prose .update-log b.log-title{display:block;margin-bottom:.3em}
+.prose .update-log ul{margin:.2em 0 0;padding-left:1.2em}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8018123746854979" crossorigin="anonymous"></script>
 </head>
@@ -63,6 +66,14 @@
   <div class="prose">
 <p class="lede">카플레이·안드로이드 오토나 HUD 연동 글을 보면, 가장 먼저 묻는 질문이 &ldquo;내 차는 어떤 iDrive인가요?&rdquo;입니다. 같은 F30이라도 NBT(ID4)와 NBT Evo(ID5/ID6)가 섞여 있고, 중고로 헤드유닛만 바꾼 차도 있어서 <b>차종·연식만으로는 단정할 수 없습니다.</b> 이 글에서는 차량 화면에서 바로 확인할 수 있는 방법과, 확인 후 어떤 가이드를 보면 되는지를 한곳에 모았습니다.</p>
 
+<div class="update-log" id="updates">
+<b class="log-title">수정 이력</b>
+<ul>
+<li><b>2026.12.28 업데이트</b> — NBT Evo ID4/ID5/ID6 구분 기준 및 <code>NBTEvo_</code> 버전 줄 확인 방법을 보강했습니다. <code>Road Map KOREA EVO</code>만 보이는 경우의 안내도 추가했습니다.</li>
+<li>2026.12.27 최초 작성</li>
+</ul>
+</div>
+
 <div class="facts">
   <div><b>지도 코드</b><span>NEXT · EVO · LIVE 등으로 세대 구분</span></div>
   <div><b>메인 메뉴 UI</b><span>리스트 · 정적 타일 · 라이브 타일</span></div>
@@ -72,7 +83,7 @@
 <nav class="toc" aria-label="목차"><b>목차</b>
 <ul>
 <li><a href="#nav-code">1. 내비게이션 지도 버전 코드로 확인</a></li>
-<li><a href="#ui">2. 메인 메뉴 UI로 구분 (ID5 vs ID6 · MINI)</a></li>
+<li><a href="#ui">2. NBT Evo 안에서 ID4 · ID5 · ID6 구분</a></li>
 <li><a href="#vin">3. VIN 조회와 레트로핏 주의</a></li>
 <li><a href="#guides">4. 확인 후 바로 가는 가이드</a></li>
 <li><a href="#summary">정리</a></li>
@@ -98,18 +109,26 @@
 </table></div>
 <p class="note" style="margin-top:0;border-top:0;padding-top:0">예: <code>NBT_O16255A</code>는 NBT(ID4) 2016년형, <code>NBTEvo_Y22292I</code>는 NBT Evo(ID6)입니다. 연식·트림보다 <b>이 화면의 코드</b>를 기준으로 보세요.</p>
 
-<h2 id="ui">2. 메인 메뉴 UI로 구분 (ID5 vs ID6 · MINI)</h2>
-<p>NBT Evo라도 ID5와 ID6를 가르고 싶을 때는 홈(메인) 메뉴 모습이 도움이 됩니다. 지도 코드가 <code>EVO</code>인 전제에서 보면 됩니다.</p>
+<h2 id="ui">2. NBT Evo 안에서 ID4 · ID5 · ID6 구분</h2>
+<p>버전 화면에 <b>Road Map KOREA EVO</b>만 보이고 <code>NBTEvo_</code> 줄이 안 보여도, 지도 이름에 <code>EVO</code>가 있으면 일단 <b>NBT Evo</b>로 확정해도 됩니다. 그다음이 중요합니다. NBT Evo 안에도 ID4·ID5·ID6가 섞여 있어서, 홈(메인) 메뉴 모습과 <code>NBTEvo_</code> 뒤 알파벳을 같이 봐야 합니다.</p>
+
+<h3>NBT Evo 안에서의 3가지 구분 (지도 코드가 <code>EVO</code>일 때)</h3>
 <div class="table-wrap"><table>
-<thead><tr><th>메인 메뉴 모습</th><th>구분</th><th>팁</th></tr></thead>
+<thead><tr><th>구분</th><th><code>NBTEvo_</code> 알파벳 · 대략 시기</th><th>홈 화면 · 카플레이 모습</th><th>가이드 선택 팁</th></tr></thead>
 <tbody>
-<tr><td>세로로 긴 <b>리스트형</b> 메뉴 (아이콘+글자 줄줄이)</td><td>CIC · 구형 NBT 쪽에 흔함</td><td>지도 코드(PREMIUM / NEXT)로 최종 확인</td></tr>
-<tr><td><b>정적 타일</b> — 타일이 고정 이미지·고정 레이아웃</td><td>주로 <b>iDrive 5 (ID5)</b></td><td>NBT Evo이면서 타일이 &ldquo;살아 움직이지&rdquo; 않으면 ID5 쪽</td></tr>
-<tr><td><b>라이브 타일</b> — 내 차량·미디어 등이 실시간으로 바뀜</td><td>주로 <b>iDrive 6 (ID6)</b></td><td>터치 지원 모델(국내에서 흔히 6.5)도 여기 포함되는 경우가 많음</td></tr>
-<tr><td>MINI 전용 레이아웃·폰트</td><td>MINI NBT / NBT Evo</td><td>브랜드 UI만 다르고, 세대 판별은 똑같이 지도 코드(<code>NEXT</code>/<code>EVO</code>)가 기준</td></tr>
+<tr><td><b>NBT Evo ID4</b></td><td><code>NBTEvo_E</code>~<code>G</code></td><td>홈 화면이 <b>세로 리스트형</b></td><td>지도 코드가 <code>EVO</code>라도 ID4입니다. 일반 NBT(<code>NEXT</code>)용 가이드와 ID5/ID6용 가이드 <b>모두 해당하지 않습니다</b>.</td></tr>
+<tr><td><b>NBT Evo ID5</b></td><td><code>NBTEvo_H</code>~<code>M</code> · 대략 2016.07~2017 상반기</td><td>홈 화면이 고정 이미지 형태의 <b>정적 타일</b>. 순정 카플레이는 <b>반화면(사이드 패널)</b></td><td>타일이 &ldquo;살아 움직이지&rdquo; 않으면 ID5 쪽으로 보면 됩니다.</td></tr>
+<tr><td><b>NBT Evo ID6</b></td><td><code>NBTEvo_N</code> 이상 · 2017 하반기 이후</td><td>홈 화면 타일에 지도·미디어·내 차량 상태가 실시간으로 표시되는 <b>라이브 타일</b></td><td>터치 지원 모델(국내에서 흔히 6.5)도 여기 포함되는 경우가 많습니다. 간혹 ID5 차량에 ID6 라이트 UI만 적용된 경우도 있으니, <b>홈 화면 + <code>NBTEvo_</code> 알파벳</b>을 함께 확인하세요.</td></tr>
 </tbody>
 </table></div>
-<p>UI만으로 ID5·ID6를 100% 가르기 어려운 빌드도 있으니, 애매하면 지도 버전의 <code>NBTEvo_</code> 문자열과 아래 VIN·실차 확인을 같이 보세요.</p>
+
+<h3>버전 화면에서 <code>NBTEvo_</code> 줄이 안 보일 때</h3>
+<ul>
+<li>버전 정보 화면을 <b>아래로 스크롤</b>하면, 맨 마지막 줄에 <code>NBTEvo_…</code> 형태가 나오는 경우가 많습니다.</li>
+<li>그래도 <code>NBTEvo_</code>가 안 보이고 <b>Road Map KOREA EVO</b>만 보여도 NBT Evo는 확정입니다. 이때는 위 표의 홈 화면 형태(<b>세로 리스트 vs 정적 타일 vs 라이브 타일</b>)로 ID4/ID5/ID6를 구분하면 됩니다.</li>
+</ul>
+
+<p class="note">MINI는 레이아웃·폰트만 다를 뿐, 세대 판별은 똑같이 지도 코드(<code>NEXT</code>/<code>EVO</code>)와 홈 화면·<code>NBTEvo_</code> 알파벳이 기준입니다. UI만으로 애매하면 아래 VIN·실차 확인을 같이 보세요.</p>
 
 <h2 id="vin">3. VIN 조회와 레트로핏 주의</h2>
 <p>출고 사양을 미리 보고 싶다면 VIN으로 옵션·헤드유닛 정보를 조회할 수 있습니다.</p>
@@ -134,7 +153,7 @@
 <h2 id="summary">정리</h2>
 <ol>
 <li>차에서 <b>내비게이션 시스템 버전</b>을 열고 지도 코드(<code>NEXT</code>/<code>EVO</code>/<code>LIVE</code> 등)를 본다.</li>
-<li>NBT Evo라면 메인 메뉴가 <b>정적 타일(ID5)</b>인지 <b>라이브 타일(ID6)</b>인지 보조로 본다.</li>
+<li>NBT Evo(<code>EVO</code>)라면 홈 화면이 <b>세로 리스트(ID4)</b>·<b>정적 타일(ID5)</b>·<b>라이브 타일(ID6)</b>인지, 가능하면 <code>NBTEvo_</code> 알파벳까지 본다.</li>
 <li>VIN 조회는 참고용. 레트로핏 차는 <b>실차 화면</b>이 최종이다.</li>
 <li>확인 결과에 맞춰 NBT 카플레이 글 또는 ID6 HUD 연동 글·FAQ로 이동한다.</li>
 </ol>
