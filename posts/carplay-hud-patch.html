@@ -84,6 +84,7 @@
 <div class="update-log" id="updates">
 <b class="log-title">수정 이력</b>
 <ul>
+<li><b>2026.12.28 업데이트</b> — <code>169.254.199.99 does not answer on port 22 (SSH)</code> 오류 항목에 순정 출고 시 SSH 잠금(Feature Installer 등으로 사전에 개방되지 않으면 응답하지 않음)과, 맥에서 Wi-Fi를 끄고 ENET으로 시도하라는 안내를 보강했습니다.</li>
 <li><b>2026.12.27 업데이트</b> — 공식 README(<a href="https://github.com/st1ng/nbtevo-carplay-advanced" rel="noopener">st1ng/nbtevo-carplay-advanced</a>) 기준 지원 가능 차종·모드별 조건 표를 추가했습니다.</li>
 <li><b>2026.12.25 업데이트</b> — 준비물에 윈도우 노트북을 추가하고, 윈도우 노트북으로 설치하는 방법(2.0.0-rc.1의 <code>carplay-advanced.exe</code>, Git Bash, WSL2)과 주의사항을 정리했습니다.</li>
 <li><b>2026.12.23 업데이트</b> — 깃허브·터미널 경험이 없는 초보자도 그대로 따라 할 수 있도록 파일 다운로드, 터미널 실행, 네트워크·SSH 접속 단계별 설명을 보강했습니다. 헤드유닛 SSH 비밀번호를 확인할 위치(<code>carplay-advanced.sh</code> 33번째 줄 <code>SSH_PASSWORD</code>) 안내도 추가했습니다. (처음이라면 <a href="#beginner">초보자를 위한 준비</a>부터 보세요.)</li>
@@ -411,7 +412,7 @@ sh carplay-advanced.sh install --hud</code></pre>
 <ul>
 <li><b><code>sh: carplay-advanced.sh: No such file or directory</code></b> — 터미널이 설치 스크립트 폴더에 있지 않을 때 나옵니다. 위의 C 단계처럼 <code>cd </code>를 입력하고 폴더를 끌어다 놓은 뒤, <code>ls</code>로 <code>carplay-advanced.sh</code>가 보이는지 확인하고 다시 실행합니다.</li>
 <li><b><code>Missing, empty or linked .../plugin/파일명</code></b> — <code>plugin</code> 폴더가 스크립트 옆에 없을 때 나옵니다. ZIP 압축을 풀지 않고 실행했거나, <code>carplay-advanced.sh</code>만 다른 곳으로 옮긴 경우입니다. 압축을 푼 폴더 안에서 다시 실행합니다.</li>
-<li><b><code>169.254.199.99 does not answer on port 22 (SSH)</code></b> — 차가 응답하지 않는 상태입니다. 이그니션이 켜져 있는지, ENET 케이블과 허브가 제대로 꽂혀 있는지 확인하고, 전원을 켠 뒤 1분쯤 기다렸다가 다시 해 봅니다. 맥 네트워크에 <code>169.254.x.x</code> 주소가 잡혔는지도 확인합니다.</li>
+<li><b><code>169.254.199.99 does not answer on port 22 (SSH)</code></b> — 차가 응답하지 않는 상태입니다. 이그니션이 켜져 있는지, ENET 케이블과 허브가 제대로 꽂혀 있는지 확인하고, 전원을 켠 뒤 1분쯤 기다렸다가 다시 해 봅니다. 맥 네트워크에 <code>169.254.x.x</code> 주소가 잡혔는지도 확인합니다. <b>순정 출고 상태에서는 SSH(22번 포트)가 닫혀 있어</b>, 예전에 Feature Installer 등으로 사제 카플레이를 켜 두거나 SSH를 열어 두지 않았다면 ping은 돼도 SSH는 응답하지 않습니다. 순정 카플레이가 원래 있는 차량도 SSH는 잠겨 있는 경우가 많습니다. 맥에서는 Wi-Fi가 켜져 있으면 ENET 대신 Wi-Fi로 요청이 빠질 수 있으니, <b>Wi-Fi를 끄고</b> ENET만 연결한 뒤 다시 시도해 보세요.</li>
 <li><b><code>no matching host key type found</code></b> — 옵션 없이 <code>ssh root@...</code>로 접속했을 때 나옵니다. <code>-o HostKeyAlgorithms=+ssh-rsa</code>를 붙인 명령을 씁니다. 설치 스크립트는 이 옵션을 알아서 붙여 줍니다.</li>
 <li><b><code>yes</code>를 입력했는데 계속 다시 물어봄</b> — 한글 입력 상태이거나 <code>y</code>만 입력한 경우입니다. 영문으로 바꾸고 <code>yes</code>를 모두 입력합니다.</li>
 <li><b>비밀번호가 틀린다고 나옴 (<code>Permission denied</code>)</b> — 화면에는 입력한 글자가 보이지 않아서 잘못 입력하기 쉽습니다. 천천히 다시 입력해 봅니다. 입력 도중 한글 상태였는지도 확인합니다. 비밀번호가 기억나지 않으면 <a href="#ssh-password">헤드유닛 접속 비밀번호는 어디서 확인하나요?</a>를 참고하세요.</li>
