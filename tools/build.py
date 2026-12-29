@@ -9,6 +9,8 @@ THEME_JS = "try{var q=new URLSearchParams(location.search.slice(1)).get('theme')
 BTN = '<button class="theme" type="button" aria-label="밝게/어둡게 전환" onclick="var d=document.documentElement;var n=d.dataset.theme===\'dark\'?\'light\':\'dark\';d.dataset.theme=n;try{localStorage.setItem(\'theme\',n)}catch(e){}"><svg class="light-only" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="dark-only" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>'
 
 # public posts (newest first). slug, title, date, category, reel, description
+# Known category labels (posts.html filter pills order; new cats go last):
+#   헤드유닛 소프트웨어 수정 · 유지비 기록 · 경정비 · 셀프 정비 · 소개 · 이벤트·테스트 차량 모집
 POSTS = []  # 글은 사용자 검토 후에 추가
 DRAFTS = []
 RELATED = {  # slug -> (label, href relative to site root)
