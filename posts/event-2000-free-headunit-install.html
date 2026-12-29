@@ -118,6 +118,7 @@
 <div class="update-log" id="updates">
 <b class="log-title">수정 이력</b>
 <ul>
+<li><b>2026.12.29 업데이트 (카드 뉴스 v3 동기화)</b> — 칸 A 우선을 <b>5시리즈·5GT(F10·F11·F07)</b>로 맞춤. 참여 방법·선정·면책 문구를 캡션과 정렬. 사진 자가 확인에 설정→소프트웨어 업데이트(MN/TN) ❌ 안내를 추가.</li>
 <li><b>2026.12.29 업데이트</b> — 이벤트를 <b>무료 시공 2대 + 실차 테스트 1대</b>로 재구성. 지원 가능 차종(칸 A·B·C)과 사진 자가 확인 섹션을 상세화. 시공 일정 문구를 <b>오전 10시부터 순차 진행, 개별 시간은 DM 안내</b>로 통일.</li>
 <li>2026.12.27 초안 — 팔로워 2,000명 기념 무료 시공 이벤트 공지</li>
 </ul>
@@ -166,8 +167,8 @@
 <thead><tr><th>자리</th><th>유형</th><th>내용</th></tr></thead>
 <tbody>
 <tr><td><b>A</b> (1대)</td><td>무료 시공</td><td><b>BMW NBT (iDrive 4)</b> · 지도명 <code>NEXT</code> · 비머코드 없이(SRM) 카플레이·안드로이드 오토</td></tr>
-<tr><td><b>B</b> (1대)</td><td>무료 시공</td><td><b>MINI iDrive 5 우선</b> / iDrive 6 · 순정 카플레이 확장(풀스크린·HUD 또는 계기판 연동)</td></tr>
-<tr><td><b>C</b> (1대)</td><td>실차 테스트</td><td><b>BMW F바디 iDrive 5</b> · 풀스크린 카플레이 + HUD</td></tr>
+<tr><td><b>B</b> (1대)</td><td>무료 시공</td><td><b>MINI iDrive 5 우선</b> / iDrive 6 · ID5는 카플레이 풀화면+HUD, ID6는 계기판/HUD 길안내 연동(제한적 검증)</td></tr>
+<tr><td><b>C</b> (1대)</td><td>실차 테스트</td><td><b>BMW F바디 iDrive 5</b> · 풀화면 카플레이 + HUD · <a href="event-id5-fullscreen-carplay-test.html">상세 안내</a></td></tr>
 </tbody>
 </table></div>
 
@@ -179,14 +180,14 @@
 <div class="slot-card" id="slot-a">
 <span class="slot-kicker">칸 A · 무료 시공 1대</span>
 <h3>BMW iDrive 4 (NBT, 지도명 NEXT) — 비머코드 없이(SRM) 무료 시공</h3>
-<p class="slot-lead"><a href="https://github.com/valinet/nbt-aacp" target="_blank" rel="noopener">valinet/nbt-aacp</a>의 <b>SRM</b>으로 USB 설치합니다. 비머코드 앱·OBD 어댑터를 새로 사지 않아도 됩니다. (<a href="bmw-nbt-id4-nbt-aacp.html">NBT 설치 가이드</a>)</p>
-<p><b>우선 차종:</b> <b>5시리즈 세단 F10 · 투어링 F11</b>, <b>2013년~2017년 초</b> 출고분. 이번 무료 시공은 <b>F10·F11을 우선</b>합니다.</p>
-<p><b>그 외 가능 차종(차선):</b></p>
+<p class="slot-lead"><a href="https://github.com/valinet/nbt-aacp" target="_blank" rel="noopener">valinet/nbt-aacp</a>의 <b>SRM</b>으로 USB 설치합니다. <b>비머코드 앱·OBD 어댑터 구매 없이 USB 설치(SRM 방식)</b>입니다. (<a href="bmw-nbt-id4-nbt-aacp.html">NBT 설치 가이드</a>)</p>
+<p><b>우선 차종:</b> <b>5시리즈·5GT (F10 · F11 · F07) 우선</b>, <b>2013~2017년 초</b> 출고분.</p>
+<p><b>그다음 가능 차종:</b></p>
 <ul>
-<li>5GT <b>F07</b></li>
 <li>3·4시리즈 <b>F30 · F31 · F34 · F32 · F33 · F36</b> 중 <b>2013~2015년</b></li>
-<li>1·2시리즈, X3·X4·X5·X6, 7시리즈 중 <b>지도명이 NEXT</b>로 뜨는 차</li>
+<li>1·2시리즈, X3·X4·X5·X6, 7시리즈 중 <b>지도명이 NEXT</b>로 뜨는 차만</li>
 </ul>
+<p class="note">자세한 대상 차종·사례는 이 칸과 아래 사진 자가 확인을 기준으로 보시면 됩니다.</p>
 <p><b>SRM 공개 성공 사례</b> (GitHub 보고):</p>
 <ul>
 <li><b>F10</b> — <a href="https://github.com/valinet/nbt-aacp/issues/249#issuecomment-8086100067" target="_blank" rel="noopener">이슈 #249</a> · <a href="https://github.com/valinet/nbt-aacp/discussions/303" target="_blank" rel="noopener">디스커션 #303</a></li>
@@ -205,18 +206,18 @@
 <span class="slot-kicker">칸 B · 무료 시공 1대</span>
 <h3>MINI iDrive 5 우선 / iDrive 6 — 무료 시공</h3>
 <p class="slot-lead"><a href="https://github.com/st1ng/nbtevo-carplay-advanced" target="_blank" rel="noopener">st1ng/nbtevo-carplay-advanced</a> 기반. <b>MINI iDrive 5</b>를 우선하며, iDrive 6는 검증이 제한적입니다.</p>
-<p><b>iDrive 5 (우선)</b></p>
+<p><b>iDrive 5 (우선)</b> — <b>카플레이 풀화면 + HUD</b></p>
 <ul>
 <li><b>클럽맨(F54)</b> 2017~2021년 상반기</li>
 <li><b>5도어(F55)</b> 2018년 6월~2021년 상반기</li>
-<li><b>8.8인치 순정 내비</b> 장착차만. 2021년 전에는 상위 트림·S·JCW에만 들어간 경우가 많습니다. 6.5인치·내비 없는 기본형은 제외입니다.</li>
+<li><b>8.8인치 순정 내비</b> 장착차만(상위 트림·S·JCW). 6.5인치·내비 없는 기본형은 제외입니다.</li>
 </ul>
 <p><b>GitHub 실차 사례</b></p>
 <ul>
 <li><b>F54</b> — ID5 1703 Build 139, 풀스크린 + HUD · <a href="https://github.com/st1ng/nbtevo-carplay-advanced/blob/main/README.md#supported-software" target="_blank" rel="noopener">README</a></li>
 <li><b>F55</b> — 풀스크린 + HUD · <a href="https://github.com/st1ng/nbtevo-carplay-advanced/issues/71" target="_blank" rel="noopener">이슈 #71</a></li>
 </ul>
-<p><b>iDrive 6</b> — 2021년 하반기 이후 차량. <b>3도어 F56</b> 디지털 계기판 길안내 사례 <a href="https://github.com/st1ng/nbtevo-carplay-advanced/issues/41" target="_blank" rel="noopener">1건</a>뿐이라 <span class="slot-tag">제한적 검증</span>으로 표시합니다. MINI iDrive 6 <b>윈드실드 HUD</b> 성공 사례는 없습니다.</p>
+<p><b>iDrive 6</b> — <b>계기판/HUD 길안내 연동</b>. 2021년 하반기 이후 차량. <b>3도어 F56</b> 디지털 계기판 길안내 사례 <a href="https://github.com/st1ng/nbtevo-carplay-advanced/issues/41" target="_blank" rel="noopener">1건</a>뿐이라 <span class="slot-tag">제한적 검증</span>으로 표시합니다. MINI iDrive 6 <b>윈드실드 HUD</b> 성공 사례는 없습니다.</p>
 <p><b>제외:</b> 6.5인치·내비 없는 기본형, <b>F57</b>, <b>F60</b> (공개 실차 사례 없음).</p>
 </div>
 
@@ -236,7 +237,7 @@
 <li><b>2016 F32 428i</b> — HUD만 · <a href="https://github.com/st1ng/nbtevo-carplay-advanced/issues/93" target="_blank" rel="noopener">이슈 #93</a></li>
 </ul>
 <p><code>ID5_1607</code> / <code>1703</code> / <code>1803</code>은 차량 연식이 아니라 <b>헤드유닛 소프트웨어 릴리스 연월</b>입니다. 출고 연식과 다를 수 있고, 이후 업데이트로 바뀔 수 있습니다.</p>
-<p class="note">빌드가 미지원이면 현장에서 <b>HUD만 적용하거나 중단</b>할 수 있습니다.</p>
+<p class="note"><b>차량 소프트웨어 빌드가 지원되지 않으면 현장에서 HUD 연동만 적용하거나 중단될 수 있어요.</b> 더 자세한 목적·자가 확인은 <a href="event-id5-fullscreen-carplay-test.html">칸 C 상세 페이지</a>를 보세요.</p>
 </div>
 
 </div>
@@ -250,6 +251,7 @@
 <li><b>NBT Evo(ID5/ID6) · EntryNav2:</b> <b>내비게이션 → 설정 → 위치 및 버전 → 버전 정보</b> (모델에 따라 <b>옵션 → 내비게이션 시스템 버전</b>으로도 표시)</li>
 </ul>
 <p>버전 정보 화면을 <b>아래로 스크롤</b>하면 맨 아래에 <code>NBT_</code> 또는 <code>NBTEvo_</code> 줄이 보이는 경우가 많습니다.</p>
+<p class="callout bad-example" style="border-left:3px solid #c0392b;padding-left:16px;margin:1em 0"><b>❌ 설정 → 소프트웨어 업데이트 화면으로는 세대를 가릴 수 없습니다.</b> 미디어 <code>MN-…</code>·전화기 <code>TN-…</code> 숫자는 업데이트 버전이라 NBT와 NBT Evo를 구분하지 못합니다. 라이브 ❌ 예시와 설명은 <a href="bmw-mini-idrive-version-check.html#not-version-screen">iDrive 버전 확인 가이드</a>에 있습니다. 그 화면에 보이는 <b>차량 ID</b>는 VIN 일부이니 공유할 때 가려 주세요.</p>
 
 <h3 id="photo-map">② 지도명으로 판별</h3>
 <div class="table-wrap"><table>
@@ -285,7 +287,7 @@
 <li>CIC / EVO / EntryNav가 아니다</li>
 <li>순정 헤드유닛이다 (사제 모듈 아님)</li>
 <li>2013년 이후 소프트웨어에 가깝다 (2012년 음악 이슈 인지)</li>
-<li>F10·F11이면 우선 대상에 가깝다</li>
+<li>F10·F11·F07이면 우선 대상에 가깝다</li>
 </ul>
 <p><b>칸 B</b></p>
 <ul class="check-list">
@@ -315,7 +317,13 @@
 </ul>
 
 <h2 id="apply">6. 신청하기</h2>
-<p>참여 전 <a href="https://www.instagram.com/doichisuk_maniac/" rel="noopener">@doichisuk_maniac</a>를 팔로우하고, 이벤트 게시물에 댓글을 남긴 뒤 아래 구글 폼으로 신청해 주세요. 모집 마감은 <b>2027.01.05(화) 23:59</b>입니다.</p>
+<p><b>참여 방법</b></p>
+<ol>
+<li><a href="https://www.instagram.com/doichisuk_maniac/" rel="noopener"><b>@doichisuk_maniac</b></a> 팔로우</li>
+<li>인스타그램 이벤트 게시물에 댓글 남기기 (예: 참여완료 / F10 520d)</li>
+<li>이 공지 글의 신청 폼(<a href="#GOOGLE_FORM_URL">#GOOGLE_FORM_URL</a>) 제출 — 신청 시 <b>iDrive 버전·지도 정보 사진 필수</b></li>
+</ol>
+<p>모집 마감은 <b>2027.01.05(화) 23:59</b>입니다. 선정은 차량 조건 충족자 중 <b>사연 종합</b>이며, <b>포항 인근·일정 조율이 수월한 분</b>을 우선합니다.</p>
 
 <!-- TODO: Replace with actual Google Form URL -->
 <div class="cta-wrap" id="apply-bottom">
@@ -329,7 +337,7 @@
 <div class="post-tags" aria-label="태그"><span class="tag">#이벤트</span><span class="tag">#독썩매니악</span><span class="tag">#NBT</span><span class="tag">#MINI</span><span class="tag">#ID5</span><span class="tag">#풀스크린카플레이</span><span class="tag">#HUD</span><span class="tag">#헤드유닛소프트웨어수정</span></div>
 <nav class="post-nav" aria-label="이전 글 · 다음 글">
   <a class="post-nav-link prev" href="bmw-mini-idrive-version-check.html" rel="prev"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">BMW · MINI 내 차 iDrive 버전 확인하는 방법 (CIC · NBT · NBT Evo ID5/ID6 · ID7 한눈에 구분)</span></a>
-  <a class="post-nav-link next" href="event-id5-fullscreen-carplay-test.html" rel="next"><span class="post-nav-label">다음 글 →</span><span class="post-nav-title">[모집] 미니 3세대 · BMW F바디 ID5 풀스크린 카플레이(--full) 무료 실차 테스트 (2027.01.09 포항)</span></a>
+  <a class="post-nav-link next" href="event-id5-fullscreen-carplay-test.html" rel="next"><span class="post-nav-label">다음 글 →</span><span class="post-nav-title">[칸 C 상세] BMW F바디 iDrive 5 풀스크린 카플레이 + HUD 실차 테스트 (2027.01.09 포항)</span></a>
 </nav>
 <section id="comments" data-slug="event-2000-free-headunit-install" data-api="https://doichisuk-blog-comments.doichisukmaniac.workers.dev"></section>
 <script src="../toc.js" defer></script>

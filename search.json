@@ -1,11 +1,11 @@
 [
   {
-    "title": "[모집] 미니 3세대 · BMW F바디 ID5 풀스크린 카플레이(--full) 무료 실차 테스트 (2027.01.09 포항)",
+    "title": "[칸 C 상세] BMW F바디 iDrive 5 풀스크린 카플레이 + HUD 실차 테스트 (2027.01.09 포항)",
     "url": "posts/event-id5-fullscreen-carplay-test.html",
     "date": "2026-12-28",
     "category": "헤드유닛 소프트웨어 수정",
-    "excerpt": "MINI 3세대·BMW F바디 NBT Evo ID5 대상. st1ng/nbtevo-carplay-advanced --full로 순정 반화면 카플레이를 풀스크린으로 확장하는 무료 실차 테스트. 총 2대(MINI ID5·BMW F바디 ID5). 2027.01.09(토) 오전 10시 이후 포항 현장 (직접 방문 필수).",
-    "content": "st1ng/nbtevo-carplay-advanced의 --full 모드로 NBT Evo ID5 순정 반화면 Apple CarPlay를 풀스크린으로 확장하는 무료(비상업적) 실차 테스트. 총 2대 — MINI 3세대 ID5(F54·F55·F56·F60 2017~2018) 1대, BMW F바디 ID5(F30·F32·F36·F20 2016.07~2017) 1대. 테스트 자격 자가 확인: 홈 화면 정적 타일(ID5)·내비 버전 EVO+NBTEvo_H~M·순정 반화면 CarPlay·SSH 개방. 필수 조건은 반화면 순정 Apple CarPlay + SSH 개방(또는 가능). 선정은 포항 인근·일정 조율 수월한 분 우선. 지원은 인스타 @doichisuk_maniac DM으로 차종·연식·HUD 유무, 홈·버전 사진, 거주 지역. 면책 동의 필수, 원복 최대한 지원하나 100% 보장 없음. 촬영본은 얼굴·번호판·VIN 모자이크 후 릴스·쇼츠·블로그 게시."
+    "excerpt": "2,000 팔로워 이벤트 칸 C 상세. BMW F바디 NBT Evo ID5 1대 — --full로 순정 반화면 카플레이를 풀스크린+HUD로 확장하는 실차 테스트. F30·F31·F34 우선. 신청은 통합 공지 폼만. 2027.01.09(토) 오전 10시부터 순차 · 포항(차주가 포항으로 방문).",
+    "content": "칸 C BMW F바디 ID5 풀스크린+HUD 실차 테스트 1대. MINI는 칸 B. F30·F31·F34 우선, F32·F33·F36, 2016.07~2017, 순정 HUD 우대, 한국 순정 F10 제외. 자가 확인 4단계. 통합 이벤트 신청 폼(#GOOGLE_FORM_URL)만 사용."
   },
   {
     "title": "독썩매니악 팔로워 2,000명 기념 — 무료 시공 2대 + 실차 테스트 1대 (2027.01.09 포항)",
@@ -13,7 +13,7 @@
     "date": "2026-12-27",
     "category": "헤드유닛 소프트웨어 수정",
     "excerpt": "독썩매니악 인스타 2,000 팔로워 감사 이벤트. 무료 시공 2대(BMW NBT iDrive 4 · MINI iDrive 5/6) + BMW F바디 iDrive 5 풀스크린 카플레이·HUD 실차 테스트 1대. 모집 ~2027.01.05, 시공 2027.01.09(토) 오전 10시부터 순차 진행 · 포항(차주가 포항으로 방문).",
-    "content": "무료 시공 2대 + 실차 테스트 1대. 칸 A BMW NBT iDrive 4(NEXT) SRM 비머코드 없이 F10·F11 우선. 칸 B MINI iDrive 5 우선 F54·F55 8.8인치, ID6 제한적 검증. 칸 C BMW F바디 ID5 풀스크린+HUD F30 우선, 한국 순정 F10 ID5 제외. 사진으로 자가 확인, 신청 시 버전·지도 사진 필수. 2027.01.09(토) 오전 10시부터 순차 진행, 개별 시간은 DM 안내. 차주가 포항으로 방문."
+    "content": "무료 시공 2대 + 실차 테스트 1대. 칸 A BMW NBT iDrive 4(NEXT) SRM — 5시리즈·5GT(F10·F11·F07) 우선. 칸 B MINI iDrive 5 우선(풀화면+HUD)/ID6 계기판·HUD(제한적 검증). 칸 C BMW F바디 ID5 풀스크린+HUD F30 우선. 사진 자가 확인·MN/TN ❌ 안내. 2027.01.09 오전 10시부터 순차, 차주가 포항으로 방문."
   },
   {
     "title": "[BMW F30 ID6] 윈도우 노트북으로 카플레이 HUD 설치하기 (최신본 v2.0.0-rc.1 · NBT Evo)",
