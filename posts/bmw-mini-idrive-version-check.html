@@ -39,6 +39,10 @@
 .prose .update-log{border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:0 0 1.6em;font-size:15px;line-height:1.7}
 .prose .update-log b.log-title{display:block;margin-bottom:.3em}
 .prose .update-log ul{margin:.2em 0 0;padding-left:1.2em}
+.prose .callout.bad-example{border-left-color:#c0392b;color:var(--fg);margin:1.4em 0 1.8em}
+.prose .callout.bad-example > b{display:block;margin:0 0 .55em;font-size:1.02em}
+.prose .callout.bad-example figure{margin:.7em 0 1em}
+.prose .callout.bad-example figcaption{font-size:13.5px;color:var(--muted);margin-top:.45em;line-height:1.5}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8018123746854979" crossorigin="anonymous"></script>
 </head>
@@ -69,6 +73,7 @@
 <div class="update-log" id="updates">
 <b class="log-title">수정 이력</b>
 <ul>
+<li><b>2026.12.29 업데이트</b> — 설정 → 소프트웨어 업데이트 정보 화면으로는 세대를 가릴 수 없다는 ❌ 예시(차량 ID·미디어 MN·전화기 TN)를 추가했습니다.</li>
 <li><b>2026.12.28 업데이트</b> — NBT Evo ID4/ID5/ID6 구분 기준 및 <code>NBTEvo_</code> 버전 줄 확인 방법을 보강했습니다. <code>Road Map KOREA EVO</code>만 보이는 경우의 안내도 추가했습니다.</li>
 <li>2026.12.27 최초 작성</li>
 </ul>
@@ -96,6 +101,17 @@
 <li><b>NBT Evo(ID5/ID6) · EntryNav2:</b> <b>내비게이션 → 설정 → 위치 및 버전 → 버전 정보</b> (모델에 따라 <b>옵션 → 내비게이션 시스템 버전</b>으로도 표시됩니다)</li>
 </ul>
 <p>여기서 지도 이름과 마지막 줄의 헤드유닛 코드를 보면 세대가 바로 나뉩니다.</p>
+
+<div class="callout bad-example" id="not-version-screen">
+<b>❌ 이 화면으로는 세대 확인이 어려워요</b>
+<figure>
+<img src="images/idrive-media-update-screen-not-version.jpg" alt="설정 → 소프트웨어 업데이트 정보 화면. 차량 ID(가림), 미디어 MN-003.013.001, 전화기 TN-003.013.001, www.bmw.com/update가 표시됨." width="1200" height="609" loading="lazy">
+<figcaption>설정 → 소프트웨어 업데이트 쪽 정보 화면 예시. 차량 ID는 가렸습니다.</figcaption>
+</figure>
+<p>이 화면(<b>설정 → 소프트웨어 업데이트</b> 쪽 정보)에는 <b>차량 ID</b>, <b>미디어 MN-…</b>, <b>전화기 TN-…</b>, <b>www.bmw.com/update</b>가 나옵니다. 여기 보이는 MN·TN 숫자는 미디어·전화기(블루투스) 기능의 <b>업데이트 버전</b>이라, NBT(iDrive 4)와 NBT Evo(iDrive 5/6)를 구분할 수 없습니다.</p>
+<p>대신 위에서 안내한 <b>내비게이션 → 옵션(OPTION) → 내비게이션 시스템 버전</b>(NBT Evo는 <b>내비게이션 → 설정 → 위치 및 버전 → 버전 정보</b>) 화면을 맨 아래 줄(<code>NBT_</code> / <code>NBTEvo_</code>)까지 내려 찍어 주세요.</p>
+<p>차량 ID는 차대번호(VIN) 일부이니 사진을 공유할 때 가려 주세요.</p>
+</div>
 <div class="table-wrap"><table>
 <thead><tr><th>지도·버전에서 보이는 단서</th><th>헤드유닛</th><th>흔히 부르는 이름</th></tr></thead>
 <tbody>
