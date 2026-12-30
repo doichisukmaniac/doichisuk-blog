@@ -20,8 +20,8 @@
     "url": "posts/f30-carplay-hud-windows-install.html",
     "date": "2026-12-28",
     "category": "헤드유닛 소프트웨어 수정",
-    "excerpt": "2018 BMW F30 320d(NBT Evo iDrive 6)에 윈도우 노트북으로 nbtevo-carplay-advanced v2.0.0-rc.1을 --hud 모드로 설치한 헤드유닛 소프트웨어 수정 기록. 압축 해제, 명령 프롬프트, ENET 연결 확인, 사전 검증, 설치와 재시작까지 스크린샷으로 정리.",
-    "content": "최신본 v2.0.0-rc.1 윈도우 노트북 설치 가이드. 2018 BMW F30 320d NBT Evo iDrive 6에 윈도우 노트북으로 nbtevo-carplay-advanced v2.0.0-rc.1을 --hud 모드로 설치한 기록. 압축 해제, 명령 프롬프트, ENET 연결 확인, 사전 검증, 설치와 재시작, hud_box 삭제."
+    "excerpt": "2018 BMW F30 320d(NBT Evo iDrive 6)에 윈도우 노트북으로 nbtevo-carplay-advanced v2.0.0-rc.1을 --hud 모드로 설치한 헤드유닛 소프트웨어 수정 기록. 팔로워 성공 사례(F30 320i · ID5_1703 Build 139 풀스크린+HUD), SSH 22번·--full --yes 오류 해결 포함.",
+    "content": "최신본 v2.0.0-rc.1 윈도우 노트북 설치 가이드. 2018 BMW F30 320d NBT Evo iDrive 6에 윈도우 노트북으로 nbtevo-carplay-advanced v2.0.0-rc.1을 --hud 모드로 설치한 기록. 압축 해제, 명령 프롬프트, ENET 연결 확인, 사전 검증, 설치와 재시작, hud_box 삭제. 팔로워 성공 사례와 SSH 잠금·HMI 해시/--yes 해결."
   },
   {
     "title": "BMW · MINI 내 차 iDrive 버전 확인하는 방법 (CIC · NBT · NBT Evo ID5/ID6 · ID7 한눈에 구분)",
