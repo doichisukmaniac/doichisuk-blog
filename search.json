@@ -1,5 +1,13 @@
 [
   {
+    "title": "내 차 iDrive 버전 진단",
+    "url": "tools/idrive-finder.html",
+    "date": "2027-01-02",
+    "category": "헤드유닛 소프트웨어 수정",
+    "excerpt": "질문에 답하면 BMW·MINI 내 차 iDrive 세대(CIC · NBT · NBT Evo ID4/ID5/ID6 · ID7)를 추정합니다. 지도 코드·홈 화면 기준. 확정은 내비게이션 버전 화면으로.",
+    "content": "아키네이터 스타일 진단. 브랜드·차대·지도 이름(NEXT/EVO/LIVE 등)·홈 메뉴(리스트·정적 타일·라이브 타일)·출고 시기·순정 카플레이로 세대를 가립니다. NBT는 nbt-aacp 가이드, ID5/ID6는 HUD 가이드로 연결. 2,000 이벤트 칸 A/B/C 안내(마감 후 자동 숨김)."
+  },
+  {
     "title": "[칸 C 상세] BMW F바디 iDrive 5 풀스크린 카플레이 + HUD 실차 테스트 (2027.01.09 포항)",
     "url": "posts/event-id5-fullscreen-carplay-test.html",
     "date": "2026-12-28",
