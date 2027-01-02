@@ -340,3 +340,10 @@ a{overflow-wrap:anywhere}
   .timeline-item{grid-template-columns:1fr;gap:4px;padding-left:26px}
 }
 @media print{.post-nav,.post-tools{display:none}}
+
+/* revision history */
+.prose details.update-log{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:1.6em 0 0;font-size:15px;line-height:1.7}
+.prose details.update-log > summary:first-of-type{display:list-item;cursor:pointer;font-weight:700;list-style-position:inside;padding-left:4px}
+.prose details.update-log > summary:first-of-type::-webkit-details-marker{color:var(--muted)}
+.prose details.update-log[open] > summary{margin-bottom:.35em}
+.prose details.update-log ul{margin:.2em 0 0;padding-left:1.2em}
