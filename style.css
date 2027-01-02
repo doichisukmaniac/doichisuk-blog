@@ -111,12 +111,29 @@ main.wrap{flex:1;padding-bottom:72px}
 .mnt details summary{cursor:pointer}
 .mnt details p{margin:6px 0 0;line-height:1.7}
 
-/* footer */
-.site-foot{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-.site-foot .wrap{display:flex;justify-content:space-between;padding-top:22px;padding-bottom:26px}
-.foot-links{display:flex;gap:8px}
+/* footer — brand + each link stay whole words; one line when possible */
+.site-foot{border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.4}
+.site-foot .wrap{
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
+  column-gap:8px;row-gap:6px;padding-top:18px;padding-bottom:22px;
+}
+.site-foot .wrap > span:first-child{
+  white-space:nowrap;flex:none;word-break:keep-all;
+}
+.site-foot .wrap > span:first-child::after{content:"·";margin-left:8px;color:var(--muted)}
+/* promote link children into the footer flex so wraps happen between items */
+.foot-links{display:contents}
+.foot-links > a,
+.foot-links > span{
+  white-space:nowrap;flex:none;word-break:keep-all;overflow-wrap:normal;hyphens:none;
+}
 .foot-links a{color:var(--muted);text-decoration:none}
 .foot-links a:hover{color:var(--fg)}
+@media (max-width:430px){
+  .site-foot{font-size:11px}
+  .site-foot .wrap{column-gap:5px;row-gap:6px;padding-left:8px;padding-right:8px}
+  .site-foot .wrap > span:first-child::after{margin-left:5px}
+}
 
 @media (max-width:640px){
   body{font-size:16px}
