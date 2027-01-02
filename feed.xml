@@ -7,7 +7,15 @@
     <language>ko</language>
     <lastBuildDate>Sat, 03 Jan 2027 12:00:00 +0900</lastBuildDate>
     <atom:link href="https://doichisukmaniac.com/feed.xml" rel="self" type="application/rss+xml"/>
-        <item>
+            <item>
+      <title>QM6 DDT4ALL 설정 변경: 계기판 외기온도·주차센서 표시 (프썩 DIY #1)</title>
+      <link>https://doichisukmaniac.com/posts/qm6-ddt4all-cluster-settings.html</link>
+      <guid isPermaLink="true">https://doichisukmaniac.com/posts/qm6-ddt4all-cluster-settings.html</guid>
+      <pubDate>Sat, 03 Jan 2027 12:00:00 +0900</pubDate>
+      <category>프썩 DIY</category>
+      <description>2023년형 르노코리아 QM6에 vLinker FS USB와 DDT4ALL 3.1.9로 계기판 외기온도와 주차센서 표시를 켜는 방법과 직접 겪은 시행착오.</description>
+    </item>
+<item>
       <title>[칸 C 상세] BMW F바디 iDrive 5 풀스크린 카플레이 + HUD 실차 테스트 (2027.01.09 포항)</title>
       <link>https://doichisukmaniac.com/posts/event-id5-fullscreen-carplay-test.html</link>
       <guid isPermaLink="true">https://doichisukmaniac.com/posts/event-id5-fullscreen-carplay-test.html</guid>
