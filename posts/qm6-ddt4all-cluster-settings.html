@@ -49,6 +49,13 @@
 .prose ol.steps>li{margin:.5em 0}
 .prose #s1-prepare + .table-wrap td:first-child{white-space:nowrap}
 .prose figure img[src$="ddt4all-expert-mode-icon.png"]{max-width:560px;margin:0}
+ .prose figure img[width][height][src$="ddt4all-com3-port-wrong.png"]{max-width:560px;margin:0}
+ .prose figure img[width][height][src$="ddt4all-com5-port-selected.png"]{max-width:560px;margin:0}
+ .prose figure img[width][height][src$="ddt4all-tdb-cluster-added.png"]{max-width:476px;margin:0}
+.prose figure img[width][height][src$="ddt4all-koleos-vehicle-options.png"]{max-width:380px;margin:0}
+.prose figure img[width][height][src$="ddt4all-cluster-screen-list-session.png"]{max-width:476px;margin:0}
+.prose figure img[width][height][src$="ddt4all-new-db-scan-tdb-red.png"]{max-width:428px;margin:0}
+.post-toc .post-toc-link{white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;overflow-wrap:break-word}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8018123746854979" crossorigin="anonymous"></script>
 </head>
@@ -81,7 +88,7 @@
 <p>설정 변경은 본인 책임입니다. 바꾸기 전에 원래 값을 캡처해서 백업해 두세요.</p>
 </div>
 
-<h2 id="s1-prepare">준비물</h2>
+<h2 id="s1-prepare">1. 준비물</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>준비물</th><th>용도와 확인할 점</th></tr></thead>
 <tbody>
@@ -97,23 +104,28 @@
 <p><a href="https://github.com/cedricp/ddt4all#supported-devices" target="_blank" rel="noopener">DDT4ALL 공식 README</a>의 지원 장치(Supported devices) 목록에 <b>VLinker FS / MC</b>가 있습니다. 지원 속도는 57600, 115200이고, 비고에는 "Most stable, best compatibility"(가장 안정적이고 호환성이 가장 좋음)라고 적혀 있습니다.</p>
 <figure><img src="../assets/qm6/ddt4all-supported-vlinker.png" alt="DDT4ALL 공식 README의 Supported devices 표 첫 줄에 VLinker FS / MC가 표시됨" width="890" height="372" loading="lazy"><figcaption>DDT4ALL 공식 GitHub README의 지원 장치 목록 일부</figcaption></figure>
 
-<h2 id="connect">DDT4ALL 설치 및 차량 연결</h2>
+<h2 id="connect">2. DDT4ALL 설치 및 차량 연결</h2>
 <ol class="steps">
 <li><a href="https://github.com/cedricp/ddt4all/releases" target="_blank" rel="noopener">DDT4ALL 공식 릴리스</a>에서 윈도우용 설치 파일을 받아 노트북에 설치합니다. 이 글은 3.1.9 버전 기준입니다.</li>
 
 <li>vLinker FS USB로 차량과 노트북을 연결하고 DDT4ALL을 실행합니다.</li>
 <li>제 환경에서는 vLinker FS USB의 포트인 COM5를 선택하고 115200으로 연결했습니다.</li>
 </ol>
+<figure><img src="../assets/qm6/ddt4all-com5-port-selected.png" alt="ELM port selection 창에서 COM5를 선택한 화면" width="718" height="556" loading="lazy"><figcaption>ELM port selection 창에서 COM5를 선택한 화면</figcaption></figure>
+<figure><img src="../assets/qm6/ddt4all-com5-connected-log.png" alt="COM5 연결 성공 로그: 115200, Connection established successfully" width="1115" height="390" loading="lazy"><figcaption>COM5 연결 성공 로그: 115200, Connection established successfully</figcaption></figure>
 
-<h2 id="manual">계기판 파일 열기 및 값 확인</h2>
+<h2 id="manual">3. 계기판 파일 열기 및 값 확인</h2>
 <ol class="steps">
-<li>ECU 목록에서 <b>TDB &gt; Cluster_15-40_v3.30.05</b>를 직접 엽니다. 연결 정보는 확장 세션 <code>1003</code>, Tx743/Rx763이었습니다.</li>
+<li>ECU 목록에서 <b>TDB &gt; Cluster_15-40_v3.30.05</b>를 직접 엽니다. 연결 정보는 확장 세션 <code>1003</code>, Tx743/Rx763이었습니다.
+<figure><img src="../assets/qm6/ddt4all-tdb-cluster-added.png" alt="TDB 아래의 Cluster_15-40_v3.30.05를 선택해 Ecu Window에 추가한 화면" width="476" height="342" loading="lazy"><figcaption>TDB 아래의 Cluster_15-40_v3.30.05를 선택해 Ecu Window에 추가한 화면</figcaption></figure>
+<figure><img src="../assets/qm6/ddt4all-cluster-screen-list-session.png" alt="Cluster 파일을 연 뒤의 Screen Window와 확장 세션 1003 로그" width="476" height="314" loading="lazy"><figcaption>Cluster 파일을 연 뒤의 Screen Window와 확장 세션 1003 로그</figcaption></figure>
+</li>
 <li><b>Ecrans Configuration &gt; Conf Prestations VEH</b>에서 읽은 값이 실제 차량과 맞는지 확인합니다. 제 작업에서는 Korean, km, litre, GPL, PRND, 전자식 주차브레이크, psi, Left XZG Samsung이 모두 차량과 일치했습니다.</li>
 <li>바꾸려는 항목의 원래 값을 캡처합니다. <b>Conf Prestations IHM</b>의 <b>UPAMMI_CF</b>도 함께 캡처해 둡니다.</li>
 </ol>
 <figure><img src="../assets/qm6/ddt4all-conf-prestations-veh-before.png" alt="DDT4ALL Conf Prestations VEH 화면에 Korean, km, litre, GPL, PRND, psi 등 변경 전 값이 표시됨" width="1600" height="860" loading="lazy"><figcaption>변경 전 Conf Prestations VEH 값</figcaption></figure>
 
-<h2 id="temperature">계기판 외기온도 설정 변경</h2>
+<h2 id="temperature">4. 계기판 외기온도 설정 변경</h2>
 <ol class="steps">
 <li><b>Ecrans Configuration &gt; Conf Prestations VEH &gt; ExternalTemperature_CF</b>를 <code>External Temp. measurement</code>에서 <code>External Temp. Measurement and Display</code>로 바꿉니다.</li>
 <li>상단 도구 모음에서 왼쪽부터 두 번째에 있는 <b>아인슈타인 얼굴 아이콘</b>을 눌러 전문가 모드를 켭니다. 켜면 아이콘 배경이 연한 파란색으로 바뀌고, 다시 누르면 꺼집니다.</li>
@@ -121,9 +133,10 @@
 </ol>
 <figure><img src="../assets/qm6/ddt4all-expert-mode-icon.png" alt="DDT4ALL 상단 도구 모음의 왼쪽에서 두 번째 아인슈타인 얼굴 아이콘. 전문가 모드를 켜면 아이콘 배경이 연한 파란색으로 바뀜" width="704" height="256" loading="lazy"><figcaption>아인슈타인 얼굴 아이콘으로 전환하는 전문가 모드 (위: 꺼짐, 아래: 켜짐)</figcaption></figure>
 <figure><img src="../assets/qm6/ddt4all-external-temp-options.png" alt="ExternalTemperature_CF 선택지: External Temp. Measurement and Display, External Temp. displayed, External Temp. measurement, External Temp. management" width="334" height="70" loading="lazy"><figcaption>ExternalTemperature_CF 선택지 4개</figcaption></figure>
+<figure><img src="../assets/qm6/ddt4all-external-temp-before-write.png" alt="쓰기 전 ExternalTemperature_CF에 External Temp. Measurement and Display를 선택한 화면" width="684" height="84" loading="lazy"><figcaption>쓰기 전 ExternalTemperature_CF에 External Temp. Measurement and Display를 선택한 화면</figcaption></figure>
 <figure><img src="../assets/qm6/ddt4all-external-temp-write-ok.png" alt="ExternalTemperature_CF에 External Temp. Measurement and Display가 적용되고 로그에 2E 01 22 03 요청과 6E 01 22 응답이 표시됨" width="1600" height="860" loading="lazy"><figcaption>로그의 <code>2E 01 22 03</code>에 <code>6E 01 22</code>로 성공 응답</figcaption></figure>
 
-<h2 id="parking">계기판 주차센서 설정 변경</h2>
+<h2 id="parking">5. 계기판 주차센서 설정 변경</h2>
 <ol class="steps">
 <li><b>Conf Prestations IHM</b>에서 <b>UPAMMI_CF</b>를 <code>without UPA MMI</code>에서 <code>With front and rear UPA MMI</code>로 바꿉니다. 이름이 비슷한 <code>UTAMMI_CF</code>와 구분해야 합니다.</li>
 <li>아인슈타인 얼굴 아이콘으로 전문가 모드를 켠 상태에서 노란색 <b>UPA MMI</b> 버튼을 눌러 차량에 씁니다. 여기서도 확인 창은 뜨지 않으므로 아래 Logs Window에서 <code>6E 01 0D</code> 응답을 확인합니다.</li>
@@ -131,16 +144,16 @@
 <figure><img src="../assets/qm6/ddt4all-upammi-options.png" alt="UPAMMI_CF 드롭다운에 without, front, rear, front and rear UPA MMI 선택지가 열림" width="1600" height="860" loading="lazy"><figcaption>UPAMMI_CF 선택지. 아래 로그는 UTAMMI_CF를 <code>2E 01 4C 00</code>으로 되돌린 기록</figcaption></figure>
 <figure><img src="../assets/qm6/ddt4all-upammi-write-ok.png" alt="UPAMMI_CF에 With front and rear UPA MMI가 적용되고 로그에 2E 01 0D 03 요청과 6E 01 0D 응답이 표시됨" width="1600" height="860" loading="lazy"><figcaption>로그의 <code>2E 01 0D 03</code>에 <code>6E 01 0D</code>로 성공 응답</figcaption></figure>
 
-<h2 id="reset">계기판 리셋 및 확인 메시지</h2>
-<p>외기온도 설정을 바꾼 뒤 <b>Reset SW</b> 버튼(<code>11 03</code>)을 눌러 리셋했습니다. Reset SW 버튼도 확인 창 없이 바로 실행되며, 계기판이 잠깐 꺼졌다가 다시 켜집니다. 실행 내용은 화면 아래 Logs Window에서 확인할 수 있습니다.</p>
-<!--RESET_SW_IMAGE-->
+<h2 id="reset">6. 계기판 리셋 및 확인 메시지</h2>
+<p>Reset SW는 설정 화면 아래쪽의 노란색 "Reset SW : 11 03" 버튼입니다. 외기온도 설정을 바꾼 뒤 <b>Reset SW</b> 버튼을 눌러 리셋했습니다. Reset SW 버튼도 확인 창 없이 바로 실행되며, 계기판이 잠깐 꺼졌다가 다시 켜집니다. 실행 내용은 화면 아래 Logs Window에서 확인할 수 있습니다.</p>
+<figure><img src="../assets/qm6/ddt4all-reset-sw-button.png" alt="Conf Prestations VEH 화면 아래쪽의 Reset SW 버튼" width="1280" height="427" loading="lazy"><figcaption>Conf Prestations VEH 화면 아래쪽의 Reset SW 버튼</figcaption></figure>
 <p>리셋 직후 계기판에 "차일드록이 해제되었습니다", "ESC 장치가 작동되었습니다" 같은 메시지가 떴습니다.</p>
 <div class="photo-pair">
 <figure><img src="../assets/qm6/qm6-cluster-reset-esc.jpg" alt="리셋 직후 계기판에 ESC 장치가 작동되었습니다 메시지가 표시됨" width="1600" height="1200" loading="lazy"><figcaption>리셋 직후 ESC 메시지</figcaption></figure>
 <figure><img src="../assets/qm6/qm6-cluster-reset-childlock.jpg" alt="리셋 직후 계기판에 차일드록이 해제되었습니다 메시지가 표시됨" width="1600" height="1200" loading="lazy"><figcaption>리셋 직후 차일드록 메시지</figcaption></figure>
 </div>
 
-<h2 id="result">적용 결과</h2>
+<h2 id="result">7. 적용 결과</h2>
 <p>에코 스타일 알림을 ON으로 둔 사진과 OFF로 둔 사진 모두 계기판 왼쪽에 외기온도 2°C가 표시됩니다. 0°C 근처에서는 눈꽃 아이콘과 함께 깜빡이는데, 결빙 경고로 보입니다.</p>
 <div class="photo-pair">
 <figure><img src="../assets/qm6/qm6-cluster-outside-temp.jpg" alt="에코 스타일 알림 ON 상태의 QM6 계기판. P단에 있으며 왼쪽 아래에 흐린 2°C와 눈꽃 아이콘이 보임" width="1600" height="1200" loading="lazy"><figcaption>에코 스타일 알림 ON: 왼쪽 아래에 눈꽃 아이콘과 2°C</figcaption></figure>
@@ -154,31 +167,38 @@
 <figure><img src="../assets/qm6/slink-parking-sensor.jpg" alt="S-Link 화면에 차량 그림과 왼쪽 주차센서 경고가 표시됨" width="1600" height="2133" loading="lazy"><figcaption>S-Link의 주차센서 표시</figcaption></figure>
 </div>
 
-<h2 id="trouble">제가 겪은 시행착오</h2>
-<h3>COM3로 연결 실패</h3>
+<h2 id="trouble">8. 제가 겪은 시행착오</h2>
+<h3 id="com3로-연결-실패">8-1. COM3로 연결 실패</h3>
 <p>처음에는 블루투스용 포트인 COM3을 잡아서 연결되지 않았습니다. COM5로 바꾸고 DDT4ALL을 다시 실행하니 연결됐습니다.</p>
-<h3>차종 선택과 스캔 버튼 찾기</h3>
+<figure><img src="../assets/qm6/ddt4all-com3-port-wrong.png" alt="블루투스 포트인 COM3을 잘못 선택한 화면" width="718" height="556" loading="lazy"><figcaption>블루투스 포트인 COM3을 잘못 선택한 화면</figcaption></figure>
+
+<h3 id="차종-선택과-스캔-버튼-찾기">8-2. 차종 선택과 스캔 버튼 찾기</h3>
 <p>차종 선택과 스캔 버튼이 어디 있는지 한참 찾았습니다. Koleos II Ph2와 Ph3으로 각각 스캔해 본 뒤 [XZG] Renault Koleos II로 정했습니다. QM6는 해외에서 Koleos II로 팔리는 차입니다.</p>
-<h3>계기판이 빨간색으로 표시됨</h3>
+<figure><img src="../assets/qm6/ddt4all-koleos-vehicle-options.png" alt="DDT4ALL의 Koleos II 차종 선택지 3개" width="380" height="57" loading="lazy"><figcaption>DDT4ALL의 Koleos II 차종 선택지 3개</figcaption></figure>
+
+<h3 id="계기판이-빨간색으로-표시됨">8-3. 계기판이 빨간색으로 표시됨</h3>
 <ul>
 <li><b>계기판</b> (TDB, BT2/R12K/V00B00): 빨간색, 맞는 파일 없음</li>
 <li><b>S-Link</b> (RadNav 3.X v3.3): 파란색, 비슷한 파일 있음</li>
 <li><b>BCM</b> (CMF1_BCM_DDT_10): 파란색, 비슷한 파일 있음</li>
 </ul>
 <p>처음에 2020년 ecu.zip으로 스캔했을 때 계기판(TDB)이 빨간색이었습니다. DDT4ALL 디스코드에서 최신 DB를 받아 다시 스캔해도 같았습니다. 그래서 Cluster_15-40_v3.30.05를 직접 열고 읽은 값이 차량과 맞는지 확인한 뒤 진행했습니다.</p>
-<h3>확인 창이 없어 여러 번 누름</h3>
-<p>외기온도 설정의 <b>Température extérieure</b> 버튼을 눌렀을 때 확인 창이 없어서 적용되지 않은 줄 알고 여러 번 눌렀습니다. 같은 값을 덮어쓴 것이라 문제는 없었습니다.</p>
-<h3>UTAMMI_CF를 잘못 변경</h3>
-<p>주차센서 설정을 바꿀 때 UPAMMI_CF 대신 <b>UTAMMI_CF</b>를 먼저 건드렸습니다. 전문가 모드가 꺼져 있을 때는 BLOCKED가 떴지만, 켜자 <code>6E 01 4C</code> 응답과 함께 값이 써졌습니다. <code>2E 01 4C 00</code>으로 원래 값으로 되돌린 뒤 UPAMMI_CF를 변경했습니다.</p>
+<figure><img src="../assets/qm6/ddt4all-new-db-scan-tdb-red.png" alt="새 DB로 스캔한 로그. 맨 위 TDB는 빨간색, RadNav 3.X v3.3과 UCH는 파란색" width="428" height="85" loading="lazy"><figcaption>새 DB 스캔 로그 일부. TDB는 빨간색, RadNav 3.X v3.3과 UCH는 파란색</figcaption></figure>
 
-<h2 id="lessons">다음에 또 할 때 지킬 것</h2>
+<h3 id="확인-창이-없어-여러-번-누름">8-4. 확인 창이 없어 여러 번 누름</h3>
+<p>외기온도 설정의 <b>Température extérieure</b> 버튼을 눌렀을 때 확인 창이 없어서 적용되지 않은 줄 알고 여러 번 눌렀습니다. 같은 값을 덮어쓴 것이라 문제는 없었습니다.</p>
+<h3 id="utammi_cf를-잘못-변경">8-5. UTAMMI_CF를 잘못 변경</h3>
+<p>주차센서 설정을 바꿀 때 UPAMMI_CF 대신 <b>UTAMMI_CF</b>를 먼저 건드렸습니다. 전문가 모드가 꺼져 있을 때는 BLOCKED가 떴지만, 켜자 <code>6E 01 4C</code> 응답과 함께 값이 써졌습니다. <code>2E 01 4C 00</code>으로 원래 값으로 되돌린 뒤 UPAMMI_CF를 변경했습니다.</p>
+<figure><img src="../assets/qm6/ddt4all-utammi-blocked-written-log.png" alt="UTAMMI_CF 쓰기 로그: 처음에는 BLOCKED, 전문가 모드를 켠 뒤에는 6E 01 4C" width="650" height="210" loading="lazy"><figcaption>UTAMMI_CF 쓰기 로그: 처음에는 BLOCKED, 전문가 모드를 켠 뒤에는 6E 01 4C</figcaption></figure>
+
+<h2 id="lessons">9. 다음에 또 할 때 지킬 것</h2>
 <ul>
 <li>스캔 결과가 빨간색이어도 읽기부터 해서 값이 차량과 맞는지 확인합니다.</li>
 <li>설정을 바꾸기 전에 원래 값을 캡처합니다.</li>
 <li>UPA와 UTA처럼 비슷한 이름이 있으므로 줄 이름을 두 번 확인합니다.</li>
 </ul>
 
-<h2 id="next">다음 작업</h2>
+<h2 id="next">10. 다음 작업</h2>
 <ul>
 <li>리모컨으로 창문 닫기 (BCM)</li>
 <li>과속 경고</li>
