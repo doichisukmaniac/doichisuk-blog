@@ -43,9 +43,11 @@
 :root[data-theme="dark"] .prose a.cta-btn:hover{background:#fff;border-color:#fff;color:#141414}
 .prose .cta-note{margin:.55em 0 0;font-size:13px;color:var(--muted);text-align:center}
 @media (max-width:520px){.prose a.cta-btn{font-size:16.5px;padding:16px 18px;min-width:100%}}
-.prose .update-log{border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:0 0 1.6em;font-size:15px;line-height:1.7}
-.prose .update-log b.log-title{display:block;margin-bottom:.3em}
-.prose .update-log ul{margin:.2em 0 0;padding-left:1.2em}
+.prose details.update-log{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:1.6em 0 0;font-size:15px;line-height:1.7}
+.prose details.update-log > summary{cursor:pointer;font-weight:700;list-style-position:outside}
+.prose details.update-log > summary::-webkit-details-marker{color:var(--muted)}
+.prose details.update-log[open] > summary{margin-bottom:.35em}
+.prose details.update-log ul{margin:.2em 0 0;padding-left:1.2em}
 .prose .slot-grid{display:grid;gap:1.1em;margin:1.2em 0 1.8em}
 .prose .slot-card{
   border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;
@@ -114,18 +116,6 @@
   <p class="back"><a href="../posts.html">← 글</a></p>
   <header class="post-head"><h1>독썩매니악 팔로워 2,000명 기념 — 무료 시공 2대 + 실차 테스트 1대 (2027.01.09 포항)</h1><p class="p-meta"><time datetime="2026-12-27">2026.12.27</time><span class="p-cat">이벤트·테스트 차량 모집</span></p></header>
   <div class="prose">
-
-<div class="update-log" id="updates">
-<b class="log-title">수정 이력</b>
-<ul>
-<li><b>2027.01.02 중복 문구 정리</b> — 레데·상단 CTA 안내·구글 로그인/브라우저 안내 등 반복 문장을 한 곳으로 모음</li>
-<li><b>2026.12.31 업데이트</b> — 상단 신청 버튼 아래 인스타 앱 내 브라우저 업로드 오류 안내 추가</li>
-<li><b>2026.12.29 업데이트</b> — 칸 C 필수 조건에서 SSH 개방 제외, 현장 개방으로 변경. 01.09 일정에 <b>희망 시간대(신청 폼 선택)</b> 안내를 추가하고, 칸 A 무선 동글 문구를 폼과 맞춤. 신청 폼 사진 업로드에 구글 로그인·브라우저 안내를 추가. 칸 B에 <b>차주 준비: 순정 Apple CarPlay 활성화 · 나머지는 현장에서 진행</b>를 명시. 칸 A 우선 연식을 <b>2013년 하반기 LCI~2017년 초 출고</b>로 맞추고 페이스리프트 전 F10(CIC) 제외 안내를 보강. 칸 B iDrive 5에 <b>3도어(F56)</b>를 포함(F54·F55·F56). 면책·참여 조건·개인정보 보관 기준 보강, 선정 용어로 통일. 카드뉴스 면책·차주 준비·SRM·원복 문구 정합. 레트로핏(헤드유닛·계기판 교체) 차량 제외 명시.</li>
-<li><b>2026.12.29 업데이트 (카드 뉴스 v3 동기화)</b> — 칸 A 우선을 <b>5시리즈·5GT(F10·F11·F07)</b>로 맞춤. 참여 방법·선정·면책 문구를 캡션과 정렬. 사진 자가 확인에 설정→소프트웨어 업데이트(MN/TN) ❌ 안내를 추가. 카테고리를 <b>이벤트·테스트 차량 모집</b>으로 변경.</li>
-<li><b>2026.12.29 업데이트</b> — 이벤트를 <b>무료 시공 2대 + 실차 테스트 1대</b>로 재구성. 지원 가능 차종(칸 A·B·C)과 사진 자가 확인 섹션을 상세화. 시공 일정 문구를 <b>오전 10시부터 순차 진행, 개별 시간은 DM 안내</b>로 통일.</li>
-<li>2026.12.27 초안 — 팔로워 2,000명 기념 무료 시공 이벤트 공지</li>
-</ul>
-</div>
 
 <p class="coupang-disclosure"><b>[광고]</b> 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 
@@ -352,6 +342,18 @@
 </div>
 
 <p class="note">이 글은 2026-12-29 기준으로 재구성했습니다. 일정·조건이 바뀌면 본문과 수정 이력을 함께 갱신합니다. 관련 가이드: <a href="bmw-mini-idrive-version-check.html">iDrive 버전 확인</a> · <a href="bmw-nbt-id4-nbt-aacp.html">NBT 카플레이</a> · <a href="carplay-hud-patch.html">카플레이 HUD</a> · <a href="carplay-hud-faq.html">HUD FAQ</a>.</p>
+
+<details class="update-log" id="updates">
+<summary>수정 이력 (6)</summary>
+<ul>
+<li><b>2027.01.02 중복 문구 정리</b> — 레데·상단 CTA 안내·구글 로그인/브라우저 안내 등 반복 문장을 한 곳으로 모음</li>
+<li><b>2026.12.31 업데이트</b> — 상단 신청 버튼 아래 인스타 앱 내 브라우저 업로드 오류 안내 추가</li>
+<li><b>2026.12.29 업데이트</b> — 칸 C 필수 조건에서 SSH 개방 제외, 현장 개방으로 변경. 01.09 일정에 <b>희망 시간대(신청 폼 선택)</b> 안내를 추가하고, 칸 A 무선 동글 문구를 폼과 맞춤. 신청 폼 사진 업로드에 구글 로그인·브라우저 안내를 추가. 칸 B에 <b>차주 준비: 순정 Apple CarPlay 활성화 · 나머지는 현장에서 진행</b>를 명시. 칸 A 우선 연식을 <b>2013년 하반기 LCI~2017년 초 출고</b>로 맞추고 페이스리프트 전 F10(CIC) 제외 안내를 보강. 칸 B iDrive 5에 <b>3도어(F56)</b>를 포함(F54·F55·F56). 면책·참여 조건·개인정보 보관 기준 보강, 선정 용어로 통일. 카드뉴스 면책·차주 준비·SRM·원복 문구 정합. 레트로핏(헤드유닛·계기판 교체) 차량 제외 명시.</li>
+<li><b>2026.12.29 업데이트 (카드 뉴스 v3 동기화)</b> — 칸 A 우선을 <b>5시리즈·5GT(F10·F11·F07)</b>로 맞춤. 참여 방법·선정·면책 문구를 캡션과 정렬. 사진 자가 확인에 설정→소프트웨어 업데이트(MN/TN) ❌ 안내를 추가. 카테고리를 <b>이벤트·테스트 차량 모집</b>으로 변경.</li>
+<li><b>2026.12.29 업데이트</b> — 이벤트를 <b>무료 시공 2대 + 실차 테스트 1대</b>로 재구성. 지원 가능 차종(칸 A·B·C)과 사진 자가 확인 섹션을 상세화. 시공 일정 문구를 <b>오전 10시부터 순차 진행, 개별 시간은 DM 안내</b>로 통일.</li>
+<li>2026.12.27 초안 — 팔로워 2,000명 기념 무료 시공 이벤트 공지</li>
+</ul>
+</details>
   </div>
 </article>
 <div class="post-tags" aria-label="태그"><span class="tag">#이벤트</span><span class="tag">#독썩매니악</span><span class="tag">#NBT</span><span class="tag">#MINI</span><span class="tag">#ID5</span><span class="tag">#풀스크린카플레이</span><span class="tag">#HUD</span><span class="tag">#헤드유닛소프트웨어수정</span></div>
