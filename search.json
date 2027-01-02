@@ -1,5 +1,13 @@
 [
   {
+    "title": "QM6 DDT4ALL 설정 변경: 계기판 외기온도·주차센서 표시 (프썩 DIY #1)",
+    "url": "posts/qm6-ddt4all-cluster-settings.html",
+    "date": "2027-01-03",
+    "category": "프썩 DIY",
+    "excerpt": "2023년형 르노코리아 QM6에 vLinker FS USB와 DDT4ALL 3.1.9로 계기판 외기온도와 주차센서 표시를 켜는 방법과 직접 겪은 시행착오.",
+    "content": "프썩 DIY #1. QM6 RE 시그니처에 DDT4ALL로 Conf Prestations VEH의 ExternalTemperature_CF·UPAMMI_CF를 바꿔 계기판 외기온도·주차센서를 표시. vLinker FS USB, Koleos II 스캔, 계기판 파일 수동 열기, S-Link 에코 스타일 알림 OFF 팁."
+  },
+  {
     "title": "내 차 iDrive 버전 진단",
     "url": "tools/idrive-finder.html",
     "date": "2027-01-02",
