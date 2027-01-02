@@ -1047,8 +1047,21 @@
     };
   }
 
-  var defaultApi = createFinder({ lang: "ko", includeEvents: true });
+  function detectPageLang() {
+    if (typeof document === "undefined" || !document.documentElement) return "ko";
+    var el = document.documentElement;
+    var raw = (el.getAttribute("data-finder-lang") || el.getAttribute("lang") || "ko").toLowerCase();
+    if (raw.indexOf("en") === 0) return "en";
+    return "ko";
+  }
+
+  var pageLang = detectPageLang();
+  var defaultApi = createFinder({
+    lang: pageLang,
+    includeEvents: pageLang === "ko",
+  });
   defaultApi.create = createFinder;
+  defaultApi.detectPageLang = detectPageLang;
   defaultApi.SHARE_URLS = SHARE_URLS;
   defaultApi.resolveCore = resolveCore;
   defaultApi.nextQuestionId = nextQuestionId;

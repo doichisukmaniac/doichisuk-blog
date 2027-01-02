@@ -1,11 +1,30 @@
 /**
  * Shared finder page chrome. Configure via window.IDriveFinderUI before load.
  * { finder, shareUrl, strings, eventDeadlineLabel }
+ * Language always follows <html lang> / data-finder-lang — never localStorage.
  */
 (function () {
   "use strict";
   var cfg = window.IDriveFinderUI || {};
-  var F = cfg.finder || window.IDriveFinder;
+
+  function pageLang() {
+    var el = document.documentElement;
+    var raw = (el.getAttribute("data-finder-lang") || el.getAttribute("lang") || "ko").toLowerCase();
+    return raw.indexOf("en") === 0 ? "en" : "ko";
+  }
+
+  function finderForPage() {
+    var lang = pageLang();
+    var base = window.IDriveFinder;
+    var chosen = cfg.finder;
+    if (chosen && chosen.lang === lang) return chosen;
+    if (base && typeof base.create === "function") {
+      return base.create({ lang: lang, includeEvents: lang === "ko" });
+    }
+    return chosen || base;
+  }
+
+  var F = finderForPage();
   if (!F) return;
 
   var S = cfg.strings || {};
