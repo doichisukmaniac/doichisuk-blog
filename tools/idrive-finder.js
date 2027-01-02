@@ -22,83 +22,69 @@
     ko: {
       unknown: "모르겠어요",
       otherFormat: "다른 형식",
-      confirmLabel: "버전 확인 글에서 지도 이름·마지막 줄로 100% 확인",
+      confirmLabel: "지도 이름·마지막 줄로 확인",
       outOfScope: "현재 블로그의 NBT·NBT Evo 헤드유닛 소프트웨어 수정 가이드 범위 밖입니다.",
       results: {
         cic: {
           title: "CIC · iDrive 3 (ID3) (추정)",
-          summary:
-            "지도 이름에 PREMIUM / MOTION / MOVE가 보이면 CIC로 추정합니다. 지도 업데이트·레트로핏으로 달라질 수 있으니 버전 화면 마지막 줄로 확인하세요.",
+          summary: "지도명 PREMIUM / MOTION / MOVE → CIC · iDrive 3 추정.",
         },
         nbt: {
           title: "NBT · iDrive 4 (ID4)",
-          summary:
-            "버전 화면 마지막 줄이 NBT_ 로 시작하거나, 지도명 NEXT와 함께 순정 NBT로 보는 세대입니다. 확정은 반드시 버전 화면으로 하세요.",
+          summary: "버전 마지막 줄 NBT_ (지도명 NEXT와 함께) → 순정 NBT iDrive 4.",
         },
         evo_id4: {
           title: "NBT Evo ID4",
-          summary:
-            "NBT Evo이면서 홈이 세로 리스트형인 구성입니다. 일반 NBT(NEXT) 가이드와 ID5/ID6 가이드 모두 해당하지 않습니다.",
+          summary: "NBT Evo + 세로 리스트형 홈. 일반 NBT(NEXT)·ID5/ID6 가이드 대상이 아닙니다.",
         },
         id5: {
           title: "NBT Evo ID5",
-          summary:
-            "NBT Evo ID5로 추정합니다. 관련 가이드를 쓰려면 순정 Apple CarPlay가 이미 활성화되어 있어야 합니다.",
+          summary: "NBT Evo ID5 추정. 가이드 사용 시 순정 Apple CarPlay 활성화가 필요합니다.",
         },
         id6: {
           title: "NBT Evo ID6",
           summary:
-            "NBT Evo ID6로 추정합니다. 터치가 되는 화면도 ID6에 포함될 수 있어요. 관련 가이드를 쓰려면 순정 Apple CarPlay가 이미 활성화되어 있어야 합니다.",
+            "NBT Evo ID6 추정. 터치 화면도 ID6일 수 있어요. 가이드 사용 시 순정 Apple CarPlay 활성화가 필요합니다.",
         },
         id7: {
           title: "iDrive 7 이상 (ID7+ · MGU 등)",
-          summary:
-            "지도 이름에 LIVE가 보이면 ID7+로 추정합니다. 카플레이·HUD 동작은 소프트웨어 버전에 따라 다릅니다.",
+          summary: "지도명 LIVE → ID7+ 추정. 카플레이·HUD는 소프트웨어 버전에 따라 다릅니다.",
         },
         uncertain: {
           title: "확정 불가",
-          summary:
-            "지금 답만으로는 세대를 단정할 수 없습니다. 차 안 내비게이션 시스템 버전 화면(지도 이름·마지막 줄 코드)으로 확인해 주세요.",
+          summary: "지금 답만으로는 단정할 수 없습니다. 버전 화면의 지도 이름·마지막 줄로 확인해 주세요.",
         },
         entry: {
           title: "확정 불가 (EntryNav 계열)",
           summary:
-            "지금 답만으로는 세대를 단정할 수 없습니다. 차 안 내비게이션 시스템 버전 화면(지도 이름·마지막 줄 코드)으로 확인해 주세요.",
+            "EntryNav 계열(지도명 ROUTE/WAY, 또는 마지막 줄 EntryNav/WAY_). 현재 NBT·NBT Evo 가이드 대상이 아닙니다.",
         },
       },
       why: {
-        entry:
-          "EntryNav 계열이라 현재 가이드 대상 아님 (버전이 WAY_로 시작하면 EntryNav2). 지도명 ROUTE/WAY 또는 EntryNav/WAY_ 줄을 확인하세요.",
-        nbt_line: "버전 마지막 줄 NBT_ → 순정 NBT iDrive 4. 지도명도 NEXT인지 함께 보세요.",
-        cic_map:
-          "지도명 PREMIUM/MOTION/MOVE → CIC로 추정. 지도 업데이트·레트로핏 가능성이 있어 버전 마지막 줄로 확인하세요.",
-        id7_map:
-          "지도명 LIVE → ID7+로 추정. 카플레이·HUD는 소프트웨어 버전에 따라 다릅니다. 버전 화면으로 확인하세요.",
-        mini_id5_hmi_nbt: "MINI · HMI ID5_ … 표기 + NBTEvo_. 순정 Apple CarPlay 활성화가 필요합니다.",
-        mini_id5_hmi_map: "MINI · HMI ID5_ … 표기 (지도 EVO 추정). 순정 Apple CarPlay 활성화가 필요합니다.",
-        mini_id6_hmi_nbt: "MINI · HMI ID6_ … 표기 + NBTEvo_. 순정 Apple CarPlay 활성화가 필요합니다.",
-        mini_id6_hmi_map: "MINI · HMI ID6_ … 표기 (지도 EVO 추정). 순정 Apple CarPlay 활성화가 필요합니다.",
-        mini_id5_year:
-          "MINI NBT Evo로 보이며 시기상 ID5 쪽 추정. HMI의 ID5_/ID6_ 표기와 순정 CarPlay를 확인하세요.",
-        mini_id6_year:
-          "MINI NBT Evo로 보이며 시기상 ID6 쪽 추정. HMI의 ID5_/ID6_ 표기와 순정 CarPlay를 확인하세요.",
-        mini_uncertain:
-          "MINI NBT Evo로 보이지만 ID5/ID6는 HMI 표기(ID5_… / ID6_…)로 가려야 합니다.",
-        evo_list: "NBT Evo + 홈 리스트 → NBT Evo ID4. (NBT_ 리스트와 헷갈리지 않도록 버전 줄을 확인하세요.)",
-        evo_static: "NBT Evo + 정적 타일 → ID5. 순정 Apple CarPlay 활성화가 필요합니다.",
-        evo_live: "NBT Evo + 라이브 타일 → ID6. 순정 Apple CarPlay 활성화가 필요합니다.",
-        evo_id5_year: "NBT Evo로 보이며 시기상 ID5 쪽 추정. 홈 화면·버전 줄·순정 CarPlay로 확인하세요.",
-        evo_id6_year: "NBT Evo로 보이며 시기상 ID6 쪽 추정. 홈 화면·버전 줄·순정 CarPlay로 확인하세요.",
-        evo_id4_year: "NBT Evo로 보이며 시기상 ID4(리스트) 쪽 추정. 홈 화면·버전 줄로 확인하세요.",
+        entry: "버전이 WAY_로 시작하면 EntryNav2.",
+        nbt_line: "버전 마지막 줄 NBT_ → 순정 NBT iDrive 4.",
+        cic_map: "지도명 PREMIUM/MOTION/MOVE → CIC 추정.",
+        id7_map: "지도명 LIVE → ID7+. 카플레이·HUD는 소프트웨어 버전에 따라 다름.",
+        mini_id5_hmi_nbt: "MINI · HMI ID5_ … + NBTEvo_. 순정 Apple CarPlay 활성화 필요.",
+        mini_id5_hmi_map: "MINI · HMI ID5_ … (지도 EVO 추정). 순정 Apple CarPlay 활성화 필요.",
+        mini_id6_hmi_nbt: "MINI · HMI ID6_ … + NBTEvo_. 순정 Apple CarPlay 활성화 필요.",
+        mini_id6_hmi_map: "MINI · HMI ID6_ … (지도 EVO 추정). 순정 Apple CarPlay 활성화 필요.",
+        mini_id5_year: "MINI NBT Evo · 시기상 ID5 쪽. HMI ID5_/ID6_와 순정 CarPlay를 확인.",
+        mini_id6_year: "MINI NBT Evo · 시기상 ID6 쪽. HMI ID5_/ID6_와 순정 CarPlay를 확인.",
+        mini_uncertain: "MINI NBT Evo로 보이지만 ID5/ID6는 HMI 표기(ID5_… / ID6_…)로 가려야 합니다.",
+        evo_list: "NBT Evo + 홈 리스트 → NBT Evo ID4. NBT_ 리스트와 구분하려면 버전 줄 확인.",
+        evo_static: "NBT Evo + 정적 타일 → ID5.",
+        evo_live: "NBT Evo + 라이브 타일 → ID6.",
+        evo_id5_year: "NBT Evo · 시기상 ID5 쪽 추정.",
+        evo_id6_year: "NBT Evo · 시기상 ID6 쪽 추정.",
+        evo_id4_year: "NBT Evo · 시기상 ID4(리스트) 쪽 추정.",
         evo_uncertain: "NBT Evo 신호는 있으나 ID4/ID5/ID6를 가르는 홈·HMI 정보가 부족합니다.",
-        next_only:
-          "지도명 NEXT만으로는 단정하지 않습니다(업데이트·레트로핏 가능). 버전 마지막 줄이 NBT_인지 확인하세요.",
+        next_only: "지도명 NEXT만으로는 단정하지 않습니다. 버전 마지막 줄이 NBT_인지 확인하세요.",
         list_ambiguous:
-          "리스트형 홈만으로는 NBT와 NBT Evo ID4를 구분할 수 없습니다. 버전 마지막 줄(NBT_ / NBTEvo_)과 지도명을 확인하세요.",
+          "리스트형 홈만으로는 NBT와 NBT Evo ID4를 구분할 수 없습니다. 버전 줄(NBT_ / NBTEvo_)과 지도명을 확인하세요.",
         live_only: "라이브 타일만으로는 부족합니다. 지도 EVO·버전 NBTEvo_·순정 CarPlay를 확인하세요.",
         static_only: "정적 타일만으로는 부족합니다. 지도 EVO·버전 NBTEvo_·순정 CarPlay를 확인하세요.",
-        fallback:
-          "차종·연식·홈 모양만으로는 단정할 수 없습니다. 버전 화면의 지도 이름과 마지막 줄 코드로 확인하세요.",
+        fallback: "차종·연식·홈만으로는 단정할 수 없습니다. 지도 이름과 마지막 줄 코드를 확인하세요.",
       },
       guides: {
         nbt_aacp: "NBT iDrive 4 카플레이·안드로이드 오토 설치 (nbt-aacp)",
@@ -189,26 +175,26 @@
       questions: {
         brand: {
           title: "브랜드가 무엇인가요?",
-          help: "MINI도 지도 코드·버전 줄 기준으로 세대를 가립니다.",
+          help: "",
         },
         chassis: {
           title: "차대(섀시) 코드는 무엇에 가깝나요?",
-          help: "차종·연식만으로는 단정할 수 없습니다. F30·F10을 위에 두고 시리즈별로 묶었습니다.",
+          help: "",
         },
         map: {
           title: "내비게이션 버전 화면의 지도 이름에 어떤 단어가 보이나요?",
           help:
-            "CIC·NBT: 내비게이션 → 옵션(OPTION) → 내비게이션 시스템 버전. NBT Evo: 내비게이션 → 설정 → 위치 및 버전 → 버전 정보. 맨 아래 코드 줄까지 스크롤해 보세요. 설정 → 소프트웨어 업데이트(MN/TN) 화면은 세대 확인용이 아닙니다. 지도 이름에는 지역 접두가 붙을 수 있어요(예: ‘Road Map EUROPE Next’, ‘Road Map KOREA Next 20xx’, ‘KOREA EVO’). F30이 2013년 중반 이전이면 CIC일 수 있어요(지도명 PREMIUM/MOTION/MOVE). 1시리즈(F20/F21)처럼 내비 없는 차는 보통 EntryNav로 지도명 ROUTE가 보입니다. 지도 이름은 업데이트·레트로핏으로 바뀔 수 있어요.",
+            "CIC·NBT: 내비게이션 → 옵션(OPTION) → 내비게이션 시스템 버전. NBT Evo: 내비게이션 → 설정 → 위치 및 버전 → 버전 정보. 맨 아래 코드 줄까지 스크롤. 설정 → 소프트웨어 업데이트(MN/TN)는 세대 확인용이 아닙니다. 지도 이름에 지역 접두가 붙을 수 있어요(예: ‘Road Map EUROPE Next’, ‘Road Map KOREA Next 20xx’, ‘KOREA EVO’). F30 2013년 중반 이전이면 CIC(PREMIUM/MOTION/MOVE). 내비 없는 차는 보통 지도명 ROUTE.",
           next: "NEXT (지역 Next 포함)",
           evo: "EVO (지역 EVO 포함)",
         },
         version: {
           title: "버전 화면 맨 아래 줄은 무엇으로 시작하나요?",
-          help: "가장 확실한 단서입니다. 화면을 아래로 스크롤해야 보일 수 있어요. NBT와 NBT Evo ID4는 둘 다 리스트형 홈이라, 이 줄 없이는 구분할 수 없습니다.",
+          help: "아래로 스크롤해야 보일 수 있어요. NBT와 NBT Evo ID4는 둘 다 리스트형 홈이라, 이 줄 없이는 구분할 수 없습니다.",
         },
         home: {
           title: "홈(메인) 메뉴 화면은 어떤 모습인가요?",
-          help: "NBT Evo 안에서 ID4·ID5·ID6를 가르는 보조 단서입니다. NBT(NBT_)와 Evo ID4는 둘 다 리스트형일 수 있어요.",
+          help: "NBT Evo 안에서 ID4·ID5·ID6를 가르는 보조 단서입니다.",
           list: "세로 리스트형",
           static_tiles: "정적 타일 (고정 이미지 타일)",
           live_tiles: "라이브 타일 (지도·미디어가 실시간)",
@@ -219,7 +205,7 @@
         },
         year: {
           title: "대략 출고·생산 시기는 언제인가요?",
-          help: "보조 단서입니다. 레트로핏·소프트웨어 업데이트로 화면이 달라질 수 있습니다.",
+          help: "",
           pre_2016_07: "2016년 6월 이전",
           "2016_07_2017_06": "2016년 7월 ~ 2017년 상반기",
           from_2017_07: "2017년 하반기 이후",
@@ -248,84 +234,75 @@
     en: {
       unknown: "Not sure",
       otherFormat: "Something else",
-      confirmLabel: "Confirm 100% on the in-car version screen (map name + last line)",
+      confirmLabel: "Confirm with map name + last line",
       outOfScope:
         "Outside this blog’s published NBT / NBT Evo head-unit software guides (Korean posts).",
       results: {
         cic: {
           title: "CIC · iDrive 3 (ID3) (estimate)",
-          summary:
-            "PREMIUM / MOTION / MOVE in the map name usually means CIC (iDrive 3). Map updates or a retrofit can change the name — confirm on the Navigation System Version screen, especially the last code line. This blog’s CarPlay/HUD guides do not cover CIC.",
+          summary: "Map name PREMIUM / MOTION / MOVE → estimate CIC · iDrive 3. Outside this blog’s CarPlay/HUD guides.",
         },
         nbt: {
           title: "NBT · iDrive 4 (ID4)",
           summary:
-            "Factory NBT (iDrive 4): the version screen’s last line typically starts with NBT_, often with a NEXT map name. Confirm there before any USB install. This blog’s Korean NBT CarPlay / Android Auto guide (nbt-aacp) targets stock NBT — not NBT Evo.",
+            "Last line NBT_ (often with NEXT map) → stock NBT iDrive 4. The Korean nbt-aacp guide targets stock NBT, not NBT Evo.",
         },
         evo_id4: {
           title: "NBT Evo ID4",
           summary:
-            "NBT Evo with a vertical list-style home menu (often transitional HU_NBT2). Stock CarPlay is usually missing. Neither the stock-NBT (NEXT) guide nor the ID5/ID6 CarPlay HUD guides apply as-is.",
+            "NBT Evo with a vertical list-style home. Stock-NBT (NEXT) and ID5/ID6 CarPlay HUD guides do not apply as-is.",
         },
         id5: {
           title: "NBT Evo ID5",
           summary:
-            "Likely NBT Evo ID5. Confirm on the version / software screen (map EVO, NBTEvo_ line, and UI). This blog’s CarPlay HUD guides (Korean) require factory Apple CarPlay already activated.",
+            "Likely NBT Evo ID5. This blog’s CarPlay HUD guides (Korean) require factory Apple CarPlay already activated.",
         },
         id6: {
           title: "NBT Evo ID6",
           summary:
-            "Likely NBT Evo ID6. Touch-capable screens can still be ID6. Confirm on the version screen. This blog’s CarPlay HUD guides (Korean) require factory Apple CarPlay already activated.",
+            "Likely NBT Evo ID6. Touch-capable screens can still be ID6. Guides require factory Apple CarPlay already activated.",
         },
         id7: {
           title: "iDrive 7 or newer (ID7+ · MGU, etc.)",
           summary:
-            "LIVE in the map name usually means iDrive 7+. CarPlay and HUD behavior depend on the software version — check the in-car version screen. This blog’s NBT / NBT Evo guides do not apply.",
+            "Map name LIVE → estimate ID7+. CarPlay/HUD depend on the software version. Outside NBT / NBT Evo guides.",
         },
         uncertain: {
           title: "Cannot confirm",
           summary:
-            "These answers are not enough to pin the generation. Open Navigation System Version in the car and read the map name plus the last code line (NBT_ / NBTEvo_ / EntryNav / WAY_ / …).",
+            "Not enough to pin the generation. Check the in-car version screen: map name + last code line.",
         },
         entry: {
           title: "Cannot confirm (EntryNav family)",
           summary:
-            "EntryNav-class units (ROUTE / WAY map names, or a last line starting with EntryNav / WAY_). Not covered by this blog’s NBT / NBT Evo CarPlay guides. If the line starts with WAY_, that is typically EntryNav2.",
+            "EntryNav-class units (ROUTE / WAY map names, or last line EntryNav / WAY_). Outside this blog’s NBT / NBT Evo CarPlay guides. WAY_ is typically EntryNav2.",
         },
       },
       why: {
-        entry:
-          "EntryNav family — outside current guides (if the version line starts with WAY_, that is EntryNav2). Check map name ROUTE/WAY or an EntryNav/WAY_ line.",
-        nbt_line: "Last line NBT_ → stock NBT iDrive 4. Also check that the map name is NEXT.",
-        cic_map:
-          "Map name PREMIUM/MOTION/MOVE → estimate CIC. Updates/retrofits possible — confirm the last version line.",
-        id7_map:
-          "Map name LIVE → estimate ID7+. CarPlay/HUD depend on software version. Confirm on the version screen.",
+        entry: "If the version line starts with WAY_, that is EntryNav2.",
+        nbt_line: "Last line NBT_ → stock NBT iDrive 4.",
+        cic_map: "Map name PREMIUM/MOTION/MOVE → estimate CIC.",
+        id7_map: "Map name LIVE → estimate ID7+. CarPlay/HUD depend on software version.",
         mini_id5_hmi_nbt: "MINI · HMI ID5_ … plus NBTEvo_. Factory Apple CarPlay must already be active for the blog guides.",
         mini_id5_hmi_map: "MINI · HMI ID5_ … (EVO map estimate). Factory Apple CarPlay must already be active for the blog guides.",
         mini_id6_hmi_nbt: "MINI · HMI ID6_ … plus NBTEvo_. Factory Apple CarPlay must already be active for the blog guides.",
         mini_id6_hmi_map: "MINI · HMI ID6_ … (EVO map estimate). Factory Apple CarPlay must already be active for the blog guides.",
-        mini_id5_year:
-          "Looks like MINI NBT Evo; timing points to ID5. Confirm HMI ID5_/ID6_ and factory CarPlay.",
-        mini_id6_year:
-          "Looks like MINI NBT Evo; timing points to ID6. Confirm HMI ID5_/ID6_ and factory CarPlay.",
-        mini_uncertain:
-          "Looks like MINI NBT Evo, but ID5 vs ID6 needs the HMI label (ID5_… / ID6_…).",
+        mini_id5_year: "Looks like MINI NBT Evo; timing points to ID5. Confirm HMI ID5_/ID6_ and factory CarPlay.",
+        mini_id6_year: "Looks like MINI NBT Evo; timing points to ID6. Confirm HMI ID5_/ID6_ and factory CarPlay.",
+        mini_uncertain: "Looks like MINI NBT Evo, but ID5 vs ID6 needs the HMI label (ID5_… / ID6_…).",
         evo_list: "NBT Evo + list home → NBT Evo ID4. Confirm the version line so you don’t confuse it with NBT_.",
-        evo_static: "NBT Evo + static tiles → ID5. Factory Apple CarPlay must already be active for the blog guides.",
-        evo_live: "NBT Evo + live tiles → ID6. Factory Apple CarPlay must already be active for the blog guides.",
-        evo_id5_year: "Looks like NBT Evo; timing points to ID5. Confirm home UI, version line, and factory CarPlay.",
-        evo_id6_year: "Looks like NBT Evo; timing points to ID6. Confirm home UI, version line, and factory CarPlay.",
-        evo_id4_year: "Looks like NBT Evo; timing points to ID4 (list). Confirm home UI and version line.",
+        evo_static: "NBT Evo + static tiles → ID5.",
+        evo_live: "NBT Evo + live tiles → ID6.",
+        evo_id5_year: "Looks like NBT Evo; timing points to ID5.",
+        evo_id6_year: "Looks like NBT Evo; timing points to ID6.",
+        evo_id4_year: "Looks like NBT Evo; timing points to ID4 (list).",
         evo_uncertain: "NBT Evo signals present, but home/HMI detail is missing to split ID4/ID5/ID6.",
-        next_only:
-          "NEXT alone is not definitive (updates/retrofits). Confirm the last line is NBT_.",
+        next_only: "NEXT alone is not definitive. Confirm the last line is NBT_.",
         list_ambiguous:
           "A list-style home alone cannot separate NBT from NBT Evo ID4. Check the last line (NBT_ / NBTEvo_) and map name.",
         live_only: "Live tiles alone are weak. Confirm map EVO, NBTEvo_ line, and factory CarPlay.",
         static_only: "Static tiles alone are weak. Confirm map EVO, NBTEvo_ line, and factory CarPlay.",
-        fallback:
-          "Chassis/year/home alone are not enough. Confirm the map name and last code line on the version screen.",
+        fallback: "Chassis/year/home alone are not enough. Check the map name and last code line.",
       },
       guides: {
         nbt_aacp: "NBT iDrive 4 CarPlay / Android Auto install (nbt-aacp) (Korean guide)",
@@ -410,26 +387,26 @@
       questions: {
         brand: {
           title: "Which brand is the car?",
-          help: "MINI uses the same map-code and version-line rules as BMW.",
+          help: "",
         },
         chassis: {
           title: "Which chassis code is closest?",
-          help: "Model and year alone are not enough. F30 and F10 are listed first; others are grouped by series.",
+          help: "",
         },
         map: {
           title: "Which word appears in the map name on the navigation version screen?",
           help:
-            "CIC / NBT: Navigation → Options (OPTION) → Navigation system version. NBT Evo: Navigation → Settings → Position and version → Version information. Scroll to the last code line. Settings → Software update (MN/TN) is not for identifying the generation. Map names may have a region prefix such as “Road Map EUROPE Next” or “KOREA Next”. An F30 built before mid-2013 may still be CIC (PREMIUM/MOTION/MOVE). Cars without navigation (e.g. some 1 Series F20/F21) are often EntryNav with map name ROUTE. Map names can change after updates or retrofits.",
+            "CIC / NBT: Navigation → Options (OPTION) → Navigation system version. NBT Evo: Navigation → Settings → Position and version → Version information. Scroll to the last code line. Settings → Software update (MN/TN) is not for identifying the generation. Map names may have a region prefix such as “Road Map EUROPE Next” or “KOREA Next”. An F30 built before mid-2013 may still be CIC (PREMIUM/MOTION/MOVE). Cars without navigation are often EntryNav with map name ROUTE.",
           next: "NEXT (incl. regional Next names)",
           evo: "EVO (incl. regional EVO names)",
         },
         version: {
           title: "What does the last line on the version screen start with?",
-          help: "Strongest signal. You may need to scroll down. NBT and NBT Evo ID4 can both use a list-style home — without this line you cannot tell them apart.",
+          help: "You may need to scroll down. NBT and NBT Evo ID4 can both use a list-style home — without this line you cannot tell them apart.",
         },
         home: {
           title: "What does the home (main) menu look like?",
-          help: "A secondary clue inside NBT Evo for ID4 / ID5 / ID6. Stock NBT (NBT_) and Evo ID4 can both look list-like.",
+          help: "A secondary clue inside NBT Evo for ID4 / ID5 / ID6.",
           list: "Vertical list",
           static_tiles: "Static tiles (fixed image tiles)",
           live_tiles: "Live tiles (map / media update live)",
@@ -440,20 +417,20 @@
         },
         year: {
           title: "Roughly when was the car built / first registered?",
-          help: "Secondary clue only. Retrofits and software updates can change what you see.",
+          help: "",
           pre_2016_07: "Before July 2016",
           "2016_07_2017_06": "July 2016 – first half of 2017",
           from_2017_07: "From second half of 2017",
         },
         screen: {
           title: "Which MINI screen size is closer?",
-          help: "Useful context: 8.8-inch factory nav vs 6.5-inch / no navigation.",
+          help: "",
           "8_8": "8.8-inch factory navigation",
           "6_5": "6.5-inch · no navigation",
         },
         hud: {
           title: "Does the car have a factory head-up display (HUD)?",
-          help: "Relevant if you plan to use CarPlay-on-HUD software; confirm what is fitted in your car.",
+          help: "",
           yes: "Yes",
           no: "No",
         },
