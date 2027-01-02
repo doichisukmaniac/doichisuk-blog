@@ -7,9 +7,13 @@
 <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
 <meta name="description" content="질문에 답하면 BMW·MINI 내 차 iDrive 세대(CIC · NBT · NBT Evo ID4/ID5/ID6 · ID7)를 추정해 드려요. 지도 코드·버전 줄 기준. 확정은 내비게이션 버전 화면으로.">
 <link rel="canonical" href="https://doichisukmaniac.com/tools/idrive-finder.html">
+<link rel="alternate" hreflang="ko" href="https://doichisukmaniac.com/tools/idrive-finder.html">
+<link rel="alternate" hreflang="en" href="https://doichisukmaniac.com/tools/idrive-finder-en.html">
+<link rel="alternate" hreflang="x-default" href="https://doichisukmaniac.com/tools/idrive-finder.html">
 <meta property="og:site_name" content="독썩매니악">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="내 차 iDrive 버전 진단 · 독썩매니악">
 <meta property="og:description" content="질문에 답하면 BMW·MINI 내 차 iDrive 세대를 추정해 드려요. 지도 코드·버전 줄 기준.">
 <meta property="og:url" content="https://doichisukmaniac.com/tools/idrive-finder.html">
@@ -26,6 +30,9 @@
 <style>
 .finder{padding:8px 0 48px}
 .finder-lead{margin:0 0 1.2em;color:var(--muted);font-size:15.5px;line-height:1.65}
+.finder-lang{font-size:14px;margin:.35em 0 0;color:var(--muted)}
+.finder-lang a{color:var(--fg);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}
+.finder-lang a[aria-current="page"]{color:var(--gold);border-bottom-color:var(--gold);pointer-events:none}
 .finder-card{
   border:1px solid var(--line);border-radius:12px;padding:18px 16px 20px;
   background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 90%,#d8d2c4) 0%,var(--bg) 100%);
@@ -129,6 +136,7 @@
 <section class="page-head">
   <h1>내 차 iDrive 버전 진단</h1>
   <p>질문에 답하면 세대를 추정해 드려요. 확정은 차 안 버전 화면으로.</p>
+  <p class="finder-lang" lang="en"><a href="idrive-finder.html" aria-current="page" hreflang="ko">한국어</a> · <a href="idrive-finder-en.html" hreflang="en">English</a></p>
 </section>
 <div class="finder">
   <p class="finder-lead">기준은 <a href="../posts/bmw-mini-idrive-version-check.html">BMW · MINI iDrive 버전 확인 가이드</a>의 지도 코드·버전 줄입니다. 차종·연식만으로는 단정하지 않습니다. 결과는 추정치이며, 헤드유닛 소프트웨어 수정 전에 실차 화면으로 한 번 더 확인하세요.</p>
@@ -140,164 +148,27 @@
 <div class="finder-toast" id="finder-toast" role="status"></div>
 <script src="idrive-finder.js"></script>
 <script>
-(function () {
-  var F = window.IDriveFinder;
-  if (!F) return;
-  var root = document.getElementById("finder-root");
-  var toastEl = document.getElementById("finder-toast");
-  var answers = {};
-  var history = [];
-  var TOTAL_HINT = 8;
-  var SHARE_URL = F.SHARE_URL || "https://doichisukmaniac.com/tools/idrive-finder.html";
-
-  function toast(msg) {
-    toastEl.textContent = msg;
-    toastEl.classList.add("show");
-    setTimeout(function () { toastEl.classList.remove("show"); }, 1800);
+window.IDriveFinderUI = {
+  finder: window.IDriveFinder,
+  shareUrl: "https://doichisukmaniac.com/tools/idrive-finder.html",
+  eventDeadlineLabel: "신청 마감 2027.01.05 23:59",
+  strings: {
+    back: "← 이전",
+    restart: "처음부터",
+    restart2: "다시 진단",
+    confidencePrefix: "신뢰도",
+    confirmHeading: "100% 확인:",
+    guidesHeading: "바로 볼 글",
+    eventBoxPrefix: "이벤트 칸",
+    eventLink: "공지 보기",
+    share: "결과 공유",
+    shareTitle: "내 차 iDrive 버전 진단",
+    shareTextPrefix: "내 차 iDrive 진단: ",
+    copied: "링크를 복사했어요"
   }
-
-  function progressPct() {
-    var answered = Object.keys(answers).length;
-    var q = F.getQuestion(answers);
-    if (!q) return 100;
-    return Math.min(95, Math.round((answered / TOTAL_HINT) * 100));
-  }
-
-  function href(path) {
-    if (!path) return "#";
-    if (path.indexOf("http") === 0) return path;
-    return "../" + path.replace(/^\//, "");
-  }
-
-  function choiceButton(c) {
-    var muted = c.value === "unknown" || c.label.indexOf("모르") === 0 ? " muted" : "";
-    return '<li><button type="button" class="finder-choice' + muted + '" data-value="' + c.value + '">' + c.label + "</button></li>";
-  }
-
-  function renderQuestion(q) {
-    var html = "";
-    html += '<div class="finder-toolbar">';
-    html += '<button type="button" class="finder-btn-text" id="btn-back"' + (history.length ? "" : " disabled") + ">← 이전</button>";
-    html += '<span class="spacer"></span>';
-    html += '<button type="button" class="finder-btn-text" id="btn-restart">처음부터</button>';
-    html += "</div>";
-    html += '<div class="finder-progress" aria-hidden="true"><span style="width:' + progressPct() + '%"></span></div>';
-    html += '<h2 class="finder-q">' + q.title + "</h2>";
-    if (q.help) html += '<p class="finder-help">' + q.help + "</p>";
-    if (q.groups && q.groups.length) {
-      q.groups.forEach(function (g) {
-        html += '<div class="finder-group"><span class="finder-group-title">' + g.name + "</span>";
-        html += '<ul class="finder-choices">';
-        g.options.forEach(function (c) { html += choiceButton(c); });
-        html += "</ul></div>";
-      });
-    } else {
-      html += '<ul class="finder-choices">';
-      q.choices.forEach(function (c) { html += choiceButton(c); });
-      html += "</ul>";
-    }
-    root.innerHTML = html;
-    root.querySelectorAll(".finder-choice").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        history.push({ id: q.id, answers: JSON.parse(JSON.stringify(answers)) });
-        answers[q.id] = btn.getAttribute("data-value");
-        paint();
-      });
-    });
-    wireChrome();
-  }
-
-  function renderResult(r) {
-    var html = "";
-    html += '<div class="finder-toolbar">';
-    html += '<button type="button" class="finder-btn-text" id="btn-back">← 이전</button>';
-    html += '<span class="spacer"></span>';
-    html += '<button type="button" class="finder-btn-text" id="btn-restart">처음부터</button>';
-    html += "</div>";
-    html += '<div class="finder-progress" aria-hidden="true"><span style="width:100%"></span></div>';
-    html += '<div class="finder-result">';
-    html += '<span class="finder-badge">신뢰도 ' + r.confidence + "</span>";
-    html += "<h2>" + r.title + "</h2>";
-    html += "<p>" + r.summary + "</p>";
-    html += '<p class="why">' + r.why + "</p>";
-    if (r.outOfScope) html += "<p><b>" + r.outOfScope + "</b></p>";
-    html += "<p><b>100% 확인:</b> <a href=\"" + href(r.confirmHref) + "\">" + r.confirmLabel + "</a></p>";
-    if (r.guides && r.guides.length) {
-      html += "<p><b>바로 볼 글</b></p><ul class=\"finder-links\">";
-      r.guides.forEach(function (g) {
-        html += "<li><a href=\"" + href(g.href) + "\">" + g.label + "</a></li>";
-      });
-      html += "</ul>";
-    }
-    if (r.event && F.eventStillOpen()) {
-      html += '<div class="finder-event" id="event-note"><b>이벤트 칸 ' + r.event.box + "</b> — " + r.event.text +
-        ' <a href="' + href(r.event.href) + '">공지 보기</a> (신청 마감 2027.01.05 23:59)</div>';
-    }
-    html += '<div class="finder-actions">';
-    html += '<button type="button" class="finder-primary" id="btn-share">결과 공유</button>';
-    html += '<button type="button" class="finder-secondary" id="btn-restart-2">다시 진단</button>';
-    html += "</div></div>";
-    root.innerHTML = html;
-    wireChrome();
-    var shareBtn = document.getElementById("btn-share");
-    if (shareBtn) shareBtn.addEventListener("click", shareResult);
-    var r2 = document.getElementById("btn-restart-2");
-    if (r2) r2.addEventListener("click", restart);
-  }
-
-  function wireChrome() {
-    var back = document.getElementById("btn-back");
-    var restartBtn = document.getElementById("btn-restart");
-    if (back) back.addEventListener("click", goBack);
-    if (restartBtn) restartBtn.addEventListener("click", restart);
-  }
-
-  function goBack() {
-    if (!history.length) return;
-    var prev = history.pop();
-    answers = prev.answers;
-    paint();
-  }
-
-  function restart() {
-    answers = {};
-    history = [];
-    paint();
-  }
-
-  function shareResult() {
-    var r = F.resolve(answers);
-    var text = "내 차 iDrive 진단: " + r.title + " (신뢰도 " + r.confidence + ") — 독썩매니악";
-    var url = SHARE_URL;
-    if (navigator.share) {
-      navigator.share({ title: "내 차 iDrive 버전 진단", text: text, url: url }).catch(function () {});
-      return;
-    }
-    var payload = text + "\n" + url;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(payload).then(function () { toast("링크를 복사했어요"); }).catch(fallbackCopy);
-    } else {
-      fallbackCopy();
-    }
-    function fallbackCopy() {
-      var ta = document.createElement("textarea");
-      ta.value = payload;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); toast("링크를 복사했어요"); } catch (e) { toast(url); }
-      document.body.removeChild(ta);
-    }
-  }
-
-  function paint() {
-    var q = F.getQuestion(answers);
-    if (q) renderQuestion(q);
-    else renderResult(F.resolve(answers));
-  }
-
-  paint();
-})();
+};
 </script>
+<script src="idrive-finder-ui.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "69430fbbf23c45e7aa6b2fe2ffb4341e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
