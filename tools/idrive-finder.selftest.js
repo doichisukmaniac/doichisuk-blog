@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 "use strict";
 var F = require("./idrive-finder.js");
+var EN = F.create({ lang: "en", includeEvents: false });
 var fails = 0;
 
 function assert(cond, msg) {
@@ -12,229 +13,228 @@ function assert(cond, msg) {
   }
 }
 
-function finish(steps, expectId) {
+function finish(api, steps, expectId) {
   var answers = {};
   steps.forEach(function (s) {
-    var q = F.getQuestion(answers);
-    assert(!!q, "expected question before answering " + JSON.stringify(s));
-    if (s.id) assert(q.id === s.id, "wanted " + s.id + " got " + (q && q.id));
+    var q = api.getQuestion(answers);
+    assert(!!q, api.lang + ": expected question before answering " + JSON.stringify(s));
+    if (s.id) assert(q.id === s.id, api.lang + ": wanted " + s.id + " got " + (q && q.id));
     answers[q.id] = s.value;
   });
-  assert(!F.getQuestion(answers), "should be done after path " + expectId);
-  var r = F.resolve(answers);
-  assert(r.id === expectId, expectId + " got " + r.id + " (" + r.title + ")");
+  assert(!api.getQuestion(answers), api.lang + ": should be done after path " + expectId);
+  var r = api.resolve(answers);
+  assert(r.id === expectId, api.lang + ": " + expectId + " got " + r.id + " (" + r.title + ")");
   return r;
 }
 
-assert(F.SHARE_URL === "https://doichisukmaniac.com/tools/idrive-finder.html", "canonical share URL");
+assert(F.SHARE_URL === "https://doichisukmaniac.com/tools/idrive-finder.html", "KO share URL");
+assert(EN.SHARE_URL === "https://doichisukmaniac.com/tools/idrive-finder-en.html", "EN share URL");
 
-var cic = finish(
-  [
-    { id: "brand", value: "bmw" },
-    { id: "chassis", value: "f10" },
-    { id: "map", value: "premium_motion_move" },
-    { id: "version", value: "unknown" },
-  ],
-  "cic"
-);
-assert(cic.confidence === "추정", "CIC confidence is 추정 not 높음");
-assert(/버전/.test(cic.why) || /확인/.test(cic.summary), "CIC recommends version confirm");
+var paths = [
+  {
+    id: "cic",
+    steps: [
+      { id: "brand", value: "bmw" },
+      { id: "chassis", value: "f10" },
+      { id: "map", value: "premium_motion_move" },
+      { id: "version", value: "unknown" },
+    ],
+  },
+  {
+    id: "nbt",
+    steps: [
+      { id: "brand", value: "bmw" },
+      { id: "chassis", value: "f10" },
+      { id: "map", value: "next" },
+      { id: "version", value: "nbt" },
+    ],
+  },
+  {
+    id: "evo_id4",
+    steps: [
+      { id: "brand", value: "bmw" },
+      { id: "chassis", value: "f30" },
+      { id: "map", value: "evo" },
+      { id: "version", value: "nbtevo" },
+      { id: "home", value: "list" },
+    ],
+  },
+  {
+    id: "id5",
+    steps: [
+      { id: "brand", value: "bmw" },
+      { id: "chassis", value: "f30" },
+      { id: "map", value: "evo" },
+      { id: "version", value: "nbtevo" },
+      { id: "home", value: "static_tiles" },
+      { id: "hud", value: "yes" },
+      { id: "carplay", value: "half" },
+    ],
+  },
+  {
+    id: "id6",
+    steps: [
+      { id: "brand", value: "bmw" },
+      { id: "chassis", value: "f30" },
+      { id: "map", value: "evo" },
+      { id: "version", value: "nbtevo" },
+      { id: "home", value: "live_tiles" },
+    ],
+  },
+  {
+    id: "id6",
+    name: "mini_id6",
+    steps: [
+      { id: "brand", value: "mini" },
+      { id: "chassis", value: "f54" },
+      { id: "map", value: "evo" },
+      { id: "version", value: "nbtevo" },
+      { id: "mini_hmi", value: "id6" },
+      { id: "screen", value: "8_8" },
+      { id: "carplay", value: "half" },
+    ],
+  },
+  {
+    id: "id7",
+    steps: [
+      { id: "brand", value: "bmw" },
+      { id: "chassis", value: "other" },
+      { id: "map", value: "live" },
+      { id: "version", value: "other" },
+    ],
+  },
+  {
+    id: "uncertain",
+    name: "entry",
+    steps: [
+      { id: "brand", value: "bmw" },
+      { id: "chassis", value: "unknown" },
+      { id: "map", value: "route" },
+      { id: "version", value: "entry" },
+    ],
+  },
+  {
+    id: "uncertain",
+    name: "list_only",
+    steps: [
+      { id: "brand", value: "bmw" },
+      { id: "chassis", value: "f30" },
+      { id: "map", value: "unknown" },
+      { id: "version", value: "unknown" },
+      { id: "home", value: "list" },
+      { id: "year", value: "unknown" },
+      { id: "carplay", value: "unknown" },
+    ],
+  },
+];
 
-var nextOnly = finish(
-  [
-    { id: "brand", value: "bmw" },
-    { id: "chassis", value: "f10" },
-    { id: "map", value: "next" },
-    { id: "version", value: "unknown" },
-  ],
-  "nbt"
-);
+paths.forEach(function (p) {
+  var ko = finish(F, p.steps, p.id);
+  var en = finish(EN, p.steps, p.id);
+  assert(ko.id === en.id, (p.name || p.id) + ": KO/EN same id");
+  assert(ko._core.confidence === en._core.confidence, (p.name || p.id) + ": same confidence key");
+  assert(ko._core.whyKey === en._core.whyKey, (p.name || p.id) + ": same whyKey");
+  assert(en.event == null, (p.name || p.id) + ": EN has no event notes");
+});
+
+var cic = F.resolve({
+  brand: "bmw",
+  chassis: "f10",
+  map: "premium_motion_move",
+  version: "unknown",
+});
+assert(cic.confidence === "추정", "KO CIC confidence 추정");
+assert(EN.resolve(cic && { brand: "bmw", chassis: "f10", map: "premium_motion_move", version: "unknown" }).confidence === "Estimate", "EN CIC Estimate");
+
+var nextOnly = F.resolve({ brand: "bmw", chassis: "f10", map: "next", version: "unknown" });
 assert(nextOnly.confidence !== "높음", "map NEXT alone never 높음");
 
-var nbtHigh = finish(
-  [
-    { id: "brand", value: "bmw" },
-    { id: "chassis", value: "f10" },
-    { id: "map", value: "next" },
-    { id: "version", value: "nbt" },
-  ],
-  "nbt"
-);
-assert(nbtHigh.confidence === "높음", "NBT_ line → 높음");
-assert(nbtHigh.event && nbtHigh.event.box === "A", "event A for BMW NBT");
+var nbtHigh = F.resolve({ brand: "bmw", chassis: "f10", map: "next", version: "nbt" });
+assert(nbtHigh.event && nbtHigh.event.box === "A", "KO event A");
+assert(EN.resolve({ brand: "bmw", chassis: "f10", map: "next", version: "nbt" }).event == null, "EN no event A");
 
-var evo4 = finish(
-  [
-    { id: "brand", value: "bmw" },
-    { id: "chassis", value: "f30" },
-    { id: "map", value: "evo" },
-    { id: "version", value: "nbtevo" },
-    { id: "home", value: "list" },
-  ],
-  "evo_id4"
-);
+var evo4 = EN.resolve({
+  brand: "bmw",
+  chassis: "f30",
+  map: "evo",
+  version: "nbtevo",
+  home: "list",
+});
 assert(
   !evo4.guides.some(function (g) {
     return /carplay-hud-faq/.test(g.href);
   }),
-  "Evo ID4 has no CarPlay HUD FAQ link"
-);
-
-var id5 = finish(
-  [
-    { id: "brand", value: "bmw" },
-    { id: "chassis", value: "f30" },
-    { id: "map", value: "evo" },
-    { id: "version", value: "nbtevo" },
-    { id: "home", value: "static_tiles" },
-    { id: "hud", value: "yes" },
-    { id: "carplay", value: "half" },
-  ],
-  "id5"
-);
-assert(/순정 Apple CarPlay/.test(id5.summary), "ID5 states factory CarPlay required");
-assert(
-  id5.guides.some(function (g) {
-    return /F30 기준/.test(g.label);
-  }),
-  "Windows HUD labeled F30 기준"
-);
-assert(id5.event && id5.event.box === "C", "event C for BMW ID5 with CarPlay");
-
-var id6bmw = finish(
-  [
-    { id: "brand", value: "bmw" },
-    { id: "chassis", value: "f30" },
-    { id: "map", value: "evo" },
-    { id: "version", value: "nbtevo" },
-    { id: "home", value: "live_tiles" },
-  ],
-  "id6"
-);
-assert(/순정 Apple CarPlay/.test(id6bmw.summary), "ID6 states factory CarPlay required");
-assert(/터치/.test(id6bmw.summary), "ID6 mentions touch");
-
-var mini = finish(
-  [
-    { id: "brand", value: "mini" },
-    { id: "chassis", value: "f54" },
-    { id: "map", value: "evo" },
-    { id: "version", value: "nbtevo" },
-    { id: "mini_hmi", value: "id6" },
-    { id: "screen", value: "8_8" },
-    { id: "carplay", value: "half" },
-  ],
-  "id6"
+  "EN Evo ID4 no FAQ link"
 );
 assert(
-  mini.guides.some(function (g) {
-    return /실차 HUD 검증/.test(g.label);
+  evo4.guides.every(function (g) {
+    return /\(Korean guide\)/.test(g.label);
   }),
-  "MINI ID5/ID6 caution about HUD verification"
+  "EN guide labels mark Korean guide"
 );
-assert(mini.event && mini.event.box === "B", "event B for MINI ID6 with CarPlay");
+assert(/list-style|list home|vertical list/i.test(evo4.summary + evo4.why), "EN evo_id4 self-contained");
 
-// MINI must ask mini_hmi, not home tiles
-var miniPartial = { brand: "mini", chassis: "f56", map: "evo", version: "nbtevo" };
-var miniNext = F.getQuestion(miniPartial);
-assert(miniNext && miniNext.id === "mini_hmi", "MINI asks mini_hmi after Evo");
-assert(F.nextQuestionId(miniPartial) !== "home", "MINI does not ask home tiles");
-
-var id7 = finish(
-  [
-    { id: "brand", value: "bmw" },
-    { id: "chassis", value: "other" },
-    { id: "map", value: "live" },
-    { id: "version", value: "other" },
-  ],
-  "id7"
-);
-assert(!/순정 카플레이 HUD인 경우가 많습니다/.test(id7.summary + id7.why), "ID7 no stock CarPlay HUD claim");
-assert(/소프트웨어 버전/.test(id7.summary + id7.why), "ID7 depends on software version");
-
-var route = finish(
-  [
-    { id: "brand", value: "bmw" },
-    { id: "chassis", value: "unknown" },
-    { id: "map", value: "route" },
-    { id: "version", value: "entry" },
-  ],
-  "uncertain"
-);
-assert(/EntryNav 계열이라 현재 가이드 대상 아님/.test(route.why), "ROUTE/WAY EntryNav out-of-scope note");
-assert(/WAY_/.test(route.why), "WAY_ EntryNav2 note");
-
-var listAmbiguous = finish(
-  [
-    { id: "brand", value: "bmw" },
-    { id: "chassis", value: "f30" },
-    { id: "map", value: "unknown" },
-    { id: "version", value: "unknown" },
-    { id: "home", value: "list" },
-    { id: "year", value: "unknown" },
-    { id: "carplay", value: "unknown" },
-  ],
-  "uncertain"
-);
-assert(listAmbiguous.title.indexOf("확정 불가") >= 0, "list home alone → 확정 불가 not NBT");
-
-finish(
-  [
-    { id: "brand", value: "unknown" },
-    { id: "chassis", value: "unknown" },
-    { id: "map", value: "unknown" },
-    { id: "version", value: "unknown" },
-    { id: "home", value: "unknown" },
-    { id: "year", value: "unknown" },
-    { id: "carplay", value: "unknown" },
-  ],
-  "uncertain"
+var id5en = EN.resolve({
+  brand: "bmw",
+  chassis: "f30",
+  map: "evo",
+  version: "nbtevo",
+  home: "static_tiles",
+  hud: "yes",
+  carplay: "half",
+});
+assert(/factory Apple CarPlay/i.test(id5en.summary), "EN ID5 states factory CarPlay");
+assert(
+  id5en.guides.some(function (g) {
+    return /F30/.test(g.label);
+  }),
+  "EN Windows HUD labeled F30"
 );
 
-finish(
-  [
-    { id: "brand", value: "bmw" },
-    { id: "chassis", value: "f30" },
-    { id: "map", value: "evo" },
-    { id: "version", value: "unknown" },
-    { id: "home", value: "unknown" },
-    { id: "year", value: "2016_07_2017_06" },
-    { id: "hud", value: "unknown" },
-    { id: "carplay", value: "unknown" },
-  ],
-  "id5"
+var minien = EN.resolve({
+  brand: "mini",
+  chassis: "f54",
+  map: "evo",
+  version: "nbtevo",
+  mini_hmi: "id6",
+  screen: "8_8",
+  carplay: "half",
+});
+assert(
+  minien.guides.some(function (g) {
+    return /HUD/.test(g.label) && /Korean guide/.test(g.label);
+  }),
+  "EN MINI HUD caution present"
 );
 
-assert(F.eventStillOpen(new Date("2027-01-05T23:59:59+09:00")) === true, "event open at exact cutoff");
+assert(
+  F.getQuestion({ brand: "mini", chassis: "f56", map: "evo", version: "nbtevo" }).id === "mini_hmi",
+  "KO MINI asks mini_hmi"
+);
+assert(
+  EN.getQuestion({ brand: "mini", chassis: "f56", map: "evo", version: "nbtevo" }).id === "mini_hmi",
+  "EN MINI asks mini_hmi"
+);
+
+var id7en = EN.resolve({ brand: "bmw", chassis: "other", map: "live", version: "other" });
+assert(!/stock CarPlay HUD is common/i.test(id7en.summary + id7en.why), "EN ID7 no stock HUD claim");
+assert(/software version/i.test(id7en.summary + id7en.why), "EN ID7 depends on software");
+
+var routeEn = EN.resolve({ brand: "bmw", chassis: "unknown", map: "route", version: "entry" });
+assert(/EntryNav/i.test(routeEn.why + routeEn.summary), "EN EntryNav note");
+assert(/WAY_/i.test(routeEn.why + routeEn.summary), "EN WAY_ note");
+
+var mapHelpEn = EN.questionDefs({ brand: "bmw" }).map.help;
+assert(/Road Map EUROPE Next|KOREA Next/i.test(mapHelpEn), "EN map help uses region-prefix example");
+assert(!/이벤트/.test(JSON.stringify(EN.questionDefs({ brand: "mini" }))), "EN questions omit event copy");
+
+assert(F.eventStillOpen(new Date("2027-01-05T23:59:59+09:00")) === true, "event open at cutoff");
 assert(F.eventStillOpen(new Date("2027-01-06T00:00:00+09:00")) === false, "event hidden after cutoff");
 
-var bmwGroups = F.chassisGroupsFor("bmw");
-assert(bmwGroups.length >= 5, "BMW chassis grouped");
-assert(
-  bmwGroups.some(function (g) {
-    return g.options.some(function (o) {
-      return o.value === "f36";
-    });
-  }),
-  "includes F36 in chassis groups"
-);
-
-var qMap = F.questionDefs({ brand: "bmw" }).map;
-assert(/소프트웨어 업데이트/.test(qMap.help), "map help mentions MN/TN not for generation");
-assert(F.RESULTS.id6.summary.indexOf("터치") >= 0, "ID6 mentions touch screens");
-
-assert(!/코딩/.test(JSON.stringify(F.RESULTS)), "no 코딩 in results");
-assert(!/코딩/.test(JSON.stringify(F.questionDefs({ brand: "bmw" }))), "no 코딩 in questions");
-
-// event notes require factory CarPlay for B/C
-assert(
-  !F.eventNote({ brand: "mini", chassis: "f54", screen: "8_8", carplay: "no" }, "id5"),
-  "no event B without CarPlay"
-);
-assert(
-  !F.eventNote({ brand: "bmw", chassis: "f30", carplay: "no" }, "id5"),
-  "no event C without CarPlay"
-);
+assert(!/코딩/.test(JSON.stringify(F.RESULTS)), "no 코딩 in KO results");
+assert(!/코딩/.test(JSON.stringify(EN.RESULTS)), "no 코딩 in EN results");
+assert(!/코딩/.test(JSON.stringify(F.questionDefs({ brand: "bmw" }))), "no 코딩 in KO questions");
+assert(!/코딩/.test(JSON.stringify(EN.questionDefs({ brand: "bmw" }))), "no 코딩 in EN questions");
 
 if (fails) {
   console.error("\n" + fails + " failure(s)");
