@@ -151,7 +151,75 @@ assert(nextOnly.confidence !== "높음", "map NEXT alone never 높음");
 
 var nbtHigh = F.resolve({ brand: "bmw", chassis: "f10", map: "next", version: "nbt" });
 assert(nbtHigh.event && nbtHigh.event.box === "A", "KO event A");
+assert(nbtHigh.event && !/^이벤트 칸/.test(nbtHigh.event.text), "KO event A text has no box prefix");
 assert(EN.resolve({ brand: "bmw", chassis: "f10", map: "next", version: "nbt" }).event == null, "EN no event A");
+
+var id5ko = F.resolve({
+  brand: "bmw",
+  chassis: "f30",
+  map: "evo",
+  version: "nbtevo",
+  home: "static_tiles",
+  hud: "yes",
+  carplay: "half",
+});
+assert(id5ko.confirmLabel === "버전 화면의 지도 이름·마지막 줄 보기", "KO confirm link wording");
+assert(id5ko.event && id5ko.event.box === "C", "KO event C");
+assert(id5ko.event && !/^이벤트 칸/.test(id5ko.event.text), "KO event C text has no box prefix");
+assert(!/이벤트 칸 C/.test(id5ko.event.text), "KO event C body omits label");
+
+var miniB = F.resolve({
+  brand: "mini",
+  chassis: "f54",
+  map: "evo",
+  version: "nbtevo",
+  mini_hmi: "id6",
+  screen: "8_8",
+  carplay: "half",
+});
+assert(miniB.event && miniB.event.box === "B", "KO event B");
+assert(miniB.event && !/^이벤트 칸/.test(miniB.event.text), "KO event B text has no box prefix");
+
+var ENev = F.create({ lang: "en", includeEvents: true });
+var enA = ENev.resolve({ brand: "bmw", chassis: "f10", map: "next", version: "nbt" });
+var enC = ENev.resolve({
+  brand: "bmw",
+  chassis: "f30",
+  map: "evo",
+  version: "nbtevo",
+  home: "static_tiles",
+  hud: "yes",
+  carplay: "half",
+});
+var enB = ENev.resolve({
+  brand: "mini",
+  chassis: "f54",
+  map: "evo",
+  version: "nbtevo",
+  mini_hmi: "id6",
+  screen: "8_8",
+  carplay: "half",
+});
+assert(enA.event && !/^Event box/i.test(enA.event.text), "EN event A text has no box prefix");
+assert(enB.event && !/^Event box/i.test(enB.event.text), "EN event B text has no box prefix");
+assert(enC.event && !/^Event box/i.test(enC.event.text), "EN event C text has no box prefix");
+assert(
+  enC.confirmLabel === "check the map name and last line on the version screen",
+  "EN confirm link wording"
+);
+
+function assertNoDoubledPrefix(r, label) {
+  var blobs = [r.title, r.summary, r.why, r.confirmLabel, r.outOfScope]
+    .concat((r.guides || []).map(function (g) { return g.label; }))
+    .concat(r.event ? [r.event.text] : []);
+  blobs.forEach(function (s) {
+    if (!s) return;
+    assert(!/^(.{2,24}) — \1\b/.test(String(s)), label + " no doubled prefix in: " + String(s).slice(0, 60));
+  });
+}
+[nbtHigh, id5ko, miniB, enA, enB, enC].forEach(function (r) {
+  assertNoDoubledPrefix(r, r.id || "result");
+});
 
 var evo4 = EN.resolve({
   brand: "bmw",

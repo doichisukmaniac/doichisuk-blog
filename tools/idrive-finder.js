@@ -22,7 +22,7 @@
     ko: {
       unknown: "모르겠어요",
       otherFormat: "다른 형식",
-      confirmLabel: "지도 이름·버전 화면 마지막 줄로 확인해요",
+      confirmLabel: "버전 화면의 지도 이름·마지막 줄 보기",
       outOfScope: "현재 블로그의 NBT·NBT Evo 헤드유닛 소프트웨어 수정 가이드 범위 밖이에요.",
       results: {
         cic: {
@@ -100,10 +100,10 @@
       },
       event: {
         a:
-          "이벤트 칸 A — 조건: 순정 BMW NBT(iDrive 4)·지도 이름 NEXT·USB 설치(실험적 SRM).{f10} 공지에서 연식·사진을 확인하세요.",
+          "조건: 순정 BMW NBT(iDrive 4)·지도 이름 NEXT·USB 설치(실험적 SRM).{f10} 공지에서 연식·사진을 확인하세요.",
         a_f10: " F10·F11·F07 우선.",
-        b: "이벤트 칸 B — 조건: MINI ID5/ID6·8.8인치 순정 내비·순정 Apple CarPlay 활성화. F57·F60·6.5인치·내비 없는 기본형은 제외예요.",
-        c: "이벤트 칸 C — ID5만으로 대상이 확정되지 않아요. 필수: 순정(반화면) Apple CarPlay 활성화 · 순정 HUD. 차대 F30·F31·F34 우선, F32·F33·F36, 생산 2016.07~2017 중심. 한국 순정 F10 ID5 제외.",
+        b: "조건: MINI ID5/ID6·8.8인치 순정 내비·순정 Apple CarPlay 활성화. F57·F60·6.5인치·내비 없는 기본형은 제외예요.",
+        c: "ID5만으로 대상이 확정되지 않아요. 필수: 순정(반화면) Apple CarPlay 활성화 · 순정 HUD. 차대 F30·F31·F34 우선, F32·F33·F36, 생산 2016.07~2017 중심. 한국 순정 F10 ID5 제외.",
       },
       chassisGroups: {
         bmw: [
@@ -234,7 +234,7 @@
     en: {
       unknown: "Not sure",
       otherFormat: "Something else",
-      confirmLabel: "Confirm with map name + last line",
+      confirmLabel: "check the map name and last line on the version screen",
       outOfScope:
         "Outside this blog’s published NBT / NBT Evo head-unit software guides (Korean posts).",
       results: {
@@ -316,6 +316,13 @@
         evo_id4: "NBT Evo ID4 notes — not covered by stock NBT or ID5/ID6 guides (Korean guide)",
         out_of_scope: "No matching blog guide yet (Korean guide)",
         nav_code: "Confirm with navigation map version codes (Korean guide)",
+      },
+      event: {
+        a:
+          "Conditions: stock BMW NBT (iDrive 4), NEXT map name, USB install (experimental SRM).{f10} Check model year and photos in the notice.",
+        a_f10: " F10 / F11 / F07 preferred.",
+        b: "Conditions: MINI ID5/ID6, 8.8-inch factory nav, factory Apple CarPlay activated. F57 / F60 / 6.5-inch / base units without nav are excluded.",
+        c: "ID5 alone does not confirm eligibility. Required: factory (half-screen) Apple CarPlay activated · factory HUD. Chassis F30 / F31 / F34 preferred, also F32 / F33 / F36, mainly built 2016.07–2017. Korea stock F10 ID5 excluded.",
       },
       chassisGroups: {
         bmw: [
